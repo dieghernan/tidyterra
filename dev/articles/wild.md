@@ -25,7 +25,7 @@ A BibTeX entry for LaTeX users is:
 
 ![Bar chart of publications using tidyterra by year. Publication year is
 on the horizontal axis and the number of publications is on the vertical
-axis.](wild_files/figure-html/unnamed-chunk-1-1.png)
+axis.](wild_files/figure-html/tidyterra-wild-evolution-1.png)
 
 ## Publications
 
