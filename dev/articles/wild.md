@@ -167,6 +167,11 @@ de Carvalho Alves, M. (2026). *Laboratory manual for environmental
 geocomputation with R* (1st ed.). CRC Press.
 <https://doi.org/10.1201/9781003724438>
 
+DeRooy, V., & Hansen, A. (2026). Policy at the water’s edge: Geographic
+variation in live baitfish regulations and its implications for fishery
+and ecosystem conservation. *Sustainable Environment*, *12*(1), 2765619.
+<https://doi.org/10.1080/27658511.2026.2765619>
+
 Di Fabio, A., Aspalter, S., Chakraborty, D., van Loo, M., Rolke, L. M.,
 Schüler, S., Thiel, R., Veit, C., & Kreyling, J. (2026). Growth
 performance is driven by site conditions and moderated by functional
@@ -178,6 +183,12 @@ Di Fabio, A., Buttò, V., Chakraborty, D., O’Neill, G. A., Schueler, S.,
 influence growth stability to changes in climate in two major tree
 species. *Frontiers in Forests and Global Change*, *7*, 1422165.
 <https://doi.org/10.3389/ffgc.2024.1422165>
+
+Doležálková-Kaštánková, M., Papežík, P., Benovics, M., Lehofer, N.,
+Dedukh, D., Mikulíček, P., & Choleva, L. (2026). Hybridization along the
+coast: Coastal environmental gradients shape admixture between two
+*Pelophylax* water frog taxa in the Western Balkans. *Ecology and
+Evolution*, *16*(12), e74640. <https://doi.org/10.1002/ece3.74640>
 
 Drozdova, P., Shatilina, Z., Telnes, E., Gurkov, A., Saranchina, A.,
 Mutin, A., Zolotovskaya, E., & Timofeyev, M. (2025). Prezygotic and
@@ -200,6 +211,14 @@ H., & Patel, C. J. (2025). Developing a spatiotemporal repository of
 extreme heat and cold exposure in the United States for precision public
 health research. *Environmental Science & Technology*, *59*(37),
 19872–19884. <https://doi.org/10.1021/acs.est.5c03658>
+
+Fischer, F. J., Morgan, R. B., Jackson, T., Chave, J., Coomes, D.,
+Cushman, K., Dalagnol, R., Dalponte, M., Duncanson, L., Saatchi, S.,
+Seidl, R., Stereńczak, K., Laurin, G. V., Adu-Bredu, S.,
+Aguirre-Gutiérrez, J., Antonielli, B., Armston, J. D., Assis, M. L. R.
+de, Barbier, N., … Jucker, T. (2026). A global atlas of 3D woody
+ecosystem structure. *Nature Ecology & Evolution*.
+<https://doi.org/10.1038/s41559-026-03218-8>
 
 Friesová, K., Pustková, Š., Hubatka, P., Janišová, N., Nejeschlebová,
 K., Rohel, J., Sobotka, V., Šmerdová, E., Večeřa, M., Kadaš, D., Kopčan,
@@ -242,6 +261,11 @@ Guindon, L., Correia, D. L. P., Reisi Gahrouei, O., Perbet, P., Smiley,
 B., Stralberg, D., Collins, L., Parisien, M.-A., Wang, X., Manka, F., &
 Boucher, J. (2026). Canadian fractional landcover maps from 1985 onward.
 *Scientific Data*. <https://doi.org/10.1038/s41597-026-08522-3>
+
+Gülçelik, C., Özel, B., Çiftçi, A., Mollman, R., & Erol, O. (2026).
+Exploring scape anatomy in *Crocus* L. (Iridaceae): A comparative study
+of 24 taxa from Türkiye. *Phytotaxa*, *786*(2), 205–222.
+<https://doi.org/10.11646/phytotaxa.786.2.3>
 
 Hallet, M. E., Phillips, R. A., Maywar, I. J., & Thorne, L. H. (2026).
 Wind, waves, wing loading and the flight energetics of giant petrels.
@@ -311,6 +335,11 @@ Kutza, A. D., Hert, Z. L., & Moyle, L. C. (2025). Endemic and invasion
 dynamics of wild tomato species on the Galápagos Islands, across two
 centuries of collection records. *New Phytologist*, *251*(2), 737–751.
 <https://doi.org/10.1111/nph.70321>
+
+Langeland, H. (2026). *Spatiotemporal co-occurrence of Arctic Fox
+(*Vulpes lagopus*) and Red Fox (*Vulpes vulpes*) in an unmanaged alpine
+ecosystem* \[Master's thesis, Nord University\].
+<https://hdl.handle.net/11250/5583391>
 
 Larocca Conte, G., Zuvela, L., Cruz-Pérez, R., Barreto-Vélez, T.,
 Becerra-Santillan, N., Campbell, S. F., Chu, H. P., Dam, T.,
