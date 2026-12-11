@@ -97,6 +97,10 @@ and landscapes: Conservation insights for Italian small ruminant
 populations. *Pastoralism: Research, Policy and Practice*, *15*, 14997.
 <https://doi.org/10.3389/past.2025.14997>
 
+Bongiovanni, D. (2026). *Urban biodiversity: Study of the urban soil
+microbiota* \[PhD thesis, Università degli Studi di Torino\].
+<https://hdl.handle.net/2318/2171238>
+
 Breure, T. S., Fahl, F., Panagos, P., Liakos, L., Meijninger, W.,
 Sabetizadeh, M., Wijmer, T., Zhou, Y., De Rosa, D., Muraro, D., &
 Lugato, E. (2026). Towards a standardised baseline methodology to
@@ -522,6 +526,12 @@ Rustand, D., van Niekerk, J., Krainski, E., & Rue, H. (2026). *Bayesian
 survival, longitudinal, and joint models with INLA* (1st ed.). Chapman &
 Hall/CRC. <https://doi.org/10.1201/9781003646822>
 
+Sales, C. M. M., Lopes, M. T. G., Santos, A. S., & Gaiotto, F. A.
+(2026). Uneven adaptive trajectories: Genomic variation, genomic offset,
+and future vulnerability in *Euterpe edulis* across the Atlantic Forest.
+*Evolutionary Applications*, *19*(12), e70373.
+<https://doi.org/10.1111/eva.70373>
+
 Salvador Baiges, G. (2024). *Clima, orografia i dinàmiques de poblament
 al Pirineu Central. Arqueologia, SIG i modelització espacial del patró
 d’ocupació del territori durant el Neolític (5700–2100 cal ANE)* \[PhD
@@ -540,6 +550,13 @@ Santiago-Sarmiento, A. P., Esparza-Estrada, C. E., Yáñez-Arenas, C. A.,
 conservatism and evolutionary dynamics in Octopodidae: A phylogenetic
 comparative approach. *Journal of Biogeography*, *53*(4), e70222.
 <https://doi.org/10.1111/jbi.70222>
+
+Saranchina, A., Mutin, A., Shchapova, E., Govorukhina, E., Gurkov, A.,
+Timofeyev, M., & Drozdova, P. (2026). Integrative taxonomy of the Baikal
+amphipod species complex *Eulimnogammarus vittatus* (Dybowsky, 1874)
+confirms the conservative threshold of patristic distances for species
+delimitation. *Hydrobiologia*.
+<https://doi.org/10.1007/s10750-026-06469-5>
 
 Schmid, C. M. (2025). *Spatio-temporal interpolation in archaeogenetics
 and archaeology: Computational methods for reconstructing human mobility
