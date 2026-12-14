@@ -1,0 +1,21 @@
+{
+  "skills": {
+    "proofread-comments": {
+      "commit": "d12cd38d6fc5e13b446af6dcdf3c95a3640a2789",
+      "computedHash": "b0ba33c7d76e21b564c7dd047b1a67a0ba66d1529a5f070dfeffe40f4956e0fe",
+      "installMode": "copy",
+      "skillPath": "skills/proofread-comments/SKILL.md",
+      "source": "dieghernan/agent-skills",
+      "sourceType": "github"
+    },
+    "proofread-docs": {
+      "commit": "d12cd38d6fc5e13b446af6dcdf3c95a3640a2789",
+      "computedHash": "6877fe933871d6407c7c91d1487ff0f67afe7e324904c01f8a1b497dcb008ae6",
+      "installMode": "copy",
+      "skillPath": "skills/proofread-docs/SKILL.md",
+      "source": "dieghernan/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
