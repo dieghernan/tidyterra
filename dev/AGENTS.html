@@ -226,16 +226,16 @@
 
 <div class="section level2">
 <h2 id="this-package">This package<a class="anchor" aria-label="anchor" href="#this-package"></a></h2>
-<p>This repository includes repo-local AI review assets under <code>.github/</code>. When an AI task names one of these agents or skills, load the repo-local definition first, before using any global user-level copy:</p>
+<p>This repository includes review agents under <code>.github/agents/</code> and skills under <code>.agents/skills/</code>, installed from <code>dieghernan/agent-skills</code>. When an AI task names one of these agents or skills, load the repo-local definition first, before using any global user-level copy:</p>
 <ul><li>
-<code>review-comments</code>: load <code>.github/agents/review-comments.agent.md</code> together with <code>.github/skills/proofread-comments/SKILL.md</code>.</li>
+<code>review-comments</code>: load <code>.github/agents/review-comments.agent.md</code> together with <code>.agents/skills/proofread-comments/SKILL.md</code>.</li>
 <li>
-<code>review-docs</code>: load <code>.github/agents/review-docs.agent.md</code> together with <code>.github/skills/proofread-docs/SKILL.md</code>.</li>
+<code>review-docs</code>: load <code>.github/agents/review-docs.agent.md</code> together with <code>.agents/skills/proofread-docs/SKILL.md</code>.</li>
 <li>
-<code>proofread-comments</code>: load <code>.github/skills/proofread-comments/SKILL.md</code>.</li>
+<code>proofread-comments</code>: load <code>.agents/skills/proofread-comments/SKILL.md</code>.</li>
 <li>
-<code>proofread-docs</code>: load <code>.github/skills/proofread-docs/SKILL.md</code>.</li>
-</ul><p>Treat <code>.github/agents/</code> and <code>.github/skills/</code> as the canonical, portable definitions for this package. They are intended to be shared across packages with the same AI documentation-review setup, so avoid hard-coded local paths such as user profile directories.</p>
+<code>proofread-docs</code>: load <code>.agents/skills/proofread-docs/SKILL.md</code>.</li>
+</ul><p>Treat <code>.github/agents/</code> and <code>.agents/skills/</code> as the portable definitions for this package. The skill source of truth is <code>dieghernan/agent-skills</code>; use <code>npx skills update --source dieghernan/agent-skills -p -y</code> to update installed copies, then review the changes and <code>skills-lock.json</code>. Avoid editing installed skills directly or adding hard-coded user profile paths.</p>
 <p>If a requested repo-local agent or skill is missing, say so briefly and fall back to the best available global or built-in workflow.</p>
 <p>For code linting in this package, first load the package with:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
