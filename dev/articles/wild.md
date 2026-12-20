@@ -32,8 +32,8 @@ axis.](wild_files/figure-html/tidyterra-wild-evolution-1.png)
 Al-Hashimi, A., Darwish, M., Al-farraj, N. S., Al-otaibi, N., Al-otaibi,
 A., Al-majed, M., Al-amri, S. S., & Boug, A. (2026). Escarpment refugia
 under threat: Climate-driven redistribution modeling of four endemic
-succulent species in Saudi Arabia. *BMC Ecology and Evolution*.
-<https://doi.org/10.1186/s12862-026-02582-0>
+succulent species in Saudi Arabia. *BMC Ecology and Evolution*, *26*(1),
+109. <https://doi.org/10.1186/s12862-026-02582-0>
 
 Aramburu, A., Beltran-Sanz, N., Raggio, J., Divakar, P. K., Pintado, A.,
 de los Ríos, A., & Sancho, L. G. (2026). Islands of biodiversity:
@@ -164,7 +164,7 @@ Concerned Scientists. <https://doi.org/10.47923/2024.15502>
 Dávalos-Martínez, A., Figueroa, D. S., Brancaccio-Pérez, E. S.,
 Santiago-Pérez, A. L., & Rosas-Espinoza, V. C. (2026). *Silene
 qumsiyehii* (Caryophyllaceae: Physolychnis): una nueva especie del
-centro-occidente de México. *Acta Botanica Mexicana*, (133).
+centro-occidente de México. *Acta Botanica Mexicana*, (133), e2655.
 <https://doi.org/10.21829/abm133.2026.2655>
 
 de Carvalho Alves, M. (2026). *Laboratory manual for environmental
@@ -221,7 +221,7 @@ Cushman, K., Dalagnol, R., Dalponte, M., Duncanson, L., Saatchi, S.,
 Seidl, R., Stereńczak, K., Laurin, G. V., Adu-Bredu, S.,
 Aguirre-Gutiérrez, J., Antonielli, B., Armston, J. D., Assis, M. L. R.
 de, Barbier, N., … Jucker, T. (2026). A global atlas of 3D woody
-ecosystem structure. *Nature Ecology & Evolution*.
+ecosystem structure. *Nature Ecology & Evolution*, *10*(12), 2282–2297.
 <https://doi.org/10.1038/s41559-026-03218-8>
 
 Friesová, K., Pustková, Š., Hubatka, P., Janišová, N., Nejeschlebová,
@@ -538,9 +538,9 @@ flora of the Western Ghats* \[Unpublished master's thesis, University of
 Edinburgh and Royal Botanic Garden Edinburgh\].
 <https://research-scotland.ac.uk/handle/20.500.12594/28823>
 
-Rustand, D., van Niekerk, J., Krainski, E., & Rue, H. (2026). *Bayesian
-survival, longitudinal, and joint models with INLA* (1st ed.). Chapman &
-Hall/CRC. <https://doi.org/10.1201/9781003646822>
+Rustand, D., van Niekerk, J., Krainski, E. T., & Rue, H. (2026).
+*Bayesian survival, longitudinal, and joint models with INLA* (1st ed.).
+Chapman & Hall/CRC. <https://doi.org/10.1201/9781003646822>
 
 Sales, C. M. M., Lopes, M. T. G., Santos, A. S., & Gaiotto, F. A.
 (2026). Uneven adaptive trajectories: Genomic variation, genomic offset,
