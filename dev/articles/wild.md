@@ -90,7 +90,7 @@ Bionda, A. (2025). *Biodiversity and environmental adaptation in small
 ruminants: Mapping temporal and spatial genomic changes in Italian sheep
 and goats* \[PhD thesis, Università degli Studi di Milano, Dipartimento
 di Scienze Agrarie e Ambientali - Produzione, Territorio, Agroenergia\].
-<https://air.unimi.it/handle/2434/1199177>
+<https://doi.org/10.13130/bionda-arianna_phd2025-12-16>
 
 Bionda, A., Negro, A., Grande, S., & Crepaldi, P. (2025). Mapping risks
 and landscapes: Conservation insights for Italian small ruminant
@@ -456,12 +456,28 @@ in Malaysia: A 31-year terrestrial reanalysis (1995–2025). *Bulletin of
 Atmospheric Science and Technology*, *7*(1), 35.
 <https://doi.org/10.1007/s42865-026-00152-2>
 
+Nascimento Souza, J. G. do, Filho, Marques do Nascimento, J., Silva
+Moraes, E. da, Caldas da Silva, T., Gonçalves de Andrade, J. K., Santos
+Lima, R. dos, Moura Zanine, A. de, Rodrigues Barros Brito, D., Costa
+Nascimento, T. V., Vieira Brito, S., & Leme da Cunha, I. A. (2026).
+Prevalence and current and future potential distribution of *Eimeria*
+spp. in goats in South America: A systematic review, meta-analysis and
+ecological niche modeling. *Ruminants*, *6*(4), 110.
+<https://doi.org/10.3390/ruminants6040110>
+
 Nityagovsky, N. N., Ananev, A. A., Suprun, A. R., Ogneva, Z. V.,
 Dneprovskaya, A. A., Tyunin, A. P., Dubrovina, A. S., Kiselev, K. V.,
 Sanina, N. M., & Aleynova, O. A. (2024). Distribution of *Plasmopara
 viticola* causing downy mildew in Russian Far East grapevines.
 *Horticulturae*, *10*(4), 326.
 <https://doi.org/10.3390/horticulturae10040326>
+
+O’Grady, E., Tam, J. C., Edwards, A. M., Casault, B., Clay, S., Cook, A.
+M., Daigle, R. M., Keith, D., Harbin, J., Heyer, C. den, Hubley, B., &
+McMahon, M. (2026). *Maritimes Ecosystem Approach (marea) R package to
+support an ecosystem approach to fisheries management* (No. 3755;
+Canadian Technical Report of Fisheries and Aquatic Sciences). Fisheries
+and Oceans Canada. <https://doi.org/10.60825/cbsa-tx29>
 
 Pérez-Girón, J. C., López-Bao, J. V., Díaz-Varela, E., &
 Álvarez-Álvarez, P. (2025). Predicting climate-related compositional
