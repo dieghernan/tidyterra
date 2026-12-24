@@ -1,5 +1,18 @@
 export const sourceRoot = "https://dieghernan.github.io/tidyterra/";
 
+// Index keys are "page.<hash>.md", or "page.html" in earlier versions. The
+// deployment of the index checks that the published site has this function.
+export function pageFromKey(key) {
+  const page = /^(index|(?:reference|articles)\/[\w.-]+?)(?:\.[0-9a-f]{12}\.md|\.html)$/.exec(key)?.[1];
+  return page ? page + ".html" : null;
+}
+
+// The model may cite an index key or a Markdown copy instead of its page.
+export function pageLink(href) {
+  if (!href.startsWith(sourceRoot)) return href;
+  return href.replace(/(?:\.[0-9a-f]{12})?\.md(?=$|[?#])/, ".html");
+}
+
 function makeLink(label, href) {
   const link = document.createElement("a");
   link.textContent = label;
@@ -33,7 +46,7 @@ export function protectMarkdown(content) {
 }
 
 function renderToken(token) {
-  if (token.type === "link") return makeLink(token.label, token.href).outerHTML;
+  if (token.type === "link") return makeLink(token.label, pageLink(token.href)).outerHTML;
   const code = document.createElement("code");
   code.textContent = token.text;
   if (token.type === "inline") return code.outerHTML;
@@ -77,21 +90,18 @@ export function observeChatSources(stream, onSources) {
 }
 
 function sourceDisclosure(chunks) {
-  const keys = new Set(chunks.map(chunk => chunk?.item?.key).filter(key =>
-    typeof key === "string" &&
-    /^(?:index\.html|(?:reference|articles)\/[\w.-]+\.html)$/.test(key)
-  ));
-  if (!keys.size) return null;
+  const pages = new Set(chunks.map(chunk => pageFromKey(chunk?.item?.key)).filter(Boolean));
+  if (!pages.size) return null;
 
   const details = document.createElement("details");
   details.className = "tidyterra-chat-sources";
   const summary = document.createElement("summary");
-  summary.textContent = `Sources consulted (${keys.size})`;
+  summary.textContent = `Sources consulted (${pages.size})`;
   const list = document.createElement("ul");
-  for (const key of keys) {
+  for (const page of pages) {
     const item = document.createElement("li");
-    const label = key === "index.html" ? "tidyterra overview" : key.replace(/\.html$/, "");
-    item.append(makeLink(label, new URL(key, sourceRoot).href));
+    const label = page === "index.html" ? "tidyterra overview" : page.replace(/\.html$/, "");
+    item.append(makeLink(label, new URL(page, sourceRoot).href));
     list.append(item);
   }
   details.append(summary, list);
