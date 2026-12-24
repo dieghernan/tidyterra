@@ -1,360 +1,91 @@
-
-import test from 'node:test';
 import assert from 'node:assert/strict';
+import test from 'node:test';
 import { executeSync } from './execute.mjs';
 
-const key = 'reference/example.html';
-const hash = 'new-hash';
+const doc = n => ({ key: `reference/p${n}.${String(n).padStart(12, '0')}.md`, content: `# ${n}` });
+const failure = status => Object.assign(new Error(`failed (${status})`), { status });
 
-const document = {
-  key,
-  html: '<html>New content</html>'
-};
-
-const remote = {
-  id: 'remote-1',
-  key,
-  source_id: 'builtin'
-};
-
-function setup({
-  previous = {},
-  existing = [remote],
-  failUpload = false
-} = {}) {
-  const saved = [];
+// A small stand-in for the instance. Items are indexed when the sync waits.
+function setup({ existing = [], onUpload = () => {}, index = () => 'completed', ...options } = {}) {
+  let id = 0;
+  let clock = 0;
+  const items = existing.map(item => ({ source_id: 'builtin', status: 'completed', id: `old-${id++}`, ...item }));
   const calls = [];
-
-  const options = {
-    cf: async () => {
-      throw new Error('Unexpected Cloudflare request');
-    },
-    documents: [document],
-    current: { [key]: hash },
-    previous,
-    existing,
-    manifestPath: 'test-manifest.json',
-    save: async (_, state) => {
-      saved.push(structuredClone(state));
-    },
-    upload: async (_, doc, item) => {
-      calls.push({
-        key: doc.key,
-        existing: item?.id
-      });
-
-      if (failUpload) {
-        throw new Error('POST failed (429)');
-      }
-    },
-    log: () => {},
-    sleep: async () => {}
+  const waits = [];
+  const cf = async (path, { method = 'GET', body } = {}) => {
+    if (method === 'GET') return { result: items.map(item => ({ ...item })), result_info: { total_count: items.length } };
+    if (method === 'DELETE') {
+      const position = items.findIndex(item => path === `/items/${item.id}`);
+      calls.push(`DELETE ${items.splice(position, 1)[0].key}`);
+      return;
+    }
+    const key = body.get('file').name;
+    calls.push(`POST ${key}`);
+    onUpload(key, calls);
+    items.push({ id: `new-${id++}`, key, source_id: 'builtin', status: 'queued' });
   };
-
-  return { options, saved, calls };
+  const run = documents => executeSync({
+    cf, documents, uploadDelayMs: 2000, pollMs: 15000, log: () => {}, now: () => clock,
+    sleep: async ms => {
+      waits.push(ms);
+      clock += ms;
+      if (ms === 15000) for (const item of items) if (item.status === 'queued') item.status = index(item.key, calls);
+    },
+    ...options
+  });
+  return { run, items, calls, waits };
 }
 
-test('unchanged document causes no upload', async () => {
-  const ctx = setup({
-    previous: { [key]: hash }
-  });
-
-  const result = await executeSync(ctx.options);
-
-  assert.equal(result.uploaded, 0);
-  assert.equal(result.skipped, 1);
-  assert.equal(ctx.calls.length, 0);
-});
-
-test('missing-only uploads absent documents and leaves replacements pending', async () => {
-  const { options, calls, saved } = setup();
-  const absent = { key: 'reference/absent.html', html: '<p>New</p>' };
-  const result = await executeSync({
-    ...options,
-    documents: [document, absent],
-    current: { [key]: hash, [absent.key]: 'absent-hash' },
-    missingOnly: true
-  });
-
-  assert.deepEqual(calls, [{ key: absent.key, existing: undefined }]);
-  assert.deepEqual(result, { uploaded: 1, skipped: 0, deleted: 0, pending: 1 });
-  assert.deepEqual(saved.at(-1), { [absent.key]: 'absent-hash' });
-});
-
-test('changed document updates the manifest', async () => {
-  const ctx = setup({
-    previous: { [key]: 'old-hash' }
-  });
-
-  const result = await executeSync(ctx.options);
-
-  assert.equal(result.uploaded, 1);
-  assert.deepEqual(ctx.saved[0], {});
-  assert.deepEqual(ctx.saved.at(-1), {
-    [key]: hash
-  });
-});
-
-test('failed upload invalidates the previous hash', async () => {
-  const ctx = setup({
-    previous: { [key]: 'old-hash' },
-    failUpload: true
-  });
-
-  await assert.rejects(
-    executeSync(ctx.options),
-    /POST failed \(429\)/
-  );
-
-  assert.deepEqual(ctx.saved.at(-1), {});
-  assert.equal(ctx.calls.length, 1);
-});
-
-test('next execution restores a missing document', async () => {
-  const ctx = setup({
-    previous: { [key]: hash },
-    existing: []
-  });
-
-  const result = await executeSync(ctx.options);
-
-  assert.equal(result.uploaded, 1);
-  assert.equal(ctx.calls[0].existing, undefined);
-  assert.deepEqual(ctx.saved.at(-1), {
-    [key]: hash
-  });
-});
-
-test('completed uploads survive a later failure', async () => {
-  const secondKey = 'reference/second.html';
-  const saved = [];
-  const uploaded = [];
-
-  const options = {
-    cf: async () => {},
-    documents: [
-      document,
-      { key: secondKey, html: '<html>Second</html>' }
-    ],
-    current: {
-      [key]: hash,
-      [secondKey]: 'second-hash'
-    },
-    previous: {},
-    existing: [],
-    manifestPath: 'test-manifest.json',
-    save: async (_, state) => {
-      saved.push(structuredClone(state));
-    },
-    upload: async (_, doc) => {
-      uploaded.push(doc.key);
-
-      if (doc.key === secondKey) {
-        throw new Error('Simulated failure');
-      }
-    },
-    log: () => {}
-  };
-
-  await assert.rejects(
-    executeSync(options),
-    /Simulated failure/
-  );
-
-  assert.deepEqual(uploaded, [key, secondKey]);
-  assert.deepEqual(saved.at(-1), {
-    [key]: hash
-  });
-});
-
-
-test('DELETE succeeds, POST fails, and next run recovers', async () => {
-  const saved = [];
-  const operations = [];
-  let remoteExists = true;
-  let failPost = true;
-
-  const cf = async (path, options = {}) => {
-    const method = options.method ?? 'GET';
-    operations.push(method);
-
-    if (method === 'DELETE') {
-      remoteExists = false;
-      return { success: true };
-    }
-
-    if (method === 'POST') {
-      if (failPost) {
-        throw new Error('Cloudflare request failed: POST /items (429)');
-      }
-
-      remoteExists = true;
-      return { success: true };
-    }
-
-    throw new Error(`Unexpected request: ${method} ${path}`);
-  };
-
-  const makeOptions = (previous) => ({
-    cf,
-    documents: [document],
-    current: { [key]: hash },
-    previous,
-    existing: remoteExists ? [remote] : [],
-    manifestPath: 'test-manifest.json',
-    save: async (_, state) => {
-      saved.push(structuredClone(state));
-    },
-    log: () => {},
-    sleep: async () => {}
-  });
-
-  await assert.rejects(
-    executeSync(makeOptions({ [key]: 'old-hash' })),
-    /POST \/items \(429\)/
-  );
-
-  assert.equal(remoteExists, false);
-  assert.deepEqual(saved.at(-1), {});
-
-  failPost = false;
-
-  const result = await executeSync(
-    makeOptions(saved.at(-1))
-  );
-
-  assert.equal(result.uploaded, 1);
-  assert.equal(remoteExists, true);
-  assert.deepEqual(saved.at(-1), { [key]: hash });
-  assert.deepEqual(operations, ['DELETE', 'POST', 'POST']);
-});
-
-
-test('maxUploads limits uploads and preserves pending documents', async () => {
-  const documents = Array.from({ length: 8 }, (_, i) => ({
-    key: `reference/page-${i}.html`,
-    html: `<html>Page ${i}</html>`
-  }));
-
-  const current = Object.fromEntries(
-    documents.map((doc, i) => [doc.key, `hash-${i}`])
-  );
-
-  const uploaded = [];
-  const saved = [];
-
-  const result = await executeSync({
-    cf: async () => {
-      throw new Error('Unexpected Cloudflare request');
-    },
-    documents,
-    current,
-    previous: {},
-    existing: [],
-    manifestPath: 'test-manifest.json',
-    maxUploads: 5,
-    upload: async (_, doc) => {
-      uploaded.push(doc.key);
-    },
-    save: async (_, state) => {
-      saved.push(structuredClone(state));
-    },
-    log: () => {}
-  });
-
-  assert.equal(result.uploaded, 5);
-  assert.equal(result.skipped, 0);
-  assert.equal(uploaded.length, 5);
-  assert.equal(Object.keys(saved.at(-1)).length, 5);
-
-  for (const doc of documents.slice(5)) {
-    assert.equal(
-      Object.hasOwn(saved.at(-1), doc.key),
-      false
-    );
-  }
-});
-
-test('lagging inventory does not replay uploads or trigger early pruning', async () => {
-  const documents = Array.from({ length: 12 }, (_, i) => ({
-    key: `reference/page-${i}.html`,
-    html: `<html>Page ${i}</html>`
-  }));
-  const current = Object.fromEntries(
-    documents.map(doc => [doc.key, doc.key])
-  );
-  const stale = { id: 'stale', key: 'reference/stale.html', source_id: 'builtin' };
-  const operations = [];
-  const confirmedThisRun = new Set();
-  let previous = {};
-
-  const options = {
-    cf: async (path, { method, body }) => {
-      if (method === 'POST') {
-        assert.equal(path, '/items');
-        operations.push(['POST', body.get('file').name]);
-      } else {
-        operations.push([method, path]);
-      }
-      return { success: true };
-    },
-    documents,
-    current,
-    existing: [stale],
-    manifestPath: 'test-manifest.json',
-    prune: true,
-    maxUploads: 5,
-    save: async (_, state) => {
-      previous = structuredClone(state);
-    },
-    log: () => {}
-  };
-
-  for (const [uploaded, pending, deleted] of [[5, 7, 0], [5, 2, 0], [2, 0, 1]]) {
-    const result = await executeSync({ ...options, previous, confirmedThisRun });
-    assert.deepEqual([result.uploaded, result.pending, result.deleted], [
-      uploaded, pending, deleted
-    ]);
-  }
-
-  assert.deepEqual(operations, [
-    ...documents.map(doc => ['POST', doc.key]),
-    ['DELETE', '/items/stale']
+test('previous versions are deleted only after every new one is indexed', async () => {
+  const { run, calls } = setup({ existing: [
+    { key: 'reference/p1.html' }, { key: 'reference/gone.aaaaaaaaaaaa.md' },
+    { key: 'notes.md' }, { key: 'reference/p2.html', source_id: 'r2:other' }
+  ] });
+  assert.deepEqual(await run([doc(1), doc(2)]), { uploaded: 2, deleted: 2 });
+  assert.deepEqual(calls, [
+    `POST ${doc(1).key}`, `POST ${doc(2).key}`,
+    'DELETE reference/p1.html', 'DELETE reference/gone.aaaaaaaaaaaa.md'
   ]);
-  assert.deepEqual(previous, current);
-
-  const result = await executeSync({
-    ...options,
-    previous,
-    existing: documents.slice(1).map(({ key }) => ({
-      key, id: key, source_id: 'builtin'
-    }))
-  });
-  assert.equal(result.uploaded, 1);
-  assert.equal(result.pending, 0);
-  assert.deepEqual(operations.at(-1), ['POST', documents[0].key]);
 });
 
-test('waits between document uploads without delaying the first', async () => {
-  const waits = [];
-  const uploaded = [];
-  const docs = [
-    { key: 'reference/a.html', html: '<p>A</p>' },
-    { key: 'reference/b.html', html: '<p>B</p>' },
-    { key: 'reference/c.html', html: '<p>C</p>' }
-  ];
-  await executeSync({
-    cf: async () => {},
-    documents: docs,
-    current: Object.fromEntries(docs.map(doc => [doc.key, doc.key])),
-    previous: {},
-    existing: [],
-    manifestPath: 'test-manifest.json',
-    upload: async (_, doc) => uploaded.push(doc.key),
-    save: async () => {},
-    sleep: async ms => waits.push(ms),
-    log: () => {}
-  });
-  assert.deepEqual(waits, [2000, 2000]);
-  assert.deepEqual(uploaded, docs.map(doc => doc.key));
+test('unchanged documents need no requests beyond the listing', async () => {
+  const { run, calls, waits } = setup({ existing: [{ key: doc(1).key }] });
+  assert.deepEqual(await run([doc(1)]), { uploaded: 0, deleted: 0 });
+  assert.deepEqual([calls, waits], [[], []]);
+});
+
+test('uploads are spaced and the inventory is refreshed after each batch', async () => {
+  const { run, calls, waits } = setup();
+  await run(Array.from({ length: 12 }, (_, n) => doc(n)));
+  assert.equal(calls.length, 12);
+  assert.equal(waits.filter(ms => ms === 2000).length, 12);
+});
+
+test('a document that fails to index is replaced and tried again', async () => {
+  const { run, calls } = setup({ index: (key, calls) => calls.length === 1 ? 'error' : 'completed' });
+  await run([doc(1)]);
+  assert.deepEqual(calls, [`POST ${doc(1).key}`, `DELETE ${doc(1).key}`, `POST ${doc(1).key}`]);
+});
+
+test('persistent indexing errors stop the sync and keep previous versions', async () => {
+  const { run, items } = setup({ existing: [{ key: 'reference/p1.html' }], index: () => 'error' });
+  await assert.rejects(run([doc(1)]), /after 3 attempts/);
+  assert.ok(items.some(item => item.key === 'reference/p1.html'));
+});
+
+test('temporary upload failures are retried but authorization failures are not', async () => {
+  for (const error of [failure(429), failure(503), new DOMException('late', 'TimeoutError')]) {
+    const { run, calls } = setup({ onUpload: (key, calls) => { if (calls.length === 1) throw error; } });
+    await run([doc(1)]);
+    assert.equal(calls.length, 2);
+  }
+  const { run, calls } = setup({ onUpload: () => { throw failure(403); } });
+  await assert.rejects(run([doc(1)]), /403/);
+  assert.equal(calls.length, 1);
+});
+
+test('indexing that never finishes stops the sync and keeps previous versions', async () => {
+  const { run, items } = setup({ existing: [{ key: 'reference/p1.html' }], index: () => 'queued', timeoutMs: 60000 });
+  await assert.rejects(run([doc(1)]), /Still indexing reference\/p1\./);
+  assert.ok(items.some(item => item.key === 'reference/p1.html'));
 });
