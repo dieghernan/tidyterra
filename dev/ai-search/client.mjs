@@ -1,7 +1,7 @@
 import { setTimeout as delay } from 'node:timers/promises';
 
-// Reads and deletes can be retried safely. Uploads are not retried because a
-// duplicate-key response could conceal an upload that already succeeded.
+// Every request can be retried safely: an upload's key identifies its content,
+// so a duplicate-key response means that the document is already there.
 export function createCloudflareClient(base, token, {
   fetchImpl = fetch, sleep = delay, now = Date.now, log = console.warn
 } = {}) {
@@ -18,7 +18,7 @@ export function createCloudflareClient(base, token, {
       if (response.status === 404 && retryingDelete) {
         return { success: true, result: null };
       }
-      if (response.status === 429 && ['GET', 'DELETE'].includes(method) && attempt < 5) {
+      if (response.status === 429 && attempt < 5) {
         const header = response.headers.get('Retry-After');
         const seconds = header?.trim() ? Number(header) : NaN;
         const date = header ? Date.parse(header) : NaN;

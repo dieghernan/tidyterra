@@ -4,20 +4,31 @@ The pkgdown site's experimental assistant uses Cloudflare AI Search instance `ti
 namespace `default`. Its public chat component is pinned to version 0.0.43 in
 `pkgdown/_pkgdown.yml`. The search API token is never sent to the browser.
 
-The ingestion approach is adapted from Chulapa's `scripts/sync-ai-search.mjs`.
 Only the published site's root home page, reference and articles are indexed.
-The GitHub workflow reads these from the root of the `gh-pages` branch;
-development and archived copies, navigation and sidebars are excluded. Source
-URLs and absolute links are included for citations. The assistant does not run R.
+The workflow reads them from the root of the `gh-pages` branch. The HTML decides
+which pages enter, so redirects and `noindex` pages stay out, and the Markdown
+copy that pkgdown publishes next to each page is what gets uploaded. Links are
+made absolute and lead to the HTML pages, and a `Source:` line gives each page's
+address for citations. Printed R output is kept because the assistant relies on
+it for its examples. Code comments that start a line change from `#` to `#'`,
+because Cloudflare takes them for headings and would split the examples there.
+The assistant does not run R.
 
 ## Update the index
 
-After any successful `pkgdown-gh-pages` workflow, `ai-search.yaml` reads the
-published `gh-pages` branch, updates the index and applies the system prompt from
-`settings.json` after a successful sync. This includes deployments triggered by
-version tags. Automatic updates require the repository variable
-`AI_SEARCH_AUTO_SYNC` to be set to `true`; the workflow can also be run manually.
-The `reconcile` mode does not update the remote prompt.
+After a successful `pkgdown-gh-pages` workflow for a released version,
+`ai-search.yaml` reads the published `gh-pages` branch, updates the index and
+applies the system prompt from `settings.json` after a successful sync. The
+version comes from `DESCRIPTION` in the commit that was built, whether from
+`main`, `release` or a tag. Development versions, such as 1.3.1.9000, never
+change the index or the prompt. Automatic updates require the repository
+variable `AI_SEARCH_AUTO_SYNC` to be set to `true`; the workflow can also be run
+manually.
+
+This follows pkgdown's automatic development mode. The workflow and the sync
+always run from `main`, and wait until the released `tidyterra-chat.mjs`
+understands Markdown keys (`pageFromKey()`); otherwise the released chat would
+stop listing the sources it consulted.
 
 Configure this repository variable and secrets before enabling automated updates:
 
@@ -28,50 +39,35 @@ Configure this repository variable and secrets before enabling automated updates
 Local commands, from this directory, using Node.js 24:
 
 ```sh
-npm ci
 npm test
 node sync.mjs site --dry-run
-node --env-file=.env sync.mjs site --prune
-node smoke.mjs
+node --env-file=.env sync.mjs site
 ```
 
 Here `site` is a checkout of the published `gh-pages` branch. Alternatively pass
 a complete pkgdown build directory. Use the release root, not `docs/dev`, to keep
 source links and version information consistent. A local `.env` may contain
-`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`; it is ignored by Git.
-Dry runs write cleaned documents to the ignored `preview` directory.
+`CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`; it is ignored by Git. Set
+`AI_SEARCH_INSTANCE` to sync a test instance instead of the published one.
+Dry runs write the prepared documents to the ignored `preview` directory.
 
-All documents are validated and the complete existing item list is read before
-uploading. Existing built-in keys are deleted before uploading their replacement,
-because POST rejects duplicate keys. A failed replacement stops the sync and may
-leave that page absent until the next successful run.
-Reads and deletes retry HTTP 429 responses up to five times, honoring
-`Retry-After` with a cumulative wait budget of five minutes per operation.
-A DELETE returning 404 after an overload retry is treated as completed, as
-Cloudflare documents that the earlier delete may already have succeeded.
-Other failures still stop the sync. Uploads are not automatically replayed.
-`--prune` removes stale documentation keys only after all uploads succeed and a
-complete item listing is available. Indexing is asynchronous; upload completion
-does not establish that every document is searchable yet.
+Every key carries a hash of its content, for example
+`reference/filter.Spat.0123456789ab.md`. Comparing keys with the remote inventory
+shows what changed, so there is no manifest to store or recover. The sync:
 
-## Store and recover the manifest
+1. Validates all documents before making any remote change.
+2. Uploads the missing ones in batches of up to five, two seconds apart, and
+   refreshes the inventory after each batch. Faster uploads were throttled.
+3. Waits until Cloudflare reports every document as `completed`. Indexing takes
+   several minutes, and the wait ends with an error after 20 minutes.
+4. Deletes the versions that were replaced and the pages that no longer exist.
 
-The workflow stores `manifest.json` in the dedicated `ai-search-manifest`
-branch. The branch is created on the first run that writes a manifest. The
-workflow commits changes after synchronization, including recorded progress
-when the sync step fails. GitHub Actions cache cleanup does not affect the
-branch.
-
-If the branch or manifest is missing, or the manifest is invalid, the workflow
-rebuilds it by comparing the published pages with the files downloaded from
-Cloudflare. It stops before changing the index if an existing document cannot
-be downloaded or matched to a unique key. Otherwise, it proceeds with the
-usual incremental sync. To rebuild only the manifest, dispatch the workflow
-with `reconcile`.
-
-The manifest contains hashes. To restore content, sync from a known-good
-pkgdown build. After a sync, wait for Cloudflare indexing to complete and check
-for indexing errors and links to the published documentation.
+Previous versions stay in the index until step 4, so a failed run never leaves a
+page absent. Documents that Cloudflare could not index and uploads that failed
+temporarily are tried up to three times. Requests retry HTTP 429 responses up to
+five times, honoring `Retry-After` with a cumulative wait budget of five minutes.
+To resume after a failure, run the workflow again. To restore earlier content,
+sync from a known-good pkgdown build.
 
 ## Cloudflare settings
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createCloudflareClient } from './client.mjs';
-import { uploadDocument } from './items.mjs';
+import { deleteItem, uploadDocument } from './items.mjs';
 
 function client(responses, overrides = {}) {
   const requests = [];
@@ -22,12 +22,10 @@ const throttled = retryAfter => new Response('Temporarily overloaded', {
   status: 429, headers: retryAfter ? { 'Retry-After': retryAfter } : {}
 });
 
-test('replacement recovers when a throttled DELETE actually removed the item', async () => {
-  const { cf, requests, waits } = client([throttled('2'), new Response('', { status: 404 }), ok()]);
-  await uploadDocument(cf, { key: 'index.html', html: '<p>updated</p>' }, {
-    id: 'old', key: 'index.html', source_id: 'builtin'
-  });
-  assert.deepEqual(requests.map(request => request.method), ['DELETE', 'DELETE', 'POST']);
+test('a throttled DELETE that actually removed the item counts as done', async () => {
+  const { cf, requests, waits } = client([throttled('2'), new Response('', { status: 404 })]);
+  await deleteItem(cf, { id: 'old' });
+  assert.deepEqual(requests.map(request => request.method), ['DELETE', 'DELETE']);
   assert.deepEqual(waits, [2000]);
 });
 
@@ -69,9 +67,9 @@ test('initial DELETE 404 and authorization failures are not hidden', async () =>
   }
 });
 
-test('POST overload is reported without replaying uploads', async () => {
-  const { cf, requests, waits } = client([throttled('1')]);
-  await assert.rejects(cf('/items', { method: 'POST' }), /POST \/items \(429\)/);
-  assert.equal(requests.length, 1);
-  assert.deepEqual(waits, []);
+test('a throttled upload is retried and an existing key counts as uploaded', async () => {
+  const { cf, requests, waits } = client([throttled('1'), new Response('', { status: 409 })]);
+  await uploadDocument(cf, { key: 'index.0123456789ab.md', content: '# tidyterra' });
+  assert.deepEqual(requests.map(request => request.method), ['POST', 'POST']);
+  assert.deepEqual(waits, [1000]);
 });

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { observeChatSources, protectMarkdown, sourceRoot } from '../../pkgdown/assets/tidyterra-chat.mjs';
+import { observeChatSources, pageFromKey, pageLink, protectMarkdown, sourceRoot } from '../../pkgdown/assets/tidyterra-chat.mjs';
 
 test('links chat sources to the published documentation', () => {
   assert.equal(sourceRoot, 'https://dieghernan.github.io/tidyterra/');
@@ -9,6 +9,18 @@ test('links chat sources to the published documentation', () => {
     new URL('reference/geom_spatraster.html', sourceRoot).href,
     'https://dieghernan.github.io/tidyterra/reference/geom_spatraster.html'
   );
+});
+
+test('index keys and Markdown addresses lead to the HTML pages', () => {
+  assert.equal(pageFromKey('index.0123456789ab.md'), 'index.html');
+  assert.equal(pageFromKey('reference/filter.Spat.0123456789ab.md'), 'reference/filter.Spat.html');
+  assert.equal(pageFromKey('articles/faqs.html'), 'articles/faqs.html');
+  for (const key of ['reference/filter.Spat.md', 'dev/index.html', 'notes.txt', undefined]) {
+    assert.equal(pageFromKey(key), null);
+  }
+  assert.equal(pageLink(sourceRoot + 'reference/filter.Spat.0123456789ab.md#value'), sourceRoot + 'reference/filter.Spat.html#value');
+  assert.equal(pageLink(sourceRoot + 'articles/faqs.md'), sourceRoot + 'articles/faqs.html');
+  assert.equal(pageLink('https://example.org/README.md'), 'https://example.org/README.md');
 });
 
 test('system prompt cites the published documentation, not the dev site', async () => {
@@ -28,11 +40,12 @@ test('AI Search workflow deploys the published docs and repository prompt', asyn
   assert.ok(workflowRun);
   assert.doesNotMatch(workflowRun, /branches:/);
   assert.match(workflow, /vars\.AI_SEARCH_AUTO_SYNC == 'true'/);
-  assert.match(workflow, /cf ai-search update tidyterra-ai-search --namespace default --system-prompt-ai-search/);
-  assert.match(workflow, /if: \$\{\{ github\.event_name != 'workflow_dispatch' \|\| inputs\.mode != 'reconcile' \}\}/);
+  assert.match(workflow, /cf ai-search update tidyterra-ai-search --namespace default --system-prompt-ai-search "\$prompt" > \/dev\/null\n/);
+  assert.equal(workflow.split("if: ${{ steps.release.outputs.ready == 'true' }}").length, 4);
+  assert.match(workflow, /is not a release\. The index was not changed/);
   assert.ok(workflow.indexOf('      - name: Sync Cloudflare AI Search') < workflow.indexOf('      - name: Update AI Search assistant prompt'));
-  assert.match(workflow, /node sync\.mjs site --reconcile/);
-  assert.match(workflow, /args=\(site --all-batches --recover-manifest\)/);
+  assert.match(workflow, /run: node sync\.mjs site\n/);
+  assert.match(workflow, /AI_SEARCH_MAX_UPLOADS: '5'/);
   assert.doesNotMatch(workflow, /site\/dev|--development/);
 });
 

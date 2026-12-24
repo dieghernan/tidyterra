@@ -16,17 +16,18 @@ export async function listItems(cf) {
   return existing;
 }
 
-export async function uploadDocument(cf, { key, html }, existing) {
-  // POST rejects duplicate keys. DELETE removes the old managed file and index
-  // before uploading its replacement; PUT /items only schedules indexing.
-  const form = new FormData();
-  form.append('file', new Blob([html], { type: 'text/html' }), key);
-  if (existing) {
-    if (existing.source_id !== 'builtin' || existing.key !== key || !existing.id) {
-      throw new Error(`Refusing to replace an unmanaged or unidentified item: ${key}`);
-    }
-    console.log(`Replacing ${key} (Cloudflare ID: ${existing.id})`);
-    await cf(`/items/${encodeURIComponent(existing.id)}`, { method: 'DELETE' });
+export async function uploadDocument(cf, { key, content }) {
+  const body = new FormData();
+  body.append('file', new Blob([content], { type: 'text/markdown' }), key);
+  try {
+    await cf('/items', { method: 'POST', body });
+  } catch (error) {
+    // The key identifies the content, so an existing key is the same document,
+    // for example after an upload whose response was lost.
+    if (error.status !== 409) throw error;
   }
-  await cf('/items', { method: 'POST', body: form });
+}
+
+export async function deleteItem(cf, item) {
+  await cf(`/items/${encodeURIComponent(item.id)}`, { method: 'DELETE' });
 }
