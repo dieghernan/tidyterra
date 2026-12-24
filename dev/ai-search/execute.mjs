@@ -1,112 +1,91 @@
-
 import { setTimeout as delay } from 'node:timers/promises';
-import { planSync } from './plan.mjs';
-import { uploadDocument } from './items.mjs';
-import { writeManifest } from './manifest.mjs';
-import { includePage } from './content.mjs';
+import { deleteItem, listItems, uploadDocument } from './items.mjs';
+import { managedKey } from './content.mjs';
 
+function temporary(error) {
+  return error.name === 'TimeoutError' || error instanceof TypeError ||
+    error.status === 429 || error.status >= 500;
+}
+
+// Uploads the documents that are missing, waits until Cloudflare has indexed
+// all of them and only then removes the versions that they replace, so no page
+// is ever absent. An interrupted run is resumed by running it again.
 export async function executeSync({
   cf,
   documents,
-  current,
-  previous,
-  existing,
-  confirmedThisRun = new Set(),
-  manifestPath,
-  prune = false,
-  missingOnly = false,
-  upload = uploadDocument,
-  save = writeManifest,
-  log = console.log,
-  maxUploads = Infinity,
+  maxUploads = 5,
+  maxAttempts = 3,
   uploadDelayMs = 2000,
-  sleep = delay
+  pollMs = 15000,
+  timeoutMs = 20 * 60 * 1000,
+  sleep = delay,
+  now = Date.now,
+  log = console.log
 }) {
-  const plan = planSync(
-    documents.map(doc => ({
-      ...doc,
-      hash: current[doc.key]
-    })),
-    previous,
-    existing,
-    confirmedThisRun
-  );
+  const wanted = new Set(documents.map(doc => doc.key));
+  const attempts = new Map();
+  // The inventory may lag behind the requests that already succeeded.
+  const accepted = new Set();
+  const removed = new Set();
+  let deadline = now() + timeoutMs;
+  let reported;
 
-  const state = { ...(previous ?? {}) };
-  let uploaded = 0;
-  let deleted = 0;
+  for (;;) {
+    // Refresh the remote inventory before each batch.
+    const items = new Map((await listItems(cf))
+      .filter(item => item.source_id === 'builtin' && !removed.has(item.id))
+      .map(item => [item.key, item]));
+    const missing = documents.filter(doc =>
+      items.has(doc.key) ? items.get(doc.key).status === 'error' : !accepted.has(doc.key));
 
-  log(
-    `Sync plan: ${plan.upload.length} uploads, ` +
-    `${plan.skip.length} unchanged.`
-  );
-
-  const candidates = missingOnly
-    ? plan.upload.filter(document => !document.existing)
-    : plan.upload;
-
-  let firstUpload = true;
-  for (const document of candidates.slice(0, maxUploads)) {
-    if (!firstUpload && uploadDelayMs > 0) await sleep(uploadDelayMs);
-    firstUpload = false;
-    // Remove the trusted hash before any remote mutation.
-    delete state[document.key];
-    await save(manifestPath, state);
-
-    await upload(cf, document, document.existing);
-
-    state[document.key] = current[document.key];
-    await save(manifestPath, state);
-    confirmedThisRun.add(document.key);
-
-    uploaded++;
-    log(`Uploaded ${document.key}`);
-  }
-
-  const pending = plan.upload.length - uploaded;
-
-  if (pending > 0) {
-    log(
-      `${pending} documents remain pending. ` +
-      'Pruning deferred until uploads are complete.'
-    );
-  }
-
-  if (prune && !missingOnly && pending === 0) {
-    const wanted = new Set(documents.map(doc => doc.key));
-
-    for (const item of existing) {
-      if (
-        item.source_id === 'builtin' &&
-        item.id &&
-        includePage(item.key) &&
-        !wanted.has(item.key)
-      ) {
-        await cf(`/items/${encodeURIComponent(item.id)}`, {
-          method: 'DELETE'
-        });
-
-        delete state[item.key];
-        await save(manifestPath, state);
-
-        deleted++;
-        log(`Deleted stale document ${item.key}`);
+    if (!missing.length) {
+      const indexing = documents.filter(doc => items.get(doc.key)?.status !== 'completed');
+      if (!indexing.length) break;
+      if (now() >= deadline) {
+        throw new Error(
+          `Still indexing ${indexing.map(doc => doc.key).join(', ')}. Previous versions were kept.`
+        );
       }
+      if (indexing.length !== reported) log(`Waiting for ${indexing.length} documents to be indexed.`);
+      reported = indexing.length;
+      await sleep(pollMs);
+      continue;
     }
+
+    log(`${missing.length} documents to upload, ${documents.length - missing.length} present.`);
+    // Small, spaced batches: Cloudflare throttled faster uploads.
+    for (const doc of missing.slice(0, maxUploads)) {
+      const attempt = (attempts.get(doc.key) ?? 0) + 1;
+      if (attempt > maxAttempts) {
+        throw new Error(
+          `Could not index ${doc.key} after ${maxAttempts} attempts. Previous versions were kept.`
+        );
+      }
+      attempts.set(doc.key, attempt);
+      if (items.has(doc.key)) {
+        await deleteItem(cf, items.get(doc.key));
+        removed.add(items.get(doc.key).id);
+        accepted.delete(doc.key);
+      }
+      try {
+        await uploadDocument(cf, doc);
+        accepted.add(doc.key);
+        log(`Uploaded ${doc.key}`);
+      } catch (error) {
+        if (!temporary(error)) throw error;
+        log(`Upload of ${doc.key} failed (attempt ${attempt}/${maxAttempts}): ${error.message}`);
+      }
+      await sleep(uploadDelayMs);
+    }
+    deadline = now() + timeoutMs;
   }
 
-  for (const key of Object.keys(state)) {
-    if (!Object.hasOwn(current, key)) {
-      delete state[key];
-    }
+  let deleted = 0;
+  for (const item of await listItems(cf)) {
+    if (item.source_id !== 'builtin' || !item.id || !managedKey(item.key) || wanted.has(item.key)) continue;
+    await deleteItem(cf, item);
+    deleted++;
+    log(`Deleted ${item.key}`);
   }
-
-  await save(manifestPath, state);
-
-  return {
-    uploaded,
-    skipped: plan.skip.length,
-    deleted,
-    pending
-  };
+  return { uploaded: attempts.size, deleted };
 }

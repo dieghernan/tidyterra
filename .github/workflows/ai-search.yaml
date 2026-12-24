@@ -3,12 +3,6 @@ name: Index docs in Cloudflare AI Search
 
 on:
   workflow_dispatch:
-    inputs:
-      mode:
-        description: Operation to run
-        type: choice
-        default: reconcile
-        options: [reconcile, sync, sync-and-prune]
   workflow_run:
     workflows: [pkgdown-gh-pages]
     types: [completed]
@@ -29,8 +23,6 @@ jobs:
         vars.AI_SEARCH_AUTO_SYNC == 'true' &&
         github.event.workflow_run.conclusion == 'success'))
 
-    permissions:
-      contents: write
     runs-on: ubuntu-latest
 
     defaults:
@@ -54,55 +46,54 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: '24'
-          cache: npm
-          cache-dependency-path: dev/ai-search/package-lock.json
-
-      - name: Install dependencies
-        run: npm ci
 
       - name: Run tests
         run: npm test
 
-      - name: Restore AI Search manifest
+      # Development versions are published in dev/ and must not change the index.
+      # The released chat must also understand the Markdown keys, or it stops
+      # listing its sources. A manual run syncs the released site as it is.
+      - name: Check the published release
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash manifest-branch.sh restore
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ -n "$HEAD_SHA" ]; then
+            version="$(gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GITHUB_REPOSITORY/contents/DESCRIPTION?ref=$HEAD_SHA" |
+              sed -n 's/^Version:[[:space:]]*//p' | tr -d '\r')"
+            if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+              echo "::notice::Version $version is not a release. The index was not changed."
+              exit 0
+            fi
+          fi
+          if ! grep -q 'export function pageFromKey' site/tidyterra-chat.mjs; then
+            echo "::notice::The released site does not support Markdown keys yet. The index was not changed."
+            exit 0
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Sync Cloudflare AI Search
-        id: sync
+        if: ${{ steps.release.outputs.ready == 'true' }}
         timeout-minutes: 60
-        run: |
-          if [[ "$RECONCILE" == "true" ]]; then
-            node sync.mjs site --reconcile
-            exit $?
-          fi
-          args=(site --all-batches --recover-manifest)
-          if [[ "$PRUNE" == "true" ]]; then
-            args+=(--prune)
-          fi
-          node sync.mjs "${args[@]}"
+        run: node sync.mjs site
         env:
-          RECONCILE: ${{ inputs.mode == 'reconcile' }}
-          PRUNE: ${{ github.event_name == 'workflow_run' || inputs.mode == 'sync-and-prune' }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_SEARCH }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           AI_SEARCH_MAX_UPLOADS: '5'
 
-      - name: Save AI Search manifest
-        if: ${{ !cancelled() && (steps.sync.outcome == 'success' || steps.sync.outcome == 'failure') && hashFiles('dev/ai-search/manifest.json') != '' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash manifest-branch.sh save
-
       - name: Install Cloudflare CLI
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode != 'reconcile' }}
+        if: ${{ steps.release.outputs.ready == 'true' }}
         run: npm install --global cf@1.0.0-beta.27
 
       - name: Update AI Search assistant prompt
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.mode != 'reconcile' }}
+        if: ${{ steps.release.outputs.ready == 'true' }}
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN_SEARCH }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           prompt="$(node -e 'process.stdout.write(JSON.parse(require("node:fs").readFileSync("settings.json", "utf8")).system_prompt_ai_search)')"
-          cf ai-search update tidyterra-ai-search --namespace default --system-prompt-ai-search "$prompt"
+          # The response holds account details and these logs are public.
+          cf ai-search update tidyterra-ai-search --namespace default --system-prompt-ai-search "$prompt" > /dev/null
+          echo "Assistant prompt updated."
