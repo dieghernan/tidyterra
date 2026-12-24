@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
-import { observeChatSources, pageFromKey, pageLink, protectMarkdown, sourceRoot } from '../../pkgdown/assets/tidyterra-chat.mjs';
+import {
+  failureNotice, observeChatSources, pageFromKey, pageLink, protectMarkdown, sourceRoot, withoutFailures
+} from '../../pkgdown/assets/tidyterra-chat.mjs';
 
 test('links chat sources to the published documentation', () => {
   assert.equal(sourceRoot, 'https://dieghernan.github.io/tidyterra/');
@@ -21,6 +23,23 @@ test('index keys and Markdown addresses lead to the HTML pages', () => {
   assert.equal(pageLink(sourceRoot + 'reference/filter.Spat.0123456789ab.md#value'), sourceRoot + 'reference/filter.Spat.html#value');
   assert.equal(pageLink(sourceRoot + 'articles/faqs.md'), sourceRoot + 'articles/faqs.html');
   assert.equal(pageLink('https://example.org/README.md'), 'https://example.org/README.md');
+});
+
+test('failures hide technical errors and offer the search first at the usage limit', () => {
+  const limit = failureNotice('HTTP error! status: 429');
+  assert.match(limit.text, /usage limit/);
+  assert.deepEqual(limit.actions, ['search', 'retry']);
+  for (const error of ['HTTP error! status: 500', 'Failed to fetch', '']) {
+    const { text, actions } = failureNotice(error);
+    assert.doesNotMatch(text, /HTTP|fetch|limit/);
+    assert.deepEqual(actions, ['retry', 'search']);
+  }
+});
+
+test('a failed answer leaves the conversation together with its question', () => {
+  const messages = ['q1', 'a1', 'q2', 'failed', 'q3', 'a3'];
+  assert.deepEqual(withoutFailures(messages, item => item === 'failed'), ['q1', 'a1', 'q3', 'a3']);
+  assert.deepEqual(withoutFailures(['q1', 'failed'], item => item === 'failed'), []);
 });
 
 test('system prompt cites the published documentation, not the dev site', async () => {

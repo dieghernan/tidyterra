@@ -108,14 +108,81 @@ function sourceDisclosure(chunks) {
   return details;
 }
 
+// Retrying at once does not help when the usage limit is reached, so the site
+// search comes first in that case.
+export function failureNotice(error) {
+  if (/\b429\b/.test(error)) {
+    return {
+      text: "The assistant has reached its usage limit. Try again later or search the site.",
+      actions: ["search", "retry"]
+    };
+  }
+  return {
+    text: "The assistant is not available now. Try again later or search the site.",
+    actions: ["retry", "search"]
+  };
+}
+
+// A failed answer and its question. Both leave the conversation before the next
+// question, which would otherwise send the error to the model as context.
+export function withoutFailures(messages, failed) {
+  return messages.filter((message, index) =>
+    !failed(message) && !(messages[index + 1] && failed(messages[index + 1]))
+  );
+}
+
+// The notice belongs to the page and shows through a slot in the chat's shadow
+// DOM, so the site's Bootstrap styles it.
+function failureElement(error, handlers) {
+  const { text, actions } = failureNotice(error);
+  const notice = document.createElement("div");
+  notice.slot = "failure";
+  notice.setAttribute("role", "alert");
+  const reason = document.createElement("p");
+  reason.className = "mb-2";
+  reason.textContent = text;
+  const buttons = document.createElement("div");
+  buttons.className = "d-flex flex-wrap gap-2";
+  actions.forEach((action, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = index ? "btn btn-sm btn-outline-secondary text-body" : "btn btn-sm btn-primary";
+    button.textContent = action === "retry" ? "Try again" : "Search the site";
+    button.addEventListener("click", handlers[action]);
+    buttons.append(button);
+  });
+  notice.append(reason, buttons);
+  return notice;
+}
+
+function openSiteSearch(chat) {
+  const search = document.querySelector("#search-input");
+  if (!search) return;
+  chat.shadowRoot.querySelector(".close-button").click();
+  // On narrow screens the search field is inside the collapsed menu.
+  const menu = search.closest(".navbar-collapse");
+  if (menu && !menu.classList.contains("show")) {
+    const toggler = document.querySelector(".navbar-toggler");
+    if (toggler?.offsetParent) {
+      menu.addEventListener("shown.bs.collapse", () => search.focus(), { once: true });
+      toggler.click();
+    }
+  }
+  search.focus();
+}
+
 export function enhanceTidyterraChat(chat) {
   // The pinned Cloudflare widget exposes these instance methods. Keep the
   // enhancements scoped to this chat and retain its existing stream parser.
   const view = chat.chatView;
   const client = chat.client;
-  if (!view?.renderMessage || !client?.parseChatStream) return;
+  if (
+    !view?.renderMessage || !view.showErrorInMessage || !view.setMessages ||
+    !client?.parseChatStream
+  ) return;
   const sources = new WeakMap();
   const openSources = new WeakSet();
+  const failures = new WeakSet();
   const render = view.renderMessage.bind(view);
   const parse = client.parseChatStream.bind(client);
   const addExamples = () => {
@@ -137,6 +204,29 @@ export function enhanceTidyterraChat(chat) {
   new MutationObserver(addExamples).observe(view.messagesContainer, { childList: true });
   addExamples();
 
+  const showError = view.showErrorInMessage.bind(view);
+  view.showErrorInMessage = (id, error) => {
+    const messages = chat.getMessages();
+    const index = messages.findIndex(item => item.id === id);
+    if (index > 0) {
+      failures.add(messages[index]);
+      chat.replaceChildren(failureElement(String(error), {
+        retry: () => { if (!view.isStreaming) chat.sendMessage(messages[index - 1].content); },
+        search: () => openSiteSearch(chat)
+      }));
+    }
+    showError(id, error);
+  };
+
+  const send = view.sendMessage.bind(view);
+  view.sendMessage = question => {
+    const messages = chat.getMessages();
+    const kept = withoutFailures(messages, message => failures.has(message));
+    if (kept.length < messages.length) view.setMessages(kept);
+    chat.replaceChildren();
+    return send(question);
+  };
+
   client.parseChatStream = stream => {
     const message = chat.getMessages().find(item =>
       item.id === view.currentStreamingMessageId
@@ -146,6 +236,13 @@ export function enhanceTidyterraChat(chat) {
   };
 
   view.renderMessage = (message, streaming) => {
+    if (failures.has(message)) {
+      const template = document.createElement("template");
+      template.innerHTML = render({ ...message, content: "Error" }, false);
+      template.content.querySelector(".chat-message-bubble")
+        .innerHTML = '<slot name="failure"></slot>';
+      return template.innerHTML;
+    }
     if (streaming || message.role !== "assistant" || !message.content) {
       return render(message, streaming);
     }
