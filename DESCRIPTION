@@ -1,6 +1,6 @@
 Package: tidyterra
 Title: 'tidyverse' Methods and 'ggplot2' Helpers for 'terra' Objects
-Version: 1.3.0
+Version: 1.3.1
 Authors@R: c(
     person("Diego", "Hernangómez", , "diego.hernangomezherrero@gmail.com", role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-8457-4658")),
@@ -9,7 +9,9 @@ Authors@R: c(
     person("ggplot2 authors", role = "cph",
            comment = "for contour code"),
     person("Andrea", "Manica", role = "ctb",
-           comment = c(ORCID = "0000-0003-1895-450X"))
+           comment = c(ORCID = "0000-0003-1895-450X")),
+    person("Michael", "Sumner", role = "ctb",
+           comment = c(ORCID = "0000-0002-2471-7511"))
   )
 Description: Provides methods from 'tidyverse' packages for 'SpatRaster'
     and 'SpatVector' objects created with 'terra', plus 'ggplot2' 'geoms'
@@ -32,7 +34,7 @@ Imports:
     isoband,
     lifecycle,
     magrittr,
-    rlang (>= 1.1.0),
+    rlang (>= 1.2.0),
     scales,
     sf (>= 1.0.0),
     terra (>= 1.8-10),
@@ -55,9 +57,10 @@ VignetteBuilder:
     quarto
 Config/Needs/coverage: covr
 Config/Needs/website: geodata, dieghernan/gitdevr, ragg, styler, metR,
-    ggspatial, cpp11, remotes, gganimate, gifski, tidyverse, bibtex
+    ggspatial, cpp11, remotes, gganimate, gifski, tidyverse, bibtex,
+    ggblend
 Config/roxygen2/markdown: TRUE
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Encoding: UTF-8
