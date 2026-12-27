@@ -10,7 +10,23 @@ export function pageFromKey(key) {
 // The model may cite an index key or a Markdown copy instead of its page.
 export function pageLink(href) {
   if (!href.startsWith(sourceRoot)) return href;
-  return href.replace(/(?:\.[0-9a-f]{12})?\.md(?=$|[?#])/, ".html");
+  return href.replace(/(?:\.[0-9a-f]{12}\.(?:md|html)|\.md)(?=$|[?#])/, ".html");
+}
+
+function pageLabel(page) {
+  return page === "index.html" ? "tidyterra overview" : page.replace(/\.html$/, "");
+}
+
+// Models may also write an index key as the text of a citation. Readers should
+// see the page's name, never the key.
+function linkLabel(label) {
+  const page = pageFromKey(label);
+  return page ? pageLabel(page) : label.replace(/\.[0-9a-f]{12}\.(?:md|html)/g, "");
+}
+
+// Gemma reasons by default, which takes longer and uses more quota.
+export function withoutReasoning(body) {
+  return { ...body, chat_template_kwargs: { enable_thinking: false } };
 }
 
 function makeLink(label, href) {
@@ -36,10 +52,14 @@ export function protectMarkdown(content) {
     (_, fence, language, code) => protect({ type: "block", text: code })
   );
   const text = blocks.replace(
-    /\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(`+)([^\n]*?[^\`])\3(?!`)/g,
-    (match, label, href, delimiter, code) => {
-      if (href) return protect({ type: "link", label: label.replaceAll("`", ""), href });
-      return protect({ type: "inline", text: code });
+    /\[([^[\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(`+)([^\n]*?[^\`])\3(?!`)|https?:\/\/[^\s)\]]+|\[((?:[\w-]+\/)?[\w.-]+\.[0-9a-f]{12}\.md)\]|(?:[\w-]+\/)?[\w.-]+\.[0-9a-f]{12}\.md/g,
+    (match, label, href, delimiter, code, citation) => {
+      if (href) return protect({ type: "link", label: linkLabel(label.replaceAll("`", "")), href });
+      const key = code ?? citation ?? match;
+      const page = pageFromKey(key);
+      if (page) return protect({ type: "link", label: pageLabel(page), href: sourceRoot + page });
+      if (code) return protect({ type: "inline", text: code });
+      return match.startsWith("http") ? match : linkLabel(key);
     }
   );
   return { text, tokens, prefix };
@@ -100,8 +120,7 @@ function sourceDisclosure(chunks) {
   const list = document.createElement("ul");
   for (const page of pages) {
     const item = document.createElement("li");
-    const label = page === "index.html" ? "tidyterra overview" : page.replace(/\.html$/, "");
-    item.append(makeLink(label, new URL(page, sourceRoot).href));
+    item.append(makeLink(pageLabel(page), new URL(page, sourceRoot).href));
     list.append(item);
   }
   details.append(summary, list);
@@ -178,7 +197,7 @@ export function enhanceTidyterraChat(chat) {
   const client = chat.client;
   if (
     !view?.renderMessage || !view.showErrorInMessage || !view.setMessages ||
-    !client?.parseChatStream
+    !client?.parseChatStream || !client.request
   ) return;
   const sources = new WeakMap();
   const openSources = new WeakSet();
@@ -226,6 +245,10 @@ export function enhanceTidyterraChat(chat) {
     chat.replaceChildren();
     return send(question);
   };
+
+  const request = client.request.bind(client);
+  client.request = (body, operation, ...rest) =>
+    request(operation === "chat/completions" ? withoutReasoning(body) : body, operation, ...rest);
 
   client.parseChatStream = stream => {
     const message = chat.getMessages().find(item =>

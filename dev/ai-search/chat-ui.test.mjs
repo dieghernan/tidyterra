@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import {
-  failureNotice, observeChatSources, pageFromKey, pageLink, protectMarkdown, sourceRoot, withoutFailures
+  failureNotice, observeChatSources, pageFromKey, pageLink, protectMarkdown, sourceRoot, withoutFailures,
+  withoutReasoning
 } from '../../pkgdown/assets/tidyterra-chat.mjs';
 
 test('links chat sources to the published documentation', () => {
@@ -23,6 +24,34 @@ test('index keys and Markdown addresses lead to the HTML pages', () => {
   assert.equal(pageLink(sourceRoot + 'reference/filter.Spat.0123456789ab.md#value'), sourceRoot + 'reference/filter.Spat.html#value');
   assert.equal(pageLink(sourceRoot + 'articles/faqs.md'), sourceRoot + 'articles/faqs.html');
   assert.equal(pageLink('https://example.org/README.md'), 'https://example.org/README.md');
+});
+
+test('citations show page names instead of index keys', () => {
+  const key = 'reference/filter.Spat.0123456789ab.md';
+  const page = sourceRoot + 'reference/filter.Spat.html';
+  const link = { type: 'link', label: 'reference/filter.Spat', href: page };
+  for (const [content, rest] of [
+    ['[' + key + '](' + page + ')', ''],
+    ['[[' + key + '](' + page + ')]', '[]'],
+    ['[' + key + ']', ''],
+    ['[[' + key + ']]', '[]'],
+    ['`' + key + '`', ''],
+    ['See ' + key + '.', 'See .']
+  ]) {
+    const { text, tokens, prefix } = protectMarkdown(content);
+    assert.deepEqual(tokens, [link], content);
+    assert.equal(text.replace(prefix + '0END', ''), rest);
+  }
+  assert.equal(protectMarkdown('[[' + key + '], [index.0123456789ab.md]]').tokens[1].label, 'tidyterra overview');
+  assert.equal(protectMarkdown('[filter.Spat.0123456789ab.md](' + page + ')').tokens[0].label, 'filter.Spat');
+  assert.equal(protectMarkdown('[filter.Spat.0123456789ab.md]').text, 'filter.Spat');
+  assert.equal(pageLink(sourceRoot + 'reference/filter.Spat.0123456789ab.html'), page);
+  assert.deepEqual(protectMarkdown('```r\n# ' + key + '\n```').tokens, [{ type: 'block', text: '# ' + key }]);
+});
+
+test('questions are sent with reasoning disabled', () => {
+  const body = { messages: [{ role: 'user', content: 'q' }], stream: true };
+  assert.deepEqual(withoutReasoning(body), { ...body, chat_template_kwargs: { enable_thinking: false } });
 });
 
 test('failures hide technical errors and offer the search first at the usage limit', () => {

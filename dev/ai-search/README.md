@@ -88,6 +88,12 @@ The widget explains that questions are processed by Cloudflare and responses can
 contain mistakes. Monitor AI Search and model usage in the Cloudflare dashboard;
 generation costs are separate from retrieval allowances.
 
+The widget asks the model not to reason (`chat_template_kwargs`), which Gemma 4
+does by default at a higher cost, and shows page names where an answer cites an
+index key. Publish widget changes before changing the model. Builds from `main`
+only update `dev/`, so a change also needs a commit to the root of `gh-pages`,
+and to `release` before that branch is built again.
+
 The widget inherits gitdevr's Bootstrap color variables, body and monospace fonts,
 heading font and border radius. These stay synchronized with the site's light
 and dark modes. When minimized, the chat body is inert while the visible header
