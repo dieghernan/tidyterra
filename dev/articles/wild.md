@@ -40,6 +40,15 @@ de los Ríos, A., & Sancho, L. G. (2026). Islands of biodiversity:
 Characterization of lichen flora in Antarctic Nunataks. *Journal of
 Fungi*, *12*(5), 314. <https://doi.org/10.3390/jof12050314>
 
+Archibald, J. L., Huber, L. A., Melo-Merino, S. M., Muñiz-Castillo, A.
+I., Cortese, M. R., Punalekar, S., Bonilla-Anariba, S., Cifuentes-Jara,
+M., Martinez, N., Morrissette, H., Samper-Villarreal, J., Tamalavage,
+A., Wagh, T., Hoban, E., Kern, A., Arellano-Guillermo, A., Bood, N.,
+Escobedo, M., Fulton, S., … Canty, S. W. J. (2026). Bridging science and
+practice at a transboundary scale: A 30-year analysis of evidence and
+conservation in the Mesoamerican Reef Ecoregion. *Journal of Applied
+Ecology*, *63*(12), e70724. <https://doi.org/10.1111/1365-2664.70724>
+
 Arkell, P., de Neri Machado, F., Vicco, A., Cox, V. M., Tanesi, M. Y.,
 Ximenes, D., Hinsley, W., Bosco, F., Gomes, N., Oakley, T., Solano, V.,
 Sheridan, S. L., David, M., Amaral, S., Freitas, L., Draper, A. D. K.,
@@ -118,6 +127,12 @@ Z., & Zang, H. (2026). Contextual microplastic impacts on croplands from
 field trials and global synthesis. *Global Change Biology*, *32*(10),
 e71139. <https://doi.org/10.1111/gcb.71139>
 
+Chytrý, M., Danihelka, J., Lustyk, P., Kočí, M., Kubešová, S., Dřevojan,
+P., Hájek, M., Hájková, P., Horsák, M., Lashchinskiy, N., & Friesová, K.
+(2026). Forest-steppe and subtaiga: Zones of highest plant diversity in
+the Northern Eurasian Lowlands. *Journal of Vegetation Science*,
+*37*(6), e70206. <https://doi.org/10.1111/jvs.70206>
+
 Coffey, M. L., & Simons, A. M. (2025). The spatial distribution of a
 hummingbird-pollinated plant is not strongly influenced by hummingbird
 abundance. *American Journal of Botany*, *112*(5), e70034.
@@ -182,10 +197,10 @@ performance is driven by site conditions and moderated by functional
 trait plasticity in *Quercus robur* and *Prunus avium*. *Ecology and
 Evolution*, *16*(2), e72978. <https://doi.org/10.1002/ece3.72978>
 
-Di Fabio, A., Buttò, V., Chakraborty, D., O’Neill, G. A., Schueler, S.,
-& Kreyling, J. (2024). Climatic conditions at provenance origin
-influence growth stability to changes in climate in two major tree
-species. *Frontiers in Forests and Global Change*, *7*, 1422165.
+Di Fabio, A., Buttò, V., Chakraborty, D., O’Neill, G. A., Schüler, S., &
+Kreyling, J. (2024). Climatic conditions at provenance origin influence
+growth stability to changes in climate in two major tree species.
+*Frontiers in Forests and Global Change*, *7*, 1422165.
 <https://doi.org/10.3389/ffgc.2024.1422165>
 
 Doležálková-Kaštánková, M., Papežík, P., Benovics, M., Lehofer, N.,
@@ -438,9 +453,9 @@ diversity. *Global Ecology and Conservation*, *69*, e04307.
 <https://doi.org/10.1016/j.gecco.2026.e04307>
 
 Mostert, P. S. (2025). *Advances and applications of integrated species
-distribution models in large-scale ecological analyses* \[PhD thesis,
-Norwegian University of Science and Technology\].
-<https://hdl.handle.net/11250/3187773>
+distribution models in large-scale ecological analyses* (Publication
+2025:148) \[PhD thesis, Norwegian University of Science and
+Technology\]. <https://hdl.handle.net/11250/3187773>
 
 Moulatlet, G. M., Merow, C., Maitner, B., Boyle, B., Feng, X., Frazier,
 A. E., Hinojo-Hinojo, C., Newman, E. A., Roehrdanz, P. R., Song, L.,
@@ -478,6 +493,11 @@ McMahon, M. (2026). *Maritimes Ecosystem Approach (marea) R package to
 support an ecosystem approach to fisheries management* (No. 3755;
 Canadian Technical Report of Fisheries and Aquatic Sciences). Fisheries
 and Oceans Canada. <https://doi.org/10.60825/cbsa-tx29>
+
+Palm, B., Johnson, R. A., Seifert, B., & Zúñiga-Reinoso, Á. (2026). A
+subantarctic range extension of *Pogonomyrmex sanmartini* Kusnezov, 1953
+(Hymenoptera: Formicidae) to Navarino Island, Chile. *Austral
+Entomology*, *66*(1), e70147. <https://doi.org/10.1111/aen.70147>
 
 Pérez-Girón, J. C., López-Bao, J. V., Díaz-Varela, E., &
 Álvarez-Álvarez, P. (2025). Predicting climate-related compositional
@@ -675,7 +695,7 @@ export crop. *Nature Food*, *6*(4), 343–352.
 
 Wang, G., Tang, X., Zhang, Q., Li, B., & Li, M. (2025). The relationship
 between soil organic matter composition and soil enzymes activities in
-various land use types in the upper watershed of Danjiangkou reservoir
+various land use types in the upper watershed of Danjiangkou Reservoir
 in China. *Land Degradation & Development*, *36*(8), 2557–2570.
 <https://doi.org/10.1002/ldr.5516>
 
