@@ -91,6 +91,12 @@ group_modify.SpatVector <- function(.data, .f, ..., .keep = FALSE) {
 #' @export
 dplyr::group_modify
 
+#' Split a table of group keys into one tibble per group
+#'
+#' @param keys A tibble of distinct grouping keys.
+#' @returns A list of single-row tibbles. Empty input yields a list containing
+#'   one empty tibble.
+#' @noRd
 split_keys <- function(keys) {
   if (nrow(keys) == 0) {
     return(list(tibble::tibble()))

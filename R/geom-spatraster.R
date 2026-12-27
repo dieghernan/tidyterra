@@ -357,14 +357,27 @@ StatTerraSpatRaster <- ggplot2::ggproto(
 
 # Helpers ----
 
-# Remove column names.
+#' Remove columns by name before plotting
+#'
+#' @param x A table of plotting data.
+#' @param rem Column names to exclude.
+#' @returns The remaining columns in their original order.
+#' @noRd
 remove_columns <- function(x, rem) {
   tokeep <- setdiff(names(x), rem)
   clean <- x[, tokeep]
   clean
 }
 
-# Reproject a `SpatRaster` with parameters.
+#' Project a raster onto the plotting grid
+#'
+#' @param raster A `SpatRaster` to plot.
+#' @param coords_crs Target CRS from the plot coordinates.
+#' @param mask Whether to mask cells outside the input footprint during
+#'   projection.
+#' @returns A raster in the plotting CRS or the input if projection is
+#'   unnecessary.
+#' @noRd
 reproject_raster_on_stat <- function(raster, coords_crs = NA, mask = FALSE) {
   # Check whether reprojection is needed.
   crs_terra <- pull_crs(raster)
@@ -405,6 +418,15 @@ reproject_raster_on_stat <- function(raster, coords_crs = NA, mask = FALSE) {
   proj_rast
 }
 
+#' Align an opacity raster with the plotted raster
+#'
+#' @param alpha_rast A raster of opacity values.
+#' @param template_rast The raster that defines the target grid.
+#' @param coord_crs Target CRS from the plot coordinates.
+#' @param mask Whether to mask cells outside the input footprint during
+#'   projection.
+#' @returns An opacity raster aligned with the template.
+#' @noRd
 prepare_alpha_spatraster <- function(
   alpha_rast,
   template_rast,
@@ -426,6 +448,12 @@ prepare_alpha_spatraster <- function(
   terra::resample(alpha_rast, template_rast)
 }
 
+#' Stack raster layers for plotting and faceting
+#'
+#' @param x A `SpatRaster` with compatible layer types.
+#' @returns A tibble with cell coordinates, layer names and values sorted by
+#'   layer.
+#' @noRd
 pivot_longer_spat <- function(x) {
   tb <- as_tbl_internal(x)
   tb_pivot <- tidyr::pivot_longer(tb, -c(1, 2), names_to = "lyr")
@@ -434,8 +462,14 @@ pivot_longer_spat <- function(x) {
   tb_pivot
 }
 
-# Combine aesthetics with overriding values.
-# From ggspatial.
+#' Give user mappings precedence over default aesthetics
+#'
+#' Adapted from \CRANpkg{ggspatial}.
+#'
+#' @param user_mapping Aesthetic mappings supplied by the user.
+#' @param default_mapping Fallback mappings for the layer.
+#' @returns A combined aesthetic mapping.
+#' @noRd
 override_aesthetics <- function(user_mapping = NULL, default_mapping = NULL) {
   if (is_null(user_mapping) && is_null(default_mapping)) {
     ggplot2::aes()
@@ -451,6 +485,12 @@ override_aesthetics <- function(user_mapping = NULL, default_mapping = NULL) {
   }
 }
 
+#' Remove consumed aesthetics from a layer mapping
+#'
+#' @param mapping The layer mapping.
+#' @param remove Names of aesthetics to discard.
+#' @returns The mapping with the remaining aesthetics.
+#' @noRd
 cleanup_aesthetics <- function(mapping, remove = c("r", "g", "b", "fill")) {
   allaes <- names(mapping)
   keepaes <- setdiff(allaes, remove)
@@ -459,6 +499,15 @@ cleanup_aesthetics <- function(mapping, remove = c("r", "g", "b", "fill")) {
   new_aes
 }
 
+#' Select a raster layer named by an aesthetic
+#'
+#' @param mapping The layer mapping.
+#' @param data The input `SpatRaster`.
+#' @param aes Name of the aesthetic that identifies the layer.
+#' @param call The call to report in errors.
+#' @returns A list with the selected data and the mapping without the consumed
+#'   aesthetic. Both inputs pass through if the aesthetic is absent.
+#' @noRd
 select_spatraster_layer <- function(
   mapping,
   data,
@@ -484,6 +533,14 @@ select_spatraster_layer <- function(
   )
 }
 
+#' Sample large rasters on a regular grid for plotting
+#'
+#' @param r A `SpatRaster`.
+#' @param maxcell Target cell count for regular sampling.
+#' @param inform Whether to report the sampled cell count.
+#' @returns A regularly sampled raster if the cell count exceeds the target by
+#'   more than 10% or the original raster otherwise.
+#' @noRd
 resample_spat <- function(r, maxcell = 50000, inform = TRUE) {
   if (terra::ncell(r) > 1.1 * maxcell) {
     r <- terra::spatSample(r, maxcell, as.raster = TRUE, method = "regular")
@@ -498,6 +555,12 @@ resample_spat <- function(r, maxcell = 50000, inform = TRUE) {
   r
 }
 
+#' Identify the value type of each raster layer
+#'
+#' @param r A `SpatRaster`.
+#' @returns A character vector identifying numeric, logical and factor layers in
+#'   input order.
+#' @noRd
 spat_layer_class <- function(r) {
   cls <- rep("numeric", terra::nlyr(r))
   cls[terra::is.bool(r)] <- "logical"
@@ -505,6 +568,15 @@ spat_layer_class <- function(r) {
   cls
 }
 
+#' Prepare layers of different types for a shared value column
+#'
+#' For mixed types, keep the layers compatible with the first layer. For factor
+#' layers, try to combine their levels before stacking.
+#'
+#' @param r A `SpatRaster`.
+#' @param fn Calling function name for diagnostics.
+#' @returns A raster containing the layers that match the first layer type.
+#' @noRd
 check_mixed_cols <- function(r, fn = "tidyterra::geom_spat*") {
   col_classes <- spat_layer_class(r)
 
@@ -552,6 +624,14 @@ check_mixed_cols <- function(r, fn = "tidyterra::geom_spat*") {
   newr
 }
 
+#' Resolve fill and alpha mappings for raster layers
+#'
+#' @param mapping Aesthetic mappings supplied to the layer.
+#' @param raster_names Names of available raster layers.
+#' @param dots Additional layer arguments, including fixed aesthetics.
+#' @returns A list with the updated mapping and the layer selections for fill
+#'   and alpha.
+#' @noRd
 prepare_aes_spatraster <- function(
   mapping = aes(),
   raster_names = NA,

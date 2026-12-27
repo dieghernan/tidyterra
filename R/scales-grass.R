@@ -403,6 +403,18 @@ grass.colors <- function(n, palette = "viridis", alpha = 1, rev = FALSE) {
 }
 
 # Helpers ----
+#' Prepare GRASS colors and positions for a gradient scale
+#'
+#' @param palette Name of a GRASS palette.
+#' @param alpha Opacity between zero and one.
+#' @param direction Use 1 for the original order or -1 to reverse it.
+#' @param values Optional positions for the colors.
+#' @param limits Optional scale limits.
+#' @param use_grass_range Whether to use the range stored with the palette when
+#'   available.
+#' @param call The call to report in errors.
+#' @returns A list of colors, rescaled positions and limits.
+#' @noRd
 grass_scale_params <- function(
   palette,
   alpha,
@@ -443,6 +455,13 @@ grass_scale_params <- function(
   list(colors = colors, values = rescaled_values, limits = limits)
 }
 
+#' Create a palette function based on `grass.colors()`
+#'
+#' @param alpha Opacity between zero and one.
+#' @param direction Palette direction, either 1 or -1.
+#' @param palette Name of the palette to use.
+#' @returns A function that takes a color count and returns that many colors.
+#' @noRd
 grass_pal <- function(alpha = 1, direction = 1, palette) {
   function(n) {
     pal <- grass.colors(

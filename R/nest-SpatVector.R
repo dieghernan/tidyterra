@@ -90,6 +90,12 @@ nest.SpatVector <- function(
 #' @export
 tidyr::nest
 
+#' Check whether every nested table retains its geometry column
+#'
+#' @param x A list of candidate spatial tables.
+#' @returns A logical scalar indicating whether every element is a data frame
+#'   with a `geometry` column.
+#' @noRd
 is_nested_spat <- function(x) {
   all(vapply(
     x,

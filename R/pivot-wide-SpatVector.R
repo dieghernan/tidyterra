@@ -137,8 +137,16 @@ pivot_wider.SpatVector <- function(
 #' @export
 tidyr::pivot_wider
 
-# Based on `tidyr:::select_wider_id_cols()`.
-# Always return a character vector.
+#' Keep geometry among the identifiers when widening a table
+#'
+#' Based on `tidyr:::select_wider_id_cols()`.
+#'
+#' @param data The input table.
+#' @param id_cols Optional selection of identifier columns.
+#' @param names_from_cols Names of columns that supply output names.
+#' @param values_from_cols Names of columns that supply output values.
+#' @returns Identifier names with `geometry` first and no duplicates.
+#' @noRd
 tt_sel_wider_id_cols <- function(
   data,
   id_cols = NULL,

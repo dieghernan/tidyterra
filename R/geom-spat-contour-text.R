@@ -208,6 +208,12 @@ GeomSpatRasterContourText <- ggplot2::ggproto(
 
 # Helpers----
 
+#' Rebuild isolines by contour level for text placement
+#'
+#' @param path_df A data frame of contour paths with coordinates, groups and
+#'   levels.
+#' @returns An isolines object with one entry per level.
+#' @noRd
 df_to_isolines <- function(path_df) {
   iter <- unique(path_df$level)
 
@@ -224,7 +230,12 @@ df_to_isolines <- function(path_df) {
   end
 }
 
-# Get aesthetics from data for isolines.
+#' Extract the first aesthetic value at each contour level
+#'
+#' @param x A data frame of contour vertices with a `level` column.
+#' @param aesx Name of the aesthetic column to extract.
+#' @returns A vector in the order in which the levels first appear.
+#' @noRd
 get_aes_iso <- function(x, aesx = "colour") {
   ind <- unique(x$level)
   get_aes <- lapply(ind, function(y) {
@@ -235,10 +246,14 @@ get_aes_iso <- function(x, aesx = "colour") {
   unlist(get_aes)
 }
 
-## From ggplot2 ----
-
-# Trim false values from the left and right, keeping all values from the first
-# `TRUE` to the last `TRUE`.
+#' Keep the span between the first and last true values
+#'
+#' Adapted from \CRANpkg{ggplot2}.
+#'
+#' @param x A logical vector.
+#' @returns A logical vector that fills gaps between the first and last `TRUE`
+#'   values. If no value is true, the result is all `FALSE`.
+#' @noRd
 keep_mid_true <- function(x) {
   first <- match(TRUE, x) - 1
   if (is_na(first)) {
@@ -249,6 +264,11 @@ keep_mid_true <- function(x) {
   c(rep(FALSE, first), rep(TRUE, last - first), rep(FALSE, length(x) - last))
 }
 
+#' Calculate the number of typographic points per text unit
+#'
+#' @param unit A supported text size unit.
+#' @returns The number of points per unit.
+#' @noRd
 resolve_text_unit <- function(unit) {
   unit <- rlang::arg_match(unit, values = c("mm", "pt", "cm", "in", "pc"))
   switch(unit,

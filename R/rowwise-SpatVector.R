@@ -109,11 +109,21 @@ rowwise.SpatVector <- function(data, ...) {
 dplyr::rowwise
 
 # Helpers
-# Not exported from dplyr, create
+#' Detect rowwise data frames before restoring groups
+#'
+#' @param x An object to inspect.
+#' @returns A logical scalar indicating whether the object inherits from
+#'   `rowwise_df`.
+#' @noRd
 is_rowwise_df <- function(x) {
   inherits(x, "rowwise_df")
 }
 
+#' Detect rowwise grouping metadata on a spatial vector
+#'
+#' @param x A `SpatVector`.
+#' @returns A logical scalar indicating whether the vector has rowwise groups.
+#' @noRd
 is_rowwise_spatvector <- function(x) {
   att <- attributes(x)
 

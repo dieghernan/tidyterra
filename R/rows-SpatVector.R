@@ -197,6 +197,15 @@ rows_delete.SpatVector <- function(
 #' @export
 dplyr::rows_delete
 
+#' Apply a row operation and reconstruct the spatial result
+#'
+#' @param x The target `SpatVector`.
+#' @param y Rows to apply to the target.
+#' @param fun The row operation to run on the two tables.
+#' @param ... Additional arguments passed to the row operation.
+#' @param empty_geometry Whether to supply empty geometries for input rows.
+#' @returns A `SpatVector` with grouping restored from the result.
+#' @noRd
 rows_apply_spat <- function(x, y, fun, ..., empty_geometry = FALSE) {
   x_tbl <- as_tbl_internal(x)
   y_tbl <- rows_y_tbl(y, x, empty_geometry = empty_geometry)
@@ -208,6 +217,13 @@ rows_apply_spat <- function(x, y, fun, ..., empty_geometry = FALSE) {
   group_prepare_spat(spat, out)
 }
 
+#' Prepare incoming rows for a spatial row operation
+#'
+#' @param y An object containing the incoming rows.
+#' @param template The target vector that supplies spatial metadata.
+#' @param empty_geometry Whether to supply empty geometries for input rows.
+#' @returns A table of incoming rows compatible with the target.
+#' @noRd
 rows_y_tbl <- function(y, template, empty_geometry = FALSE) {
   if (inherits(y, "sf")) {
     y <- as_spatvector(y)

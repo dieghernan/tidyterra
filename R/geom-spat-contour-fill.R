@@ -171,6 +171,12 @@ StatTerraSpatRasterContourFill <- ggplot2::ggproto(
 
 # From ggplot2.
 
+#' Compute filled contours between consecutive breaks
+#'
+#' @param data A grid with `x`, `y` and `z` columns.
+#' @param breaks Ordered boundaries of the contour intervals.
+#' @returns Isobands with coordinates and polygon identifiers for each interval.
+#' @noRd
 xyz_to_isobands <- function(data, breaks) {
   isoband::isobands(
     x = sort(unique(data$x)),
@@ -181,6 +187,12 @@ xyz_to_isobands <- function(data, breaks) {
   )
 }
 
+#' Format the lower and upper bounds of contour intervals
+#'
+#' @param isoband_levels Interval names with bounds separated by a colon.
+#' @param dig.lab Number of significant digits for the labels.
+#' @returns A character vector of interval labels.
+#' @noRd
 pretty_isoband_levels <- function(isoband_levels, dig.lab = 3) {
   interval_low <- gsub(":.*$", "", isoband_levels)
   interval_high <- gsub("^[^:]*:", "", isoband_levels)
@@ -193,6 +205,13 @@ pretty_isoband_levels <- function(isoband_levels, dig.lab = 3) {
   sprintf("(%s, %s]", label_low, label_high)
 }
 
+#' Convert isobands to grouped polygon coordinates
+#'
+#' @param iso Isobands with coordinates and ring identifiers.
+#' @param group Plot group used to distinguish polygons.
+#' @param name_layer Raster layer name to include in the output.
+#' @returns A data frame of polygon vertices or `NULL` if all bands are empty.
+#' @noRd
 iso_to_polygon <- function(iso, group = 1, name_layer = NULL) {
   lengths <- vapply(iso, function(x) length(x$x), integer(1))
 

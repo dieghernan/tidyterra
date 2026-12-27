@@ -261,6 +261,13 @@ princess.colors <- function(n, palette = "snow", alpha = 1, rev = FALSE) {
   }
 }
 
+#' Create a palette function based on `princess.colors()`
+#'
+#' @param alpha Opacity between zero and one.
+#' @param direction Palette direction, either 1 or -1.
+#' @param palette Name of the palette to use.
+#' @returns A function that takes a color count and returns that many colors.
+#' @noRd
 princess_pal <- function(alpha = 1, direction = 1, palette) {
   function(n) {
     pal <- princess.colors(

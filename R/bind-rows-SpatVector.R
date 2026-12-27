@@ -207,6 +207,14 @@ bind_spat_rows <- function(..., .id = NULL) {
   vend
 }
 
+#' Match the CRS of an input to the first vector before binding rows
+#'
+#' @param a The spatial object to convert.
+#' @param b The reference object that supplies the target CRS.
+#' @param index Position of the input in the call, used in warnings.
+#' @returns A spatial vector with the reference CRS, cleared if the reference
+#'   has no CRS.
+#' @noRd
 crs_compare <- function(a, b, index) {
   if (!identical(pull_crs(a), pull_crs(b))) {
     cli::cli_alert_warning(paste0(

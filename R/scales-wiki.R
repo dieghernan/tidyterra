@@ -246,7 +246,14 @@ wiki.colors <- function(n, alpha = 1, rev = FALSE) {
   }
 }
 
-# Create ramp
+#' Interpolate evenly spaced colors along a gradient
+#'
+#' @param colors Colors that define the gradient.
+#' @param n Number of colors to generate.
+#' @param alpha Opacity between zero and one.
+#' @param rev Whether to reverse the colors.
+#' @returns A vector of interpolated colors.
+#' @noRd
 tidyterra_ramp <- function(colors, n, alpha = 1, rev = FALSE) {
   if (rev) {
     colors <- rev(colors)
@@ -282,6 +289,12 @@ wiki_cols <- c(
   "#F5F4F2"
 )
 
+#' Create a palette function based on `wiki.colors()`
+#'
+#' @param alpha Opacity between zero and one.
+#' @param direction Palette direction, either 1 or -1.
+#' @returns A function that takes a color count and returns that many colors.
+#' @noRd
 wiki_pal <- function(alpha = 1, direction = 1) {
   function(n) {
     pal <- wiki.colors(n, rev = direction != 1, alpha = alpha)

@@ -208,6 +208,14 @@ geom_spatraster_contour <- function(
   layer_spatrast
 }
 
+#' Prepare raster layers for contour statistics
+#'
+#' @param mapping Aesthetic mappings for the contour layer.
+#' @param data The input `SpatRaster`.
+#' @param maxcell Target cell count for regular sampling.
+#' @param call The call to report in errors.
+#' @returns A list with the mapping, a table of raster layers and the CRS.
+#' @noRd
 prepare_spatraster_contour_data <- function(
   mapping,
   data,
@@ -345,12 +353,28 @@ StatTerraSpatRasterContour <- ggplot2::ggproto(
 
 # Helpers ----
 
-# From ggplot2.
+#' Convert a formula to a function for computing contour breaks
+#'
+#' Adapted from \CRANpkg{ggplot2}.
+#'
+#' @param x A formula or an explicit break specification.
+#' @returns A function for a formula or the original input otherwise.
+#' @noRd
 allow_lambda <- function(x) {
   if (is_formula(x)) rlang::as_function(x) else x
 }
 
-# From ggplot2.
+#' Determine contour levels from the data range
+#'
+#' Adapted from \CRANpkg{ggplot2}.
+#'
+#' @param z_range Minimum and maximum raster values.
+#' @param bins Requested number of bins.
+#' @param binwidth Distance between successive levels.
+#' @param breaks A numeric vector of levels or a function or formula for
+#'   computing them.
+#' @returns A numeric vector of contour levels.
+#' @noRd
 contour_breaks <- function(
   z_range,
   bins = NULL,
@@ -402,6 +426,11 @@ contour_breaks <- function(
   breaks_fun(z_range, binwidth)
 }
 
+#' Arrange grid values in the matrix order expected by isoband
+#'
+#' @param data A data frame with `x`, `y` and `z` columns.
+#' @returns A matrix with rows ordered by y and columns ordered by x.
+#' @noRd
 isoband_z_matrix <- function(data) {
   # Convert a data vector to a raster matrix.
   x_pos <- as.integer(factor(data$x, levels = sort(unique(data$x))))
@@ -415,6 +444,13 @@ isoband_z_matrix <- function(data) {
 
   raster
 }
+
+#' Trace contour lines at the requested levels
+#'
+#' @param data A grid with `x`, `y` and `z` columns.
+#' @param breaks Numeric contour levels.
+#' @returns An isolines object with coordinates and path identifiers.
+#' @noRd
 xyz_to_isolines <- function(data, breaks) {
   isoband::isolines(
     x = sort(unique(data$x)),
@@ -424,6 +460,12 @@ xyz_to_isolines <- function(data, breaks) {
   )
 }
 
+#' Convert isolines to paths for plotting
+#'
+#' @param iso Isolines grouped by contour level.
+#' @param group Plot group used to distinguish paths.
+#' @returns A table of path vertices, empty if there are no contours.
+#' @noRd
 iso_to_path <- function(iso, group = 1) {
   lengths <- vapply(iso, function(x) length(x$x), integer(1))
 

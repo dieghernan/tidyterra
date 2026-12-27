@@ -152,6 +152,11 @@ dplyr::glimpse
 
 # Helpers ----
 
+#' Find a display name for the coordinate reference system
+#'
+#' @param x A spatial object.
+#' @returns A CRS label or `NA` if the CRS cannot be identified.
+#' @noRd
 get_named_crs <- function(x) {
   # Based on `terra:::.name_or_proj4()`.
   pulled <- pull_crs(x)
@@ -196,7 +201,12 @@ get_named_crs <- function(x) {
   r
 }
 
-# Convert longitude and latitude from decimal degrees to display labels.
+#' Format decimal degrees as degrees, minutes and seconds
+#'
+#' @param x A coordinate or angular resolution in decimal degrees.
+#' @param type Longitude, latitude or an angle without a compass direction.
+#' @returns A formatted angle with a compass direction when applicable.
+#' @noRd
 decimal_to_degrees <- function(x, type = c("lon", "lat", "null")) {
   type <- rlang::arg_match(type)
   coordinit <- x
@@ -236,13 +246,22 @@ decimal_to_degrees <- function(x, type = c("lon", "lat", "null")) {
 # Main style.
 tterra_head_style <- cli::make_ansi_style(grey(0.6), grey = TRUE)
 
+#' Print a styled line in the spatial summary header
+#'
+#' @param ... Text fragments to combine into a header line.
+#' @returns Called for its printing side effect.
+#' @noRd
 tterra_header <- function(...) {
   fmted <- paste("# ", paste0(..., collapse = " "))
 
   cli::cat_line(tterra_head_style(fmted))
 }
 
-# Print CRS information.
+#' Print the CRS and available projection units
+#'
+#' @param x A spatial object to summarize.
+#' @returns Called for its printing side effect.
+#' @noRd
 tterra_header_string_crs <- function(x) {
   crsnamed <- get_named_crs(x)
   if (is_na(crsnamed)) {
@@ -268,7 +287,11 @@ tterra_header_string_crs <- function(x) {
   }
 }
 
-# Print extent information.
+#' Print the spatial extent in coordinate order
+#'
+#' @param x A spatial object to summarize.
+#' @returns Called for its printing side effect.
+#' @noRd
 tterra_header_string_ext <- function(x) {
   ext <- as.vector(terra::ext(x))
   is_lonlat <- sf::st_is_longlat(pull_crs(x))
@@ -296,6 +319,11 @@ tterra_header_string_ext <- function(x) {
   tterra_header("Extent (x / y): ", extnamed)
 }
 
+#' Print horizontal and vertical cell resolution
+#'
+#' @param x A raster to summarize.
+#' @returns Called for its printing side effect.
+#' @noRd
 tterra_header_string_res <- function(x) {
   if (isTRUE(sf::st_is_longlat(pull_crs(x)))) {
     rs <- lapply(terra::res(x), decimal_to_degrees, type = "null")
@@ -309,6 +337,11 @@ tterra_header_string_res <- function(x) {
   tterra_header("Resolution (x / y): (", rs, ")")
 }
 
+#' Report raster layers assigned to RGB channels
+#'
+#' @param x A raster to inspect for RGB metadata.
+#' @returns Called for its printing side effect.
+#' @noRd
 tterra_header_string_rgb <- function(x) {
   # Check RGB color
   rgb_info <- terra::RGB(x)
@@ -325,6 +358,11 @@ tterra_header_string_rgb <- function(x) {
   tterra_header("SpatRaster with ", length(rgb_info), " RGB ", pl, ": ", ch_end)
 }
 
+#' Report raster layers with color tables
+#'
+#' @param x A raster to inspect for color tables.
+#' @returns Called for its printing side effect.
+#' @noRd
 tterra_header_string_ctab <- function(x) {
   # Check color tables.
   coltab_info <- terra::has.colors(x)
@@ -341,7 +379,15 @@ tterra_header_string_ctab <- function(x) {
   tterra_header("SpatRaster with ", lcol, " color ", pl, " in: ", ch_end)
 }
 
-# Print the body from a tibble.
+#' Print a preview of spatial data within the available width
+#'
+#' @param x A spatial object to preview.
+#' @param width Available console width in characters.
+#' @param n Maximum number of columns to show in the main preview.
+#' @param ... Additional arguments passed to `as_tibble()`.
+#' @param max_extra_cols Maximum number of extra columns to list.
+#' @returns Called for its printing side effect.
+#' @noRd
 tterra_body <- function(
   x,
   width = cli::console_width(),

@@ -1,4 +1,9 @@
 # Reconstruction helpers ----
+#' Reconstruct a spatial object from its source metadata
+#'
+#' @param x A spatial object or a table with reconstruction attributes.
+#' @returns A `SpatRaster` or `SpatVector` matching the original source.
+#' @noRd
 as_spat_internal <- function(x) {
   if (
     any(inherits(x, "SpatRaster"), isTRUE(attr(x, "source") == "SpatRaster"))
@@ -16,7 +21,12 @@ as_spat_internal <- function(x) {
   ))
 }
 
-# Restore missing attributes from a template object.
+#' Restore missing attributes without replacing current values
+#'
+#' @param x The object to update.
+#' @param template An object that supplies missing attributes.
+#' @returns The input with any missing attributes copied from the template.
+#' @noRd
 restore_attr <- function(x, template) {
   init_attr <- attributes(x)
   temp_attr <- attributes(template)
@@ -31,13 +41,21 @@ restore_attr <- function(x, template) {
 }
 
 # Selection and name helpers ----
+#' Select all grouping variables by name inside a \CRANpkg{dplyr} verb
+#'
+#' @param vars Names of columns that must be present in the data.
+#' @returns The columns selected by `dplyr::across()`.
+#' @noRd
 across_all_of <- function(vars) {
   dplyr::across(dplyr::all_of(vars))
 }
 
-#' Create a safe index name
-#' @param x Base string used to create the index name.
-#' @param y Object whose names, as returned by `names(y)`, are checked.
+#' Find an unused index name by adding a suffix on collision
+#'
+#' @param x Base name for the index.
+#' @param y Object whose names must be avoided.
+#' @returns The original name if available or a unique name with a numeric
+#'   suffix.
 #' @noRd
 make_safe_index <- function(x, y) {
   nams <- names(y)
@@ -58,6 +76,12 @@ make_safe_index <- function(x, y) {
 }
 
 # Validation and message helpers ----
+#' Check that opacity lies between zero and one
+#'
+#' @param alpha An opacity value.
+#' @param call The call to report in errors.
+#' @returns Invisible `NULL` on success or an error for invalid input.
+#' @noRd
 check_alpha <- function(alpha, call = caller_env()) {
   check_number_decimal(alpha, call = call)
 
@@ -71,6 +95,13 @@ check_alpha <- function(alpha, call = caller_env()) {
   invisible(NULL)
 }
 
+#' Validate palette opacity and color order
+#'
+#' @param alpha An opacity value between zero and one.
+#' @param direction Palette direction, either 1 or -1.
+#' @param call The call to report in errors.
+#' @returns Invisible `NULL` on success or an error for invalid input.
+#' @noRd
 check_alpha_direction <- function(alpha, direction, call = caller_env()) {
   check_alpha(alpha, call = call)
 
@@ -86,6 +117,12 @@ check_alpha_direction <- function(alpha, direction, call = caller_env()) {
   invisible(NULL)
 }
 
+#' Validate the cell count used for raster sampling
+#'
+#' @param maxcell A positive whole number or `Inf` to skip sampling.
+#' @param call The call to report in errors.
+#' @returns Invisible `NULL` on success or an error for invalid input.
+#' @noRd
 check_maxcell <- function(maxcell, call = caller_env()) {
   check_number_whole(maxcell, allow_infinite = TRUE, call = call)
 
@@ -97,6 +134,16 @@ check_maxcell <- function(maxcell, call = caller_env()) {
   }
 }
 
+#' Validate arguments shared by color generators
+#'
+#' @param n Number of colors to generate.
+#' @param alpha Opacity between zero and one.
+#' @param rev Whether to reverse the palette.
+#' @param n_arg Argument label for the color count.
+#' @param rev_arg Argument label for the reversal flag.
+#' @param call The call to report in errors.
+#' @returns Invisible `NULL` on success or an error for invalid input.
+#' @noRd
 check_color_args <- function(
   n,
   alpha,
@@ -110,10 +157,26 @@ check_color_args <- function(
   check_bool(rev, arg = rev_arg, call = call)
 }
 
+#' Check for a single logical value or `NULL`
+#'
+#' @param x Value to validate.
+#' @param arg Argument label for diagnostics.
+#' @param call The call to report in errors.
+#' @returns Invisible `NULL` on success or an error for invalid input.
+#' @noRd
 check_bool_or_null <- function(x, arg = caller_arg(x), call = caller_env()) {
   check_bool(x, allow_null = TRUE, arg = arg, call = call)
 }
 
+#' Require an object of the requested spatial class
+#'
+#' @param x Object to validate.
+#' @param class Expected class name.
+#' @param ... Additional arguments for the error message.
+#' @param arg Argument label for diagnostics.
+#' @param call The call to report in errors.
+#' @returns Invisible `NULL` on success or an error for invalid input.
+#' @noRd
 check_spat_class <- function(
   x,
   class,
@@ -132,6 +195,15 @@ check_spat_class <- function(
   )
 }
 
+#' Check for finite whole numbers and an optional vector length
+#'
+#' @param x Vector to validate.
+#' @param ... Additional arguments passed to `cli::cli_abort()`.
+#' @param length Required size or `NULL` to accept any size.
+#' @param arg Argument label for diagnostics.
+#' @param call The call to report in errors.
+#' @returns Invisible `NULL` on success or an error for invalid input.
+#' @noRd
 check_number_whole_vector <- function(
   x,
   ...,
@@ -164,6 +236,15 @@ check_number_whole_vector <- function(
   )
 }
 
+#' Validate a character vector and its missing values
+#'
+#' @param x Vector to validate.
+#' @param ... Additional arguments passed to `cli::cli_abort()`.
+#' @param allow_na Whether missing values are allowed.
+#' @param arg Argument label for diagnostics.
+#' @param call The call to report in errors.
+#' @returns Invisible `NULL` on success or an error for invalid input.
+#' @noRd
 check_character_vector <- function(
   x,
   ...,
@@ -187,6 +268,13 @@ check_character_vector <- function(
   )
 }
 
+#' Require raster data for a raster-specific function
+#'
+#' @param data Input object to validate.
+#' @param fn Function name for diagnostics.
+#' @param call The call to report in errors.
+#' @returns Invisible `NULL` on success or an error for invalid input.
+#' @noRd
 check_spatraster <- function(data, fn, call = caller_env()) {
   if (!inherits(data, "SpatRaster")) {
     cli::cli_abort(
@@ -202,6 +290,14 @@ check_spatraster <- function(data, fn, call = caller_env()) {
   invisible(NULL)
 }
 
+#' Check a palette name against the available choices
+#'
+#' @param palette Palette name to validate.
+#' @param choices Supported palette names.
+#' @param help Optional help topic to include in the error.
+#' @param call The call to report in errors.
+#' @returns Invisible `NULL` on success or an error for invalid input.
+#' @noRd
 check_palette <- function(palette, choices, help = NULL, call = caller_env()) {
   check_string(palette, call = call)
   check_character_vector(choices, call = call)
@@ -223,6 +319,11 @@ check_palette <- function(palette, choices, help = NULL, call = caller_env()) {
   )
 }
 
+#' Report a missing geometry column after pivoting
+#'
+#' @param call The call to report in the error.
+#' @returns Always raises an error because the vector cannot be reconstructed.
+#' @noRd
 abort_lost_geometry_after_pivot <- function(call = caller_env()) {
   cli::cli_abort(
     paste0(
@@ -233,6 +334,13 @@ abort_lost_geometry_after_pivot <- function(call = caller_env()) {
   )
 }
 
+#' Warn when raster layers may overlap in the same panel
+#'
+#' @param data Plot data with panel and layer identifiers.
+#' @param fn Function name for the warning.
+#' @returns Invisible `NULL`. Warns if multiple layers map to a different number
+#'   of panels.
+#' @noRd
 warn_overlapping_layers <- function(data, fn) {
   if (length(unique(data$PANEL)) == length(unique(data$lyr))) {
     return(invisible(NULL))
@@ -260,10 +368,25 @@ warn_overlapping_layers <- function(data, fn) {
 }
 
 # Scale helpers ----
+#' Build a continuous gradient from a palette function
+#'
+#' @param pal A function that generates a requested number of colors.
+#' @param n Number of colors to use as gradient stops.
+#' @returns A function mapping positions in the unit interval to colors.
+#' @noRd
 gradient_pal <- function(pal, n) {
   scales::gradient_n_pal(pal(n))
 }
 
+#' Build a discrete scale with explicit missing value handling
+#'
+#' @param aesthetics Aesthetics controlled by the scale.
+#' @param palette A function that generates discrete colors.
+#' @param ... Additional arguments passed to `ggplot2::discrete_scale()`.
+#' @param na.translate Whether to display missing values.
+#' @param drop Whether to omit unused levels.
+#' @returns A discrete scale.
+#' @noRd
 discrete_pal_scale <- function(
   aesthetics,
   palette,
@@ -280,6 +403,18 @@ discrete_pal_scale <- function(
   )
 }
 
+#' Validate palette options before building a discrete scale
+#'
+#' @param aesthetics Aesthetics controlled by the scale.
+#' @param palette A function that generates discrete colors.
+#' @param alpha Opacity between zero and one.
+#' @param direction Palette direction, either 1 or -1.
+#' @param ... Additional arguments passed to the discrete scale.
+#' @param na.translate Whether to display missing values.
+#' @param drop Whether to omit unused levels.
+#' @param call The call to report in errors.
+#' @returns A discrete scale.
+#' @noRd
 pal_discrete_scale <- function(
   aesthetics,
   palette,
@@ -303,6 +438,20 @@ pal_discrete_scale <- function(
   )
 }
 
+#' Build a gradient scale from a fixed or computed color count
+#'
+#' @param scale The scale constructor.
+#' @param aesthetics Aesthetics controlled by the scale.
+#' @param palette A function that generates colors.
+#' @param n A color count or a function that returns it.
+#' @param alpha Opacity between zero and one.
+#' @param direction Palette direction, either 1 or -1.
+#' @param ... Additional arguments for the scale constructor.
+#' @param na.value Color for missing values.
+#' @param guide Guide for the scale.
+#' @param call The call to report in errors.
+#' @returns The scale returned by the constructor.
+#' @noRd
 pal_gradient_scale <- function(
   scale,
   aesthetics,
@@ -330,6 +479,18 @@ pal_gradient_scale <- function(
   )
 }
 
+#' Match tint colors to positions within the scale limits
+#'
+#' @param coltab A table of palette names, colors and break values.
+#' @param palette Name of the palette to extract.
+#' @param alpha Opacity between zero and one.
+#' @param direction Palette direction, either 1 or -1.
+#' @param values Optional positions to use instead of the stored breaks.
+#' @param limits Optional range for rescaling the positions.
+#' @param help Help topic for invalid palette names.
+#' @param call The call to report in errors.
+#' @returns A list of colors, rescaled positions and limits.
+#' @noRd
 tint_scale_params <- function(
   coltab,
   palette,

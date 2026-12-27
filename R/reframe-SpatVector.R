@@ -109,6 +109,11 @@ reframe.SpatVector <- function(.data, ..., .by = NULL, .dissolve = TRUE) {
 #' @export
 dplyr::reframe
 
+#' Prepare an ungrouped template for reconstruction
+#'
+#' @param x A `SpatVector`.
+#' @returns A tibble with spatial metadata and no grouping attributes.
+#' @noRd
 ungroup_spat_template <- function(x) {
   tbl <- as_tbl_internal(x)
   class(tbl) <- setdiff(class(tbl), c("grouped_df", "rowwise_df"))

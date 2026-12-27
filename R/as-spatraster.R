@@ -144,13 +144,10 @@ as_spatraster <- function(x, ..., xycols = 1:2, crs = "", digits = 6) {
   build_raster_layers(r_temp, values, layer_names)
 }
 
-#' Rebuild objects created with `as_tbl_spat_attr()` to
-#'   [`SpatRaster`][terra::rast].
+#' Reconstruct a raster from cell coordinates and stored attributes
 #'
-#' This strict helper uses stored attributes to create a
-#'   [`SpatRaster`][terra::rast] template
-#' and then transfers the values.
-#'
+#' @param x A raster or a table with raster reconstruction metadata.
+#' @returns A `SpatRaster` with the original layer names.
 #' @noRd
 as_spatrast_attr <- function(x) {
   if (inherits(x, "SpatRaster")) {
@@ -184,6 +181,13 @@ as_spatrast_attr <- function(x) {
   )
 }
 
+#' Separate cell coordinates from layer values before reconstruction
+#'
+#' @param x A table of cell coordinates and values.
+#' @param xycols Positions of the x and y columns, in that order.
+#' @returns A list with separate coordinates and values, the original layer
+#'   names and a combined table with temporary names.
+#' @noRd
 prepare_spatraster_cols <- function(x, xycols) {
   xy_cols <- x[xycols]
   values <- x[-xycols]
@@ -200,6 +204,12 @@ prepare_spatraster_cols <- function(x, xycols) {
   )
 }
 
+#' Choose the raster CRS, falling back to the stored CRS
+#'
+#' @param crs The requested coordinate reference system.
+#' @param crs_attr The CRS stored on the input table.
+#' @returns The selected CRS or `NA` if neither source provides one.
+#' @noRd
 resolve_spatraster_crs <- function(crs, crs_attr) {
   crs <- pull_crs(crs)
 
@@ -214,6 +224,13 @@ resolve_spatraster_crs <- function(crs, crs_attr) {
   crs
 }
 
+#' Build a raster layer from each column of cell values
+#'
+#' @param template A raster template or a function that creates one on demand.
+#' @param values A table with one row per cell in raster order.
+#' @param layer_names Names to assign to the output layers.
+#' @returns A `SpatRaster` with one layer per value column.
+#' @noRd
 build_raster_layers <- function(template, values, layer_names) {
   if (!is_function(template)) {
     template <- local({

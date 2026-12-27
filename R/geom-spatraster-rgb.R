@@ -296,8 +296,13 @@ GeomTerraSpatRasterRGB <- ggplot2::ggproto(
 
 # Helper ----
 
-# Create a table with one hex color per row.
-# If any channel is `NA`, `hexcol` is also `NA`.
+#' Encode RGB channels as hexadecimal colors
+#'
+#' @param data A raster with red, green and blue layers in that order.
+#' @param max_col_value Upper bound for channel values.
+#' @returns A table with `x`, `y` and hexadecimal colors. Cells with missing
+#'   channels have missing colors.
+#' @noRd
 make_hexcol <- function(data, max_col_value = 255) {
   # Clamp values to the valid color range.
   data[data > max_col_value] <- max_col_value
@@ -321,7 +326,14 @@ make_hexcol <- function(data, max_col_value = 255) {
   df[c("x", "y", "hexcol")]
 }
 
-# Stretch and clamp raster values.
+#' Adjust the range and contrast of RGB layers
+#'
+#' @param x A raster with RGB layers.
+#' @param zlim Optional lower and upper bounds for clamping channel values.
+#' @param stretch Contrast adjustment method.
+#' @param max_col_value Upper bound for output channel values.
+#' @returns The adjusted raster or the input if no adjustment was requested.
+#' @noRd
 zlim_strecth <- function(x, zlim = NULL, stretch = NULL, max_col_value = 255) {
   if (all(is_null(zlim), is_null(stretch))) {
     return(x)

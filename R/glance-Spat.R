@@ -112,6 +112,12 @@ glance.SpatVector <- function(x, ...) {
 generics::glance
 
 # Helpers ----
+#' Look up the units of a spatial coordinate system
+#'
+#' @param x A spatial object with a CRS.
+#' @returns Unit names, `NA` for a missing CRS or `NULL` if units are
+#'   unavailable.
+#' @noRd
 get_crs_units <- function(x) {
   pulled_crs <- pull_crs(x)
   if (is_na(pulled_crs)) {
@@ -134,6 +140,11 @@ get_crs_units <- function(x) {
   }
 }
 
+#' Read CRS metadata through the sf interface
+#'
+#' @param x A CRS specification accepted by `sf::st_crs()`.
+#' @returns A `crs` object.
+#' @noRd
 tt_sf_st_crs <- function(x) {
   sf::st_crs(x)
 }

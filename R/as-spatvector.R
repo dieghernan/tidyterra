@@ -218,11 +218,10 @@ as_spatvector.SpatVector <- function(x, ...) {
   x
 }
 
-#' Rebuild objects created with `as_tbl_internal()` to
-#'   [`SpatVector`][terra::vect].
+#' Reconstruct vector geometries and restore grouping metadata
 #'
-#' This strict helper uses stored attributes to recreate a
-#'   [`SpatVector`][terra::vect].
+#' @param x A vector or a table with vector reconstruction metadata.
+#' @returns A `SpatVector` with the available grouping information.
 #' @noRd
 as_spatvect_attr <- function(x) {
   if (inherits(x, "SpatVector")) {

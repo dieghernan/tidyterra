@@ -265,6 +265,11 @@ get_coltab_pal <- function(x) {
   namedpal
 }
 
+#' Read raster color tables with `terra::coltab()`
+#'
+#' @param x A `SpatRaster`.
+#' @returns The layer color tables returned by `terra::coltab()`.
+#' @noRd
 tt_terra_coltab <- function(x) {
   terra::coltab(x)
 }

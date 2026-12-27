@@ -191,6 +191,12 @@ scale_colour_terrain_b <- function(
   )
 }
 
+#' Create a palette function based on `terrain.colors()`
+#'
+#' @param alpha Opacity between zero and one.
+#' @param direction Palette direction, either 1 or -1.
+#' @returns A function that takes a color count and returns that many colors.
+#' @noRd
 terrain_pal <- function(alpha = 1, direction = 1) {
   function(n) {
     pal <- terrain.colors(n, rev = direction == 1, alpha = alpha)

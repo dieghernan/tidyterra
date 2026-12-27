@@ -160,7 +160,13 @@ dplyr::ungroup
 dplyr::group_by_drop_default
 
 # Internal
-# Assign groups to a `SpatVector` using template metadata.
+#' Copy or clear grouping metadata after a vector operation
+#'
+#' @param x The result of a spatial operation.
+#' @param template A data frame that supplies the desired grouping structure.
+#' @returns The input with grouping metadata matched to the template for spatial
+#'   vectors.
+#' @noRd
 group_prepare_spat <- function(x, template) {
   # Check that `x` is a `SpatVector`.
   if (!inherits(x, "SpatVector")) {

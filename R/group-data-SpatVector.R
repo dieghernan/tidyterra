@@ -187,6 +187,11 @@ n_groups.SpatVector <- function(x) {
 dplyr::n_groups
 
 # Helper
+#' Expose vector attributes and groups to dplyr methods
+#'
+#' @param x A `SpatVector` with optional grouping metadata.
+#' @returns A tibble with the same grouping structure as the vector.
+#' @noRd
 tbl_for_groups <- function(x) {
   df <- tibble::as_tibble(terra::as.data.frame(x))
 

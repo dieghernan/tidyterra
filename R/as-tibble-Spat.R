@@ -172,6 +172,12 @@ as_tibble.SpatVector <- function(
   df
 }
 
+#' Convert a spatial object to a table for reconstruction
+#'
+#' @param x A `SpatRaster` or `SpatVector`.
+#' @returns A data table for a raster or a tibble for a vector, with spatial
+#'   metadata.
+#' @noRd
 as_tbl_internal <- function(x) {
   if (!inherits(x, c("SpatRaster", "SpatVector"))) {
     cli::cli_abort(
@@ -186,11 +192,11 @@ as_tbl_internal <- function(x) {
   }
 }
 
-#' Strict internal version that stores [`SpatRaster`][terra::rast]
-#'   reconstruction metadata.
+#' Store raster values and cell centers for reconstruction
 #'
-#' This is the [tibble][tibble::tbl_df] representation handled by tidyterra
-#'   methods.
+#' @param x A `SpatRaster`.
+#' @returns A data table with cell centers, layer values and reconstruction
+#'   metadata.
 #' @noRd
 as_tbl_spat_attr <- function(x) {
   x <- make_safe_names(x)
@@ -215,11 +221,10 @@ as_tbl_spat_attr <- function(x) {
   todf
 }
 
-#' Strict internal version that stores [`SpatVector`][terra::vect]
-#'   reconstruction metadata.
+#' Store vector attributes and geometries for reconstruction
 #'
-#' This is the [tibble][tibble::tbl_df] representation handled by tidyterra
-#'   methods.
+#' @param x A `SpatVector`.
+#' @returns A tibble with attributes, WKT geometries and vector metadata.
 #' @noRd
 as_tbl_vector_internal <- function(x) {
   x <- make_safe_names(x, geom = "WKT")
@@ -255,7 +260,14 @@ as_tbl_vector_internal <- function(x) {
   todf
 }
 
-# Protect reserved names during coercion.
+#' Protect coordinate and geometry names during conversion
+#'
+#' @param x A raster or vector whose names may conflict with reserved names.
+#' @param geom Geometry format. Coordinate pairs reserve `x` and `y`. Other
+#'   formats reserve `geometry`.
+#' @param messages Whether to report renamed layers or columns.
+#' @returns The input object with unique names that avoid reserved names.
+#' @noRd
 make_safe_names <- function(x, geom = NULL, messages = TRUE) {
   init_names <- names(x)
 
@@ -322,11 +334,14 @@ make_safe_names <- function(x, geom = NULL, messages = TRUE) {
 #' @export
 tibble::as_tibble
 
-#' Validate grouped output after reconstruction.
-#' Mixing \CRANpkg{terra} syntax with tidy syntax can modify grouped data, for
-#' example by removing columns or changing the number of rows, in ways that
-#' \CRANpkg{tidyterra} cannot track automatically.
+#' Repair grouping after changes to rows or grouping columns
 #'
+#' Operations in \CRANpkg{terra} can remove grouping columns or change the row
+#' count without updating the groups stored by \CRANpkg{tidyterra}.
+#'
+#' @param x A tibble reconstructed from spatial data.
+#' @returns A tibble grouped by the surviving variables or ungrouped if none
+#'   remain.
 #' @noRd
 check_regroups <- function(x) {
   if (dplyr::is_grouped_df(x)) {
@@ -370,6 +385,12 @@ check_regroups <- function(x) {
   x
 }
 
+#' Restore rowwise groups after changes to rows or identifiers
+#'
+#' @param x A rowwise tibble reconstructed from spatial data.
+#' @returns A tibble with updated rowwise groups or no groups if all identifiers
+#'   were removed.
+#' @noRd
 check_rowwise_regroups <- function(x) {
   gvars <- dplyr::group_vars(x)
 

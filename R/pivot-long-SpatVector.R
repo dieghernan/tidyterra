@@ -123,8 +123,13 @@ pivot_longer.SpatVector <- function(
 #' @export
 tidyr::pivot_longer
 
-# Safely remove `geometry` from a tidyselect expression.
-# Return a character vector.
+#' Exclude geometry from a column selection before pivoting
+#'
+#' @param data The input table with a geometry column.
+#' @param exp A tidyselect expression.
+#' @param var_name Name used to identify the selection in diagnostics.
+#' @returns Selected column names excluding `geometry`.
+#' @noRd
 remove_geom_col <- function(data, exp, var_name = "any") {
   nm <- dplyr::select(data, {{ exp }})
 

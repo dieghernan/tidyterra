@@ -349,6 +349,11 @@ anti_join.SpatVector <- function(x, y, by = NULL, copy = FALSE, ...) {
 #' @export
 dplyr::anti_join
 
+#' Explain why a join cannot use the supplied right-hand side
+#'
+#' @param y The right-hand input to the join.
+#' @returns Always raises an error with guidance for the supplied input.
+#' @noRd
 error_spat_join <- function(y) {
   if (inherits(y, c("SpatVector", "sf"))) {
     cli::cli_abort(paste(

@@ -575,6 +575,15 @@ hypso.colors2 <- function(n, palette = "etopo1_hypso", alpha = 1, rev = FALSE) {
 
 # Helpers
 
+#' Interpolate colors at unevenly spaced positions
+#'
+#' @param colors Colors that define the gradient.
+#' @param n Number of colors to generate.
+#' @param alpha Opacity between zero and one.
+#' @param rev Whether to reverse the colors.
+#' @param limits Position of each color before rescaling to the unit interval.
+#' @returns A vector of interpolated colors.
+#' @noRd
 tidyterra_ramp2 <- function(colors, n, alpha = 1, rev = FALSE, limits) {
   if (rev) {
     colors <- rev(colors)
@@ -590,6 +599,13 @@ tidyterra_ramp2 <- function(colors, n, alpha = 1, rev = FALSE, limits) {
   endcols
 }
 
+#' Create a palette function based on `hypso.colors()`
+#'
+#' @param alpha Opacity between zero and one.
+#' @param direction Palette direction, either 1 or -1.
+#' @param palette Name of the palette to use.
+#' @returns A function that takes a color count and returns that many colors.
+#' @noRd
 hypso_pal <- function(alpha = 1, direction = 1, palette) {
   function(n) {
     pal <- hypso.colors(
@@ -603,6 +619,13 @@ hypso_pal <- function(alpha = 1, direction = 1, palette) {
   }
 }
 
+#' Create a palette function based on `hypso.colors2()`
+#'
+#' @param alpha Opacity between zero and one.
+#' @param direction Palette direction, either 1 or -1.
+#' @param palette Name of the palette to use.
+#' @returns A function that takes a color count and returns that many colors.
+#' @noRd
 hypso_pal2 <- function(alpha = 1, direction = 1, palette) {
   function(n) {
     pal <- hypso.colors2(
