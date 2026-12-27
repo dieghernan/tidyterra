@@ -267,9 +267,7 @@ missing values and for handling explicit `NA` values.
 
 - [`drop_na(`*`<SpatVector>`*`)`](https://dieghernan.github.io/tidyterra/dev/reference/drop_na.Spat.md)
   [`drop_na(`*`<SpatRaster>`*`)`](https://dieghernan.github.io/tidyterra/dev/reference/drop_na.Spat.md)
-  :
-
-  Drop attributes of `Spat*` objects containing missing values
+  : Drop geometries or mask raster cells with missing values
 
 - [`expand(`*`<SpatVector>`*`)`](https://dieghernan.github.io/tidyterra/dev/reference/expand.SpatVector.md)
   :

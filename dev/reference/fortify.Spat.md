@@ -93,10 +93,9 @@ fortify(model, data, ..., crs = "")
 
 - pivot:
 
-  Logical. When `TRUE`, a `SpatRaster` is returned in [long
-  format](https://tidyr.tidyverse.org/reference/pivot_longer.html). When
-  `FALSE` (the default), it is returned as a data frame with one column
-  per layer. See **Details**.
+  Logical. If `TRUE`, return a tibble in long format with one row per
+  cell and layer. If `FALSE` (the default), return a tibble with
+  coordinates and one column per layer. See **Methods**.
 
 - crs:
 

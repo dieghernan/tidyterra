@@ -91,10 +91,9 @@ tidy(x, ..., crs = "")
 
 - pivot:
 
-  Logical. When `TRUE`, a `SpatRaster` is returned in [long
-  format](https://tidyr.tidyverse.org/reference/pivot_longer.html). When
-  `FALSE` (the default), it is returned as a data frame with one column
-  per layer. See **Details**.
+  Logical. If `TRUE`, return a tibble in long format with one row per
+  cell and layer. If `FALSE` (the default), return a tibble with
+  coordinates and one column per layer. See **Methods**.
 
 - crs:
 
@@ -134,11 +133,8 @@ can be used with `ggplot2::geom_*`, such as
 and
 [`ggplot2::geom_raster()`](https://ggplot2.tidyverse.org/reference/geom_tile.html).
 
-The resulting
-[tibble](https://tibble.tidyverse.org/reference/tbl_df-class.html)
-includes coordinates in the `x` and `y` columns. The values of each
-layer are added as extra columns using the layer names from the
-[`SpatRaster`](https://rspatial.github.io/terra/reference/rast.html).
+By default, the tibble includes the coordinates of each cell center in
+`x` and `y` and one column named after each raster layer.
 
 The CRS of the
 [`SpatRaster`](https://rspatial.github.io/terra/reference/rast.html) can
@@ -149,11 +145,7 @@ You can convert the tidy object back to a
 with
 [`as_spatraster()`](https://dieghernan.github.io/tidyterra/dev/reference/as_spatraster.md).
 
-When `pivot = TRUE`, the
-[`SpatRaster`](https://rspatial.github.io/terra/reference/rast.html) is
-returned in long format (see
-[`tidyr::pivot_longer()`](https://tidyr.tidyverse.org/reference/pivot_longer.html)).
-The tidy object has the following columns:
+When `pivot = TRUE`, the tibble has the following columns:
 
 - `x`, `y`: Coordinates of the cell center in the corresponding CRS.
 

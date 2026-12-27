@@ -296,8 +296,9 @@ change the grid. The input raster is not modified.</p></dd>
 
 
 <dt id="arg-pivot">pivot<a class="anchor" aria-label="anchor" href="#arg-pivot"></a></dt>
-<dd><p>Logical. When <code>TRUE</code>, a <code>SpatRaster</code> is returned in <a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">long format</a>. When <code>FALSE</code> (the default), it is returned
-as a data frame with one column per layer. See <strong>Details</strong>.</p></dd>
+<dd><p>Logical. If <code>TRUE</code>, return a tibble in long format with one
+row per cell and layer. If <code>FALSE</code> (the default), return a tibble with
+coordinates and one column per layer. See <strong>Methods</strong>.</p></dd>
 
 
 <dt id="arg-crs">crs<a class="anchor" aria-label="anchor" href="#arg-crs"></a></dt>
@@ -327,17 +328,13 @@ objects.</p><div class="section">
 <p>Returns a <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> that can be used with <code>ggplot2::geom_*</code>,
 such as
 <code><a href="https://ggplot2.tidyverse.org/reference/geom_point.html" class="external-link">ggplot2::geom_point()</a></code> and <code><a href="https://ggplot2.tidyverse.org/reference/geom_tile.html" class="external-link">ggplot2::geom_raster()</a></code>.</p>
-<p>The resulting <a href="https://tibble.tidyverse.org/reference/tbl_df-class.html" class="external-link">tibble</a> includes coordinates in the <code>x</code> and
-<code>y</code> columns. The
-values of each layer are added as extra columns using the layer names from
-the <code><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">SpatRaster</a></code>.</p>
+<p>By default, the tibble includes the coordinates of each cell center in
+<code>x</code> and <code>y</code> and one column named after each raster layer.</p>
 <p>The CRS of the <code><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">SpatRaster</a></code> can be retrieved with
 <code>attr(tidySpatRaster, "crs")</code>.</p>
 <p>You can convert the tidy object back to a <code><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">SpatRaster</a></code> with
 <code><a href="as_spatraster.html">as_spatraster()</a></code>.</p>
-<p>When <code>pivot = TRUE</code>, the <code><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">SpatRaster</a></code> is returned in long
-format (see
-<code><a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">tidyr::pivot_longer()</a></code>). The tidy object has the following columns:</p><ul><li><p><code>x</code>, <code>y</code>: Coordinates of the cell center in the corresponding CRS.</p></li>
+<p>When <code>pivot = TRUE</code>, the tibble has the following columns:</p><ul><li><p><code>x</code>, <code>y</code>: Coordinates of the cell center in the corresponding CRS.</p></li>
 <li><p><code>lyr</code>: Name of the <code><a href="https://rspatial.github.io/terra/reference/rast.html" class="external-link">SpatRaster</a></code> layer associated with
 <code>value</code>.</p></li>
 <li><p><code>value</code>: Cell value for the corresponding <code>lyr</code>.</p></li>

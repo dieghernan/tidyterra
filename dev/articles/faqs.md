@@ -449,9 +449,10 @@ Figure 6: Impact of resampling on tile blurriness.
 
 ## Avoid degree labels on axes
 
-This is the default behavior in **ggplot2**, but you can modify it with
-the `datum` argument in
-[`ggplot2::coord_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html):
+By default,
+[`ggplot2::coord_sf()`](https://ggplot2.tidyverse.org/reference/ggsf.html)
+labels the axes in degrees. To show coordinates in the projected units
+of the raster `r`, use `coord_sf(datum = pull_crs(r))`:
 
 ``` r
 
@@ -770,10 +771,12 @@ examples, see [My ggplot2 blending
 adventure](https://barney.fly.dev/2026/01/27/ggplot2-blending-adventure/)
 by Barney Harris.
 
-The example uses monthly precipitation data from WorldClim 2 ([Fick and
-Hijmans 2017](#ref-fick2017worldclim)), retrieved with
-[`geodata::worldclim_country()`](https://rspatial.github.io/geodata/reference/worldclim.html),
-and a shaded relief basemap from Esri.
+The example uses
+[`geodata::worldclim_country()`](https://rspatial.github.io/geodata/reference/worldclim.html)
+to retrieve monthly precipitation data for Switzerland from WorldClim 2
+([Fick and Hijmans 2017](#ref-fick2017worldclim)). It averages the 12
+monthly layers and overlays the result on a shaded relief basemap from
+Esri.
 
 ``` r
 
@@ -836,9 +839,9 @@ ggplot(aoi) +
   )
 ```
 
-![Map of Switzerland with average precipitation blended with a shaded
-relief background. Fill color encodes precipitation in millimeters, and
-the country boundary outlines the
+![Map of Switzerland with mean monthly precipitation blended with a
+shaded relief background. Fill color encodes precipitation in
+millimeters, and the country boundary outlines the
 data.](faqs_files/figure-html/fig-overlay_cont-1.png)
 
 Figure 13: Continuous precipitation data blended with an RGB shaded
@@ -892,7 +895,7 @@ ggplot(aoi) +
 ```
 
 ![Map of Switzerland with shaded relief blended with a precipitation
-raster. Fill color groups average precipitation into discrete
+raster. Fill color groups mean monthly precipitation into discrete
 ranges.](faqs_files/figure-html/fig-overlay_alt-1.png)
 
 \(a\) Binned precipitation legend.

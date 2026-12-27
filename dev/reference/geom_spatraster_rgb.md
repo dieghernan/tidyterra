@@ -52,7 +52,8 @@ contributors](https://github.com/paleolimbot/ggspatial/graphs/contributors).
 
   Optional layer-specific aesthetic mappings created with
   [`ggplot2::aes()`](https://ggplot2.tidyverse.org/reference/aes.html).
-  Select RGB channels with `r`, `g` and `b`.
+  Pass `r`, `g` and `b` directly to `geom_spatraster_rgb()` to select
+  the RGB channels.
 
 - data:
 

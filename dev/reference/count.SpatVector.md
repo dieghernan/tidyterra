@@ -99,10 +99,11 @@ method family for
 [`SpatVector`](https://rspatial.github.io/terra/reference/vect.html)
 objects.
 
-[`tally()`](https://dplyr.tidyverse.org/reference/count.html) will
-always return a disaggregated geometry while
-[`count()`](https://dplyr.tidyverse.org/reference/count.html) can handle
-this. See also
+[`tally()`](https://dplyr.tidyverse.org/reference/count.html) aggregates
+geometries by group without dissolving boundaries.
+[`count()`](https://dplyr.tidyverse.org/reference/count.html) dissolves
+boundaries by default. Set `.dissolve = FALSE` to preserve them. See
+also
 [`summarise.SpatVector()`](https://dieghernan.github.io/tidyterra/dev/reference/summarise.SpatVector.md).
 
 ## See also

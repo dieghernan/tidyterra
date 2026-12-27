@@ -1,4 +1,4 @@
-# Drop attributes of `Spat*` objects containing missing values
+# Drop geometries or mask raster cells with missing values
 
 - [`SpatVector`](https://rspatial.github.io/terra/reference/vect.html):
   [`drop_na()`](https://tidyr.tidyverse.org/reference/drop_na.html)
@@ -7,8 +7,8 @@
 
 - [`SpatRaster`](https://rspatial.github.io/terra/reference/rast.html):
   [`drop_na()`](https://tidyr.tidyverse.org/reference/drop_na.html)
-  drops cells when any layer specified by `...` contains a missing
-  value.
+  masks cells with missing values in any selected layer, then trims
+  empty outer rows and columns.
 
 ## Usage
 
@@ -32,8 +32,8 @@ drop_na(data, ...)
 - ...:
 
   \<[`tidy-select`](https://tidyr.tidyverse.org/reference/tidyr_tidy_select.html)\>
-  Attributes to inspect for missing values. If empty, all attributes are
-  used.
+  Attributes or layers to inspect for missing values. By default,
+  inspect all attributes or layers.
 
 ## Value
 
@@ -61,26 +61,14 @@ with potentially fewer geometries than the input.
 
 **\[questioning\]**
 
-The implementation of `drop_na.SpatRaster()` can be understood as a
-masking method based on the values of the layers (see
+If a cell has a missing value in any selected layer,
+[`drop_na()`](https://tidyr.tidyverse.org/reference/drop_na.html) sets
+that cell to `NA` in every layer (see
 [`terra::mask()`](https://rspatial.github.io/terra/reference/mask.html)).
-
-[`SpatRaster`](https://rspatial.github.io/terra/reference/rast.html)
-layers are treated as columns and `SpatRaster` cells as rows, so rows
-(cells) with any `NA` value on any layer become `NA`. You can also mask
-the cells (rows) based on the values of specific layers (columns).
-Interior cells remain on the regular raster grid with missing values.
-Masking does not remove individual cells from that grid.
-
-[`drop_na()`](https://tidyr.tidyverse.org/reference/drop_na.html)
-effectively removes outer cells that are `NA` (see
-[`terra::trim()`](https://rspatial.github.io/terra/reference/trim.html)),
-so the extent of the resulting object may differ from the extent of the
-input (see
-[`terra::resample()`](https://rspatial.github.io/terra/reference/resample.html)
-for more information).
-
-Check the **Examples** to have a better understanding of this method.
+Interior cells stay on the raster grid.
+[`terra::trim()`](https://rspatial.github.io/terra/reference/trim.html)
+removes outer rows and columns that contain only missing values, so the
+extent may change.
 
 #### Feedback needed!
 

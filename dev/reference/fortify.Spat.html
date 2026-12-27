@@ -292,8 +292,9 @@ change the grid. The input raster is not modified.</p></dd>
 
 
 <dt id="arg-pivot">pivot<a class="anchor" aria-label="anchor" href="#arg-pivot"></a></dt>
-<dd><p>Logical. When <code>TRUE</code>, a <code>SpatRaster</code> is returned in <a href="https://tidyr.tidyverse.org/reference/pivot_longer.html" class="external-link">long format</a>. When <code>FALSE</code> (the default), it is returned
-as a data frame with one column per layer. See <strong>Details</strong>.</p></dd>
+<dd><p>Logical. If <code>TRUE</code>, return a tibble in long format with one
+row per cell and layer. If <code>FALSE</code> (the default), return a tibble with
+coordinates and one column per layer. See <strong>Methods</strong>.</p></dd>
 
 
 <dt id="arg-crs">crs<a class="anchor" aria-label="anchor" href="#arg-crs"></a></dt>

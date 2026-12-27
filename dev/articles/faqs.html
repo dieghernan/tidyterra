@@ -714,7 +714,7 @@ Figure 6: Impact of resampling on tile blurriness.
 </div>
 </section><section class="level2"><h2 id="axis-degrees">Avoid degree labels on axes<a class="anchor" aria-label="anchor" href="#axis-degrees"></a>
 </h2>
-<p>This is the default behavior in <strong>ggplot2</strong>, but you can modify it with the <code>datum</code> argument in <code><a href="https://ggplot2.tidyverse.org/reference/ggsf.html" class="external-link">ggplot2::coord_sf()</a></code>:</p>
+<p>By default, <code><a href="https://ggplot2.tidyverse.org/reference/ggsf.html" class="external-link">ggplot2::coord_sf()</a></code> labels the axes in degrees. To show coordinates in the projected units of the raster <code>r</code>, use <code>coord_sf(datum = pull_crs(r))</code>:</p>
 <div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dieghernan.github.io/tidyterra/">tidyterra</a></span><span class="op">)</span></span>
@@ -1070,7 +1070,7 @@ Figure 12: Map with north arrow (top right) and scale bar (bottom left) annotat
 </section><section class="level2"><h2 id="overlay">How to overlay a <code>SpatRaster</code> on an RGB tile<a class="anchor" aria-label="anchor" href="#overlay"></a>
 </h2>
 <p>Use <code><a href="../reference/geom_spatraster_rgb.html">geom_spatraster_rgb()</a></code> for the RGB <code>SpatRaster</code> background tile, then add your data layers on top. Use <strong>ggblend</strong> to blend the layers, as shown below. For more examples, see <a href="https://barney.fly.dev/2026/01/27/ggplot2-blending-adventure/" class="external-link">My ggplot2 blending adventure</a> by Barney Harris.</p>
-<p>The example uses monthly precipitation data from WorldClim 2 <span class="citation" data-cites="fick2017worldclim">(<a href="#ref-fick2017worldclim" role="doc-biblioref">Fick and Hijmans 2017</a>)</span>, retrieved with <code><a href="https://rspatial.github.io/geodata/reference/worldclim.html" class="external-link">geodata::worldclim_country()</a></code>, and a shaded relief basemap from Esri.</p>
+<p>The example uses <code><a href="https://rspatial.github.io/geodata/reference/worldclim.html" class="external-link">geodata::worldclim_country()</a></code> to retrieve monthly precipitation data for Switzerland from WorldClim 2 <span class="citation" data-cites="fick2017worldclim">(<a href="#ref-fick2017worldclim" role="doc-biblioref">Fick and Hijmans 2017</a>)</span>. It averages the 12 monthly layers and overlays the result on a shaded relief basemap from Esri.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://rspatial.org/" class="external-link">terra</a></span><span class="op">)</span></span>
@@ -1131,9 +1131,9 @@ Figure 12: Map with north arrow (top right) and scale bar (bottom left) annotat
 <span>    caption <span class="op">=</span> <span class="va">cap_lab</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
 <div class="cell-output-display">
-<div id="fig-overlay_cont" class="quarto-float quarto-figure quarto-figure-center" alt="Map of Switzerland with average precipitation blended with a shaded relief background. Fill color encodes precipitation in millimeters, and the country boundary outlines the data.">
+<div id="fig-overlay_cont" class="quarto-float quarto-figure quarto-figure-center" alt="Map of Switzerland with mean monthly precipitation blended with a shaded relief background. Fill color encodes precipitation in millimeters, and the country boundary outlines the data.">
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-overlay_cont-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="faqs_files/figure-html/fig-overlay_cont-1.png" style="width:100.0%" alt="Map of Switzerland with average precipitation blended with a shaded relief background. Fill color encodes precipitation in millimeters, and the country boundary outlines the data.">
+<img src="faqs_files/figure-html/fig-overlay_cont-1.png" style="width:100.0%" alt="Map of Switzerland with mean monthly precipitation blended with a shaded relief background. Fill color encodes precipitation in millimeters, and the country boundary outlines the data.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-overlay_cont-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Figure 13: Continuous precipitation data blended with an RGB shaded relief tile using <strong>ggblend</strong>.
@@ -1187,9 +1187,9 @@ Figure 13: Continuous precipitation data blended with an RGB shaded relief tile
 <figure class="quarto-float quarto-float-fig"><div aria-describedby="fig-overlay_alt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="quarto-layout-row">
 <div class="cell-output-display column-page quarto-layout-cell-subref quarto-layout-cell" data-ref-parent="fig-overlay_alt" style="flex-basis: 100.0%;justify-content: flex-start;">
-<div id="fig-overlay_alt-1" class="quarto-float quarto-figure quarto-figure-center" alt="Map of Switzerland with shaded relief blended with a precipitation raster. Fill color groups average precipitation into discrete ranges.">
+<div id="fig-overlay_alt-1" class="quarto-float quarto-figure quarto-figure-center" alt="Map of Switzerland with shaded relief blended with a precipitation raster. Fill color groups mean monthly precipitation into discrete ranges.">
 <figure class="quarto-float quarto-subfloat-fig"><div aria-describedby="fig-overlay_alt-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="faqs_files/figure-html/fig-overlay_alt-1.png" style="width:100.0%" data-ref-parent="fig-overlay_alt" alt="Map of Switzerland with shaded relief blended with a precipitation raster. Fill color groups average precipitation into discrete ranges.">
+<img src="faqs_files/figure-html/fig-overlay_alt-1.png" style="width:100.0%" data-ref-parent="fig-overlay_alt" alt="Map of Switzerland with shaded relief blended with a precipitation raster. Fill color groups mean monthly precipitation into discrete ranges.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-subfloat-caption quarto-subfloat-fig" id="fig-overlay_alt-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 (a) Binned precipitation legend.

@@ -1,9 +1,9 @@
 # Subset cells/rows/columns/geometries using their positions
 
-[`slice()`](https://dplyr.tidyverse.org/reference/slice.html) methods
-let you index cells/rows/columns/geometries by their (integer)
-locations. They allow you to select, remove or duplicate those
-dimensions of a `Spat*` object.
+[`slice()`](https://dplyr.tidyverse.org/reference/slice.html) selects
+cells, rows, columns or geometries by integer position. For a
+`SpatVector`, you can select, remove or duplicate geometries. For a
+`SpatRaster`, repeated indices select each cell only once.
 
 To select cells by their coordinates, use
 [`filter.SpatRaster()`](https://dieghernan.github.io/tidyterra/dev/reference/filter.Spat.md).
@@ -154,11 +154,8 @@ slice_colrows(.data, ..., cols, rows, .keep_extent = FALSE, inverse = FALSE)
 
 - .keep_extent:
 
-  Logical. If `TRUE`, keep the extent of the resulting
-  [`SpatRaster`](https://rspatial.github.io/terra/reference/rast.html).
-  See also
-  [`terra::trim()`](https://rspatial.github.io/terra/reference/trim.html),
-  [`terra::extend()`](https://rspatial.github.io/terra/reference/extend.html).
+  Logical. If `TRUE`, preserve the extent of the input raster and set
+  unselected cells to `NA`.
 
 - .by, by:
 

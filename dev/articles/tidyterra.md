@@ -27,9 +27,9 @@ recommended because **tidyterra** functions call the corresponding
 [`mutate()`](https://dplyr.tidyverse.org/reference/mutate.html) can be
 slower than their **terra** counterparts.
 
-As a rule of thumb, **tidyterra** is most suitable for objects with
-fewer than 10,000,000 data slots, for example
-`terra::ncell(a_rast) * terra::nlyr(a_rast) < 1e7`.
+As a rule of thumb, **tidyterra** works best with rasters that have
+fewer than 10 million values across all layers. To check the total, use
+`terra::ncell(a_rast) * terra::nlyr(a_rast)`.
 
 ## Get started with tidyterra
 

@@ -465,7 +465,7 @@ CRAN release: 2022-11-09
   methods have been added.
 - Three additional palettes are included in
   [`hypso.colors()`](https://dieghernan.github.io/tidyterra/dev/reference/scale_hypso.md):
-  `"artic"`, `"meyers"` and `"nordisk-familjebok"`.
+  `"arctic"`, `"meyers"` and `"nordisk-familjebok"`.
 - `scale_colour_*()` scales have been added to all palettes.
 - [`ggplot2::aes_string()`](https://ggplot2.tidyverse.org/reference/aes_.html)
   is no longer used.
