@@ -58,8 +58,9 @@ regular sampling. Sampling starts when the raster has more than 1.1 times
 \code{Inf} skips this sampling step. Reprojection for plotting can still
 change the grid. The input raster is not modified.}
 
-\item{pivot}{Logical. When \code{TRUE}, a \code{SpatRaster} is returned in \link[tidyr:pivot_longer]{long format}. When \code{FALSE} (the default), it is returned
-as a data frame with one column per layer. See \strong{Details}.}
+\item{pivot}{Logical. If \code{TRUE}, return a tibble in long format with one
+row per cell and layer. If \code{FALSE} (the default), return a tibble with
+coordinates and one column per layer. See \strong{Methods}.}
 
 \item{crs}{Input that includes or represents a CRS. It can be an \code{sf} or
 \code{sfc} object, a \code{\link[terra:rast]{SpatRaster}} or \code{\link[terra:vect]{SpatVector}}

@@ -2,13 +2,10 @@
 #'
 #' @description
 #'
-#' Two [`SpatRaster`][terra::rast] objects are compatible (in terms of combining
-#'   layers) if
-#' the CRS, extent and resolution are similar. In those cases you can combine
-#' the objects simply as `c(x, y)`.
-#'
-#' This function compares those attributes and reports the results. See
-#' **Resolving differences** for minimal guidance.
+#' To check whether you can combine raster layers with `c(x, y)`, this function
+#' compares the CRS, extent and resolution of both rasters. The CRS strings
+#' must match exactly. Differences in extent and resolution must round to zero
+#' at the precision specified by `digits`. See **Resolving differences**.
 #'
 #' @seealso [terra::identical()].
 #' @concept helpers

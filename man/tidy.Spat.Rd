@@ -55,8 +55,9 @@ regular sampling. Sampling starts when the raster has more than 1.1 times
 \code{Inf} skips this sampling step. Reprojection for plotting can still
 change the grid. The input raster is not modified.}
 
-\item{pivot}{Logical. When \code{TRUE}, a \code{SpatRaster} is returned in \link[tidyr:pivot_longer]{long format}. When \code{FALSE} (the default), it is returned
-as a data frame with one column per layer. See \strong{Details}.}
+\item{pivot}{Logical. If \code{TRUE}, return a tibble in long format with one
+row per cell and layer. If \code{FALSE} (the default), return a tibble with
+coordinates and one column per layer. See \strong{Methods}.}
 
 \item{crs}{Input that includes or represents a CRS. It can be an \code{sf} or
 \code{sfc} object, a \code{\link[terra:rast]{SpatRaster}} or \code{\link[terra:vect]{SpatVector}}
@@ -90,10 +91,8 @@ Returns a \link[tibble:tbl_df]{tibble} that can be used with \verb{ggplot2::geom
 such as
 \code{\link[ggplot2:geom_point]{ggplot2::geom_point()}} and \code{\link[ggplot2:geom_raster]{ggplot2::geom_raster()}}.
 
-The resulting \link[tibble:tbl_df]{tibble} includes coordinates in the \code{x} and
-\code{y} columns. The
-values of each layer are added as extra columns using the layer names from
-the \code{\link[terra:rast]{SpatRaster}}.
+By default, the tibble includes the coordinates of each cell center in
+\code{x} and \code{y} and one column named after each raster layer.
 
 The CRS of the \code{\link[terra:rast]{SpatRaster}} can be retrieved with
 \code{attr(tidySpatRaster, "crs")}.
@@ -101,9 +100,7 @@ The CRS of the \code{\link[terra:rast]{SpatRaster}} can be retrieved with
 You can convert the tidy object back to a \code{\link[terra:rast]{SpatRaster}} with
 \code{\link[=as_spatraster]{as_spatraster()}}.
 
-When \code{pivot = TRUE}, the \code{\link[terra:rast]{SpatRaster}} is returned in long
-format (see
-\code{\link[tidyr:pivot_longer]{tidyr::pivot_longer()}}). The tidy object has the following columns:
+When \code{pivot = TRUE}, the tibble has the following columns:
 \itemize{
 \item \code{x}, \code{y}: Coordinates of the cell center in the corresponding CRS.
 \item \code{lyr}: Name of the \code{\link[terra:rast]{SpatRaster}} layer associated with

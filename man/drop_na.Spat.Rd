@@ -5,7 +5,7 @@
 \alias{drop_na.Spat}
 \alias{drop_na.SpatVector}
 \alias{drop_na.SpatRaster}
-\title{Drop attributes of \verb{Spat*} objects containing missing values}
+\title{Drop geometries or mask raster cells with missing values}
 \usage{
 \method{drop_na}{SpatVector}(data, ...)
 
@@ -15,8 +15,9 @@
 \item{data}{A \code{SpatVector} created with \code{\link[terra:vect]{terra::vect()}} or a \code{SpatRaster}
 created with \code{\link[terra:rast]{terra::rast()}}.}
 
-\item{...}{<\code{\link[tidyr:tidyr_tidy_select]{tidy-select}}> Attributes to inspect
-for missing values. If empty, all attributes are used.}
+\item{...}{<\code{\link[tidyr:tidyr_tidy_select]{tidy-select}}> Attributes or layers
+to inspect for missing values.
+By default, inspect all attributes or layers.}
 }
 \value{
 A \verb{Spat*} object of the same class as \code{data}. See \strong{Methods}.
@@ -25,8 +26,8 @@ A \verb{Spat*} object of the same class as \code{data}. See \strong{Methods}.
 \itemize{
 \item \code{\link[terra:vect]{SpatVector}}: \code{drop_na()} drops geometries when any
 attribute specified by \code{...} contains a missing value.
-\item \code{\link[terra:rast]{SpatRaster}}: \code{drop_na()} drops cells when any layer
-specified by \code{...} contains a missing value.
+\item \code{\link[terra:rast]{SpatRaster}}: \code{drop_na()} masks cells with missing
+values in any selected layer, then trims empty outer rows and columns.
 }
 }
 \section{\CRANpkg{terra} equivalent}{
@@ -52,21 +53,10 @@ geometries than the input.
 
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#questioning}{\figure{lifecycle-questioning.svg}{options: alt='[Questioning]'}}}{\strong{[Questioning]}}
 
-The implementation of \code{\link[=drop_na.SpatRaster]{drop_na.SpatRaster()}} can be understood as a
-masking method based on the values of the layers (see \code{\link[terra:mask]{terra::mask()}}).
-
-\code{\link[terra:rast]{SpatRaster}} layers are treated as columns and \code{SpatRaster}
-cells as
-rows, so rows (cells) with any \code{NA} value on any layer become \code{NA}. You can
-also mask the cells (rows) based on the values of specific layers (columns).
-Interior cells remain on the regular raster grid with missing values.
-Masking does not remove individual cells from that grid.
-
-\code{drop_na()} effectively removes outer cells that are \code{NA} (see
-\code{\link[terra:trim]{terra::trim()}}), so the extent of the resulting object may differ from the
-extent of the input (see \code{\link[terra:resample]{terra::resample()}} for more information).
-
-Check the \strong{Examples} to have a better understanding of this method.
+If a cell has a missing value in any selected layer, \code{drop_na()} sets that
+cell to \code{NA} in every layer (see \code{\link[terra:mask]{terra::mask()}}). Interior cells stay on
+the raster grid. \code{\link[terra:trim]{terra::trim()}} removes outer rows and columns that contain
+only missing values, so the extent may change.
 \subsection{Feedback needed!}{
 
 Visit \url{https://github.com/dieghernan/tidyterra/issues}. The implementation

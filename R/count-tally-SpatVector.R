@@ -39,8 +39,9 @@
 #' Implementation of the **generic** [dplyr::count()] method family for
 #' [`SpatVector`][terra::vect] objects.
 #'
-#' [tally()] will always return a disaggregated geometry while [count()] can
-#' handle this. See also [summarise.SpatVector()].
+#' [tally()] aggregates geometries by group without dissolving boundaries.
+#' [count()] dissolves boundaries by default. Set `.dissolve = FALSE` to
+#' preserve them. See also [summarise.SpatVector()].
 #'
 #' @encoding UTF-8
 #' @export

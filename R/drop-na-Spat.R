@@ -1,10 +1,10 @@
-#' Drop attributes of `Spat*` objects containing missing values
+#' Drop geometries or mask raster cells with missing values
 #'
 #' @description
 #' - [`SpatVector`][terra::vect]: `drop_na()` drops geometries when any
 #'   attribute specified by `...` contains a missing value.
-#' - [`SpatRaster`][terra::rast]: `drop_na()` drops cells when any layer
-#'   specified by `...` contains a missing value.
+#' - [`SpatRaster`][terra::rast]: `drop_na()` masks cells with missing
+#'   values in any selected layer, then trims empty outer rows and columns.
 #'
 #' @rdname drop_na.Spat
 #' @name drop_na.Spat
@@ -16,8 +16,9 @@
 #'
 #' @param data A `SpatVector` created with [terra::vect()] or a `SpatRaster`
 #'   created with [terra::rast()].
-#' @param ... <[`tidy-select`][tidyr::tidyr_tidy_select]> Attributes to inspect
-#'   for missing values. If empty, all attributes are used.
+#' @param ... <[`tidy-select`][tidyr::tidyr_tidy_select]> Attributes or layers
+#'   to inspect for missing values.
+#'   By default, inspect all attributes or layers.
 #'
 #' @returns A `Spat*` object of the same class as `data`. See **Methods**.
 #'
@@ -41,21 +42,10 @@
 #'
 #' `r lifecycle::badge('questioning')`
 #'
-#' The implementation of [drop_na.SpatRaster()] can be understood as a
-#' masking method based on the values of the layers (see [terra::mask()]).
-#'
-#' [`SpatRaster`][terra::rast] layers are treated as columns and `SpatRaster`
-#'   cells as
-#' rows, so rows (cells) with any `NA` value on any layer become `NA`. You can
-#' also mask the cells (rows) based on the values of specific layers (columns).
-#' Interior cells remain on the regular raster grid with missing values.
-#' Masking does not remove individual cells from that grid.
-#'
-#' `drop_na()` effectively removes outer cells that are `NA` (see
-#' [terra::trim()]), so the extent of the resulting object may differ from the
-#' extent of the input (see [terra::resample()] for more information).
-#'
-#' Check the **Examples** to have a better understanding of this method.
+#' If a cell has a missing value in any selected layer, `drop_na()` sets that
+#' cell to `NA` in every layer (see [terra::mask()]). Interior cells stay on
+#' the raster grid. [terra::trim()] removes outer rows and columns that contain
+#' only missing values, so the extent may change.
 #'
 #' ### Feedback needed!
 #'

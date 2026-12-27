@@ -2,9 +2,9 @@
 #'
 #' @description
 #'
-#' `slice()` methods let you index cells/rows/columns/geometries by their
-#' (integer) locations. They allow you to select, remove or duplicate those
-#' dimensions of a `Spat*` object.
+#' `slice()` selects cells, rows, columns or geometries by integer position.
+#' For a `SpatVector`, you can select, remove or duplicate geometries.
+#' For a `SpatRaster`, repeated indices select each cell only once.
 #'
 #' To select cells by their coordinates, use [filter.SpatRaster()].
 #'
@@ -42,8 +42,8 @@
 #' @param .preserve For a grouped `SpatVector`, `TRUE` retains the input
 #'   grouping structure and `FALSE` (the default) recalculates it from the
 #'   result. Ignored for `SpatRaster` objects.
-#' @param .keep_extent Logical. If `TRUE`, keep the extent of the resulting
-#'   [`SpatRaster`][terra::rast]. See also [terra::trim()], [terra::extend()].
+#' @param .keep_extent Logical. If `TRUE`, preserve the extent of the input
+#'   raster and set unselected cells to `NA`.
 #' @param ... <[`data-masking`][rlang::args_data_masking]> Integer row values.
 #'   Provide either positive values to keep or negative values to drop.
 #'   The values provided must be either all positive or all negative. Indices

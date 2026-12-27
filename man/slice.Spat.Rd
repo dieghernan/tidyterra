@@ -117,8 +117,8 @@ beyond the number of rows in the input are silently ignored. See
 grouping structure and \code{FALSE} (the default) recalculates it from the
 result. Ignored for \code{SpatRaster} objects.}
 
-\item{.keep_extent}{Logical. If \code{TRUE}, keep the extent of the resulting
-\code{\link[terra:rast]{SpatRaster}}. See also \code{\link[terra:trim]{terra::trim()}}, \code{\link[terra:extend]{terra::extend()}}.}
+\item{.keep_extent}{Logical. If \code{TRUE}, preserve the extent of the input
+raster and set unselected cells to \code{NA}.}
 
 \item{.by, by}{<\code{\link[dplyr:dplyr_tidy_select]{tidy-select}}> Optionally, a selection of columns to
 group by for just this operation, functioning as an alternative to \code{\link[dplyr:group_by]{group_by()}}. For
@@ -170,9 +170,9 @@ See \code{\link[terra:mask]{terra::mask()}}.}
 A \verb{Spat*} object of the same class as \code{.data}. See \strong{Methods}.
 }
 \description{
-\code{slice()} methods let you index cells/rows/columns/geometries by their
-(integer) locations. They allow you to select, remove or duplicate those
-dimensions of a \verb{Spat*} object.
+\code{slice()} selects cells, rows, columns or geometries by integer position.
+For a \code{SpatVector}, you can select, remove or duplicate geometries.
+For a \code{SpatRaster}, repeated indices select each cell only once.
 
 To select cells by their coordinates, use \code{\link[=filter.SpatRaster]{filter.SpatRaster()}}.
 

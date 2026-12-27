@@ -423,8 +423,9 @@ ggplot() +
 
 ## Avoid degree labels on axes {#axis-degrees}
 
-This is the default behavior in **ggplot2**, but you can modify it with the
-`datum` argument in `ggplot2::coord_sf()`:
+By default, `ggplot2::coord_sf()` labels the axes in degrees. To show
+coordinates in the projected units of the raster `r`, use
+`coord_sf(datum = pull_crs(r))`:
 
 ```{r}
 #| label: fig-modifydatum
@@ -693,13 +694,14 @@ For more examples, see [My ggplot2 blending
 adventure](https://barney.fly.dev/2026/01/27/ggplot2-blending-adventure/) by
 Barney Harris.
 
-The example uses monthly precipitation data from WorldClim 2
-[@fick2017worldclim], retrieved with `geodata::worldclim_country()`, and a
-shaded relief basemap from Esri.
+The example uses `geodata::worldclim_country()` to retrieve monthly
+precipitation data for Switzerland from WorldClim 2 [@fick2017worldclim].
+It averages the 12 monthly layers and overlays the result on a shaded relief
+basemap from Esri.
 
 ```{r}
 #| label: fig-overlay_cont
-#| fig-alt: "Map of Switzerland with average precipitation blended with a shaded relief background. Fill color encodes precipitation in millimeters, and the country boundary outlines the data."
+#| fig-alt: "Map of Switzerland with mean monthly precipitation blended with a shaded relief background. Fill color encodes precipitation in millimeters, and the country boundary outlines the data."
 #| fig-cap: "Continuous precipitation data blended with an RGB shaded relief
 #|   tile using **ggblend**."
 library(terra)
@@ -767,7 +769,7 @@ You can create variations with binned legends and filled contours using
 ```{r}
 #| label: fig-overlay_alt
 #| fig-alt:
-#|   - "Map of Switzerland with shaded relief blended with a precipitation raster. Fill color groups average precipitation into discrete ranges."
+#|   - "Map of Switzerland with shaded relief blended with a precipitation raster. Fill color groups mean monthly precipitation into discrete ranges."
 #|   - "Map of Switzerland with shaded relief beneath four filled precipitation contour bands. The country boundary outlines the bands."
 #| layout-ncol: 1
 #| column: page

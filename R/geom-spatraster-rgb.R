@@ -33,7 +33,8 @@
 #' @inheritParams scale_terrain
 #' @inheritParams terra::plotRGB
 #' @param mapping Optional layer-specific aesthetic mappings created with
-#'   [ggplot2::aes()]. Select RGB channels with `r`, `g` and `b`.
+#'   [ggplot2::aes()]. Pass `r`, `g` and `b` directly to
+#'   `geom_spatraster_rgb()` to select the RGB channels.
 #' @param interpolate Logical. If `TRUE`, the default, interpolate linearly
 #'   when drawing the raster.
 #' @param r,g,b Integer giving the layer number in `data` used for the red

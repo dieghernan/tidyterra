@@ -28,7 +28,8 @@ geom_spatraster_rgb(
 }
 \arguments{
 \item{mapping}{Optional layer-specific aesthetic mappings created with
-\code{\link[ggplot2:aes]{ggplot2::aes()}}. Select RGB channels with \code{r}, \code{g} and \code{b}.}
+\code{\link[ggplot2:aes]{ggplot2::aes()}}. Pass \code{r}, \code{g} and \code{b} directly to
+\code{geom_spatraster_rgb()} to select the RGB channels.}
 
 \item{data}{A \code{SpatRaster} object.}
 

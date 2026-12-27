@@ -177,7 +177,7 @@ Other changes in this version:
 
 - `autoplot.SpatRaster()` and `autoplot.SpatVector()` methods have been added. `autoplot.SpatRaster()` is now smarter when identifying the type of plot to produce and can still be overridden with arguments.
 - `fortify.SpatRaster()` and `fortify.SpatVector()` methods have been added.
-- Three additional palettes are included in `hypso.colors()`: `"artic"`, `"meyers"` and `"nordisk-familjebok"`.
+- Three additional palettes are included in `hypso.colors()`: `"arctic"`, `"meyers"` and `"nordisk-familjebok"`.
 - `scale_colour_*()` scales have been added to all palettes.
 - `ggplot2::aes_string()` is no longer used.
 - `geom_spatraster_contour()` and `geom_spatraster_contour_filled()` have been adapted to the changes introduced in **ggplot2** 3.4.0, most notably the adoption of `linewidth = .2` by default.

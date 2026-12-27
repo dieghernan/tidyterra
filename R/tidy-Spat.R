@@ -24,9 +24,9 @@
 #'   created with [terra::vect()], a `SpatGraticule` (see [terra::graticule()])
 #'   or a `SpatExtent` (see [terra::ext()]).
 #' @param ... Ignored by these methods.
-#' @param pivot Logical. When `TRUE`, a `SpatRaster` is returned in [long
-#'   format][tidyr::pivot_longer()]. When `FALSE` (the default), it is returned
-#'   as a data frame with one column per layer. See **Details**.
+#' @param pivot Logical. If `TRUE`, return a tibble in long format with one
+#'   row per cell and layer. If `FALSE` (the default), return a tibble with
+#'   coordinates and one column per layer. See **Methods**.
 #' @returns
 #'
 #' [`tidy.SpatVector()`], [`tidy.SpatGraticule()`] and [`tidy.SpatExtent()`]
@@ -45,10 +45,8 @@
 #'   such as
 #' [ggplot2::geom_point()] and [ggplot2::geom_raster()].
 #'
-#' The resulting [tibble][tibble::tbl_df] includes coordinates in the `x` and
-#'   `y` columns. The
-#' values of each layer are added as extra columns using the layer names from
-#' the [`SpatRaster`][terra::rast].
+#' By default, the tibble includes the coordinates of each cell center in
+#' `x` and `y` and one column named after each raster layer.
 #'
 #' The CRS of the [`SpatRaster`][terra::rast] can be retrieved with
 #' `attr(tidySpatRaster, "crs")`.
@@ -56,9 +54,7 @@
 #' You can convert the tidy object back to a [`SpatRaster`][terra::rast] with
 #' [as_spatraster()].
 #'
-#' When `pivot = TRUE`, the [`SpatRaster`][terra::rast] is returned in long
-#'   format (see
-#' [tidyr::pivot_longer()]). The tidy object has the following columns:
+#' When `pivot = TRUE`, the tibble has the following columns:
 #'
 #' - `x`, `y`: Coordinates of the cell center in the corresponding CRS.
 #' - `lyr`: Name of the [`SpatRaster`][terra::rast] layer associated with

@@ -75,8 +75,9 @@ switching the summary from \code{n = n()} to \code{n = sum(wt)}.
 Implementation of the \strong{generic} \code{\link[dplyr:count]{dplyr::count()}} method family for
 \code{\link[terra:vect]{SpatVector}} objects.
 
-\code{\link[=tally]{tally()}} will always return a disaggregated geometry while \code{\link[=count]{count()}} can
-handle this. See also \code{\link[=summarise.SpatVector]{summarise.SpatVector()}}.
+\code{\link[=tally]{tally()}} aggregates geometries by group without dissolving boundaries.
+\code{\link[=count]{count()}} dissolves boundaries by default. Set \code{.dissolve = FALSE} to
+preserve them. See also \code{\link[=summarise.SpatVector]{summarise.SpatVector()}}.
 }
 
 \examples{

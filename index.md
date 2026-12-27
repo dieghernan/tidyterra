@@ -142,9 +142,9 @@ If you frequently use **terra** or work with large `SpatRaster` objects,
 **terra** is usually much faster. Whenever possible, each **tidyterra**
 function refers to its equivalent in **terra**.
 
-As a rule of thumb, if your raster has fewer than 10,000,000 data slots,
-for example `terra::ncell(your_rast) * terra::nlyr(your_rast) < 1e7`,
-**tidyterra** is a good fit.
+As a rule of thumb, **tidyterra** works best with rasters that have
+fewer than 10 million values across all layers. To check the total, use
+`terra::ncell(your_rast) * terra::nlyr(your_rast)`.
 
 When plotting rasters, `maxcell` controls sampling before plotting. Use
 `maxcell = Inf` to skip this step. Reprojecting a raster to the plot’s
