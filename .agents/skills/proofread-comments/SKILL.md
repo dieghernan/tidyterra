@@ -1,6 +1,11 @@
 ---
 name: proofread-comments
-description: Domain expertise for reviewing roxygen2 and inline R comments.
+description: >-
+  Proofread and improve roxygen2 documentation comments and inline code
+  comments in R source files: fix typos, grammar, clarity and style
+  consistency without changing code behavior. Use when the user asks to
+  proofread, review or polish roxygen2 docs, @param/@return/@examples
+  tags or code comments in an R package.
 ---
 
 # Skill: Proofread comments and roxygen2 documentation
@@ -90,6 +95,9 @@ You improve roxygen2 comments while preserving meaning.
     -   Improve clarity and flow
     -   Ensure consistent terminology across tags
     -   Wrap text to ≤ 80 characters where possible
+    -   Document internal functions with roxygen2 comments and use `@noRd` to
+        prevent `.Rd` files from being generated when the task scope includes
+        documentation completeness
 -   **Prefer:**
     -   Clear prose sentences over roxygen2 lists when the prose is easier to
         read
@@ -97,11 +105,25 @@ You improve roxygen2 comments while preserving meaning.
     -   Invent behavior not present in the code
     -   Remove important details
     -   Change examples’ semantics
-    -   Add roxygen2 documentation to internal functions
 
 When a new non-internal documentation topic is added, also add it to
 `_pkgdown.yml` and run `pkgdown::check_pkgdown()` to confirm it appears in the
 reference index.
+
+### Internal functions
+
+Follow the [tidyverse documentation guide](https://style.tidyverse.org/documentation.html#internal-functions):
+document internal functions with roxygen2 comments and `@noRd`, which suppresses
+`.Rd` generation. Add missing documentation only when the task includes
+documentation completeness; a proofreading-only task does not authorize it.
+
+- Keep internal functions unexported. Do not add them to the pkgdown reference
+  index merely because they have roxygen2 comments.
+- Preserve existing internal help topics and shared `@rdname` topics unless
+  changing them is explicitly in scope. Do not delete their tags or add `@noRd`
+  solely because the functions are internal.
+- Regenerate documentation after roxygen2 edits and inspect generated changes
+  for unintended removals or changes to `NAMESPACE`.
 
 ### `@title`
 
@@ -246,7 +268,6 @@ You must not:
 -   Change code behavior
 -   Add new roxygen2 tags unless the user asks for documentation completeness or
     a user-facing documentation topic is missing
--   Remove existing tags unless they document internal-only code or are clearly
-    obsolete
+-   Remove existing tags unless they are clearly obsolete
 -   Reorder functions or sections
 -   Modify non‑comment code except literal user-facing message strings

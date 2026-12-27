@@ -103,7 +103,13 @@ There are three possible ways to run code, listed in rough order of desirability
 ### Documentation
 
 - Every user-facing function should be exported and have roxygen2 documentation.
-- Internal functions should not have roxygen documentation.
+- Following the tidyverse documentation guide, document internal functions
+  with roxygen2 comments and `@noRd` to suppress `.Rd` generation. Keep them
+  unexported and do not add `@noRd` blocks to the pkgdown reference index.
+- Add missing internal documentation only when documentation completeness is
+  in scope, not during a proofreading-only task. Preserve existing internal
+  help topics and shared `@rdname` topics unless changing them is explicitly
+  requested; do not suppress them automatically.
 - Wrap roxygen2 comments to 80 characters.
 - Whenever you add a new (non-internal) documentation topic, also add the topic to `_pkgdown.yml`.
 - Always re-document the package after changing a roxygen2 comment.

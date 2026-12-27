@@ -1,16 +1,16 @@
 {
   "skills": {
     "proofread-comments": {
-      "commit": "d12cd38d6fc5e13b446af6dcdf3c95a3640a2789",
-      "computedHash": "b0ba33c7d76e21b564c7dd047b1a67a0ba66d1529a5f070dfeffe40f4956e0fe",
+      "commit": "432f8cbf252127fd74388a99eb0e5969a9a406af",
+      "computedHash": "1a37a5bd0e32aaedb5564fc35cf2b89c1574abd4f0ce2c900c224f2705f3bdc8",
       "installMode": "copy",
       "skillPath": "skills/proofread-comments/SKILL.md",
       "source": "dieghernan/agent-skills",
       "sourceType": "github"
     },
     "proofread-docs": {
-      "commit": "d12cd38d6fc5e13b446af6dcdf3c95a3640a2789",
-      "computedHash": "6877fe933871d6407c7c91d1487ff0f67afe7e324904c01f8a1b497dcb008ae6",
+      "commit": "432f8cbf252127fd74388a99eb0e5969a9a406af",
+      "computedHash": "5cb2a1797fb00f15d07f5595416c760b3d4aa99d7d3150d488c40ddc6f445f49",
       "installMode": "copy",
       "skillPath": "skills/proofread-docs/SKILL.md",
       "source": "dieghernan/agent-skills",

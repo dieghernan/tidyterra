@@ -19,6 +19,7 @@ Together, they ensure consistent, high‑quality documentation across the projec
     ├── review-docs.agent.md       # Reviews vignettes, README, prose docs
     └── README.md                  # (this file)
 
+.agents/
 └── skills/
     ├── proofread-comments/
     │   └── SKILL.md               # Expertise for roxygen2 + inline comments
@@ -87,15 +88,15 @@ Both agents follow the same workflow:
 3.  Evaluate using the corresponding **Skill**
 4.  Produce a structured report with **Critical / Important / Polish**
     suggestions
-5.  Wait for explicit user approval before making any changes
+5.  Apply edits when requested; otherwise report findings without changing files
 
 ### Skills
 
 Skills act as the **single source of truth** for style rules, review criteria,
 tone, and examples.
 
-- `proofread-comments/SKILL.md` → Used by `review-comments`
-- `proofread-docs/SKILL.md` → Used by `review-docs`
+- `.agents/skills/proofread-comments/SKILL.md` → Used by `review-comments`
+- `.agents/skills/proofread-docs/SKILL.md` → Used by `review-docs`
 
 ---
 
@@ -125,8 +126,12 @@ tone, and examples.
 
 ### Updating Style Rules
 
-Update the relevant `SKILL.md` file. Both agents reference the skills, so
-changes automatically propagate.
+Maintain skill sources in `dieghernan/agent-skills`, then update this
+repository with `npx skills update --source dieghernan/agent-skills -p -y`.
+Review and commit the installed files and `skills-lock.json`; updates do not
+propagate automatically. Internal functions use roxygen2 and `@noRd`, not
+`@export` or new pkgdown entries. Preserve existing internal help topics
+unless changing them is explicitly requested.
 
 ---
 

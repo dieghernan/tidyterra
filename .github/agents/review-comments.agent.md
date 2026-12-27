@@ -38,7 +38,9 @@ You must not assume behavior beyond what is visible in the code and comments.
 
 You may use:
 
-- `proofread-comments` skill for comment and roxygen2 improvements
+- Load `.agents/skills/proofread-comments/SKILL.md` before reviewing.
+  Follow its scope and internal-documentation rules; do not add missing
+  internal documentation during a proofreading-only task.
 - File reading tools to inspect R files (if available in the environment)
 
 You must not use tools that change code behavior.

@@ -1,7 +1,11 @@
 ---
 name: proofread-docs
-description: |
-  Domain expertise for reviewing prose documentation (vignettes, README, etc.).
+description: >-
+  Proofread and improve prose documentation in R packages: vignettes
+  (Quarto or R Markdown), README, NEWS.md, index.qmd and package website
+  content. Fix typos, grammar, clarity and style consistency without
+  modifying executable code. Use when the user asks to proofread, review
+  or polish documentation prose, vignettes or README/NEWS files.
 ---
 
 # Skill: Proofread documentation files
@@ -200,12 +204,22 @@ When the task includes package documentation completeness:
 
 - Every user-facing function should be exported and have roxygen2
   documentation.
-- Internal functions should not have roxygen2 documentation.
+- Internal functions should be documented with roxygen2 comments and use
+  `@noRd` to prevent `.Rd` files from being generated.
+- Keep internal functions unexported and out of the pkgdown reference index
+  when they use `@noRd`. Do not add `@export` just to document them.
+- Preserve existing internal help topics and shared `@rdname` topics unless
+  changing them is explicitly in scope; do not suppress them automatically.
 - Wrap roxygen2 comments at 80 characters.
 - Whenever you add a new non-internal documentation topic, also add the topic
   to `_pkgdown.yml`.
 - Use `pkgdown::check_pkgdown()` to check that all topics are included in the
   reference index.
+
+This follows the [tidyverse documentation guide](https://style.tidyverse.org/documentation.html#internal-functions).
+Do not add missing internal documentation during a prose-only proofreading
+task. If roxygen2 edits are in scope, regenerate documentation and inspect the
+generated changes for unintended removals or changes to `NAMESPACE`.
 
 ## `NEWS.md`
 

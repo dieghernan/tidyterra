@@ -41,7 +41,9 @@ You must not assume behavior beyond what is visible in the documents.
 
 You may use:
 
-- `proofread-docs` skill for prose improvements
+- Load `.agents/skills/proofread-docs/SKILL.md` before reviewing.
+  Follow its scope and internal-documentation rules; do not add missing
+  internal documentation during a proofreading-only task.
 - File reading tools to inspect documentation files (if available)
 
 You must not use tools that change code behavior. Only update build
