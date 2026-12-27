@@ -37,7 +37,7 @@ succulent species in Saudi Arabia. *BMC Ecology and Evolution*, *26*(1),
 
 Aramburu, A., Beltran-Sanz, N., Raggio, J., Divakar, P. K., Pintado, A.,
 de los Ríos, A., & Sancho, L. G. (2026). Islands of biodiversity:
-Characterization of lichen flora in Antarctic Nunataks. *Journal of
+Characterization of lichen flora in Antarctic nunataks. *Journal of
 Fungi*, *12*(5), 314. <https://doi.org/10.3390/jof12050314>
 
 Archibald, J. L., Huber, L. A., Melo-Merino, S. M., Muñiz-Castillo, A.
@@ -203,6 +203,15 @@ growth stability to changes in climate in two major tree species.
 *Frontiers in Forests and Global Change*, *7*, 1422165.
 <https://doi.org/10.3389/ffgc.2024.1422165>
 
+do Nascimento Souza Filho, J. G., Marques do Nascimento, J., da Silva
+Moraes, E., Caldas da Silva, T., Gonçalves de Andrade, J. K., dos Santos
+Lima, R., de Moura Zanine, A., Rodrigues Barros Brito, D., Costa
+Nascimento, T. V., Vieira Brito, S., & Leme da Cunha, I. A. (2026).
+Prevalence and current and future potential distribution of *Eimeria*
+spp. in goats in South America: A systematic review, meta-analysis and
+ecological niche modeling. *Ruminants*, *6*(4), 110.
+<https://doi.org/10.3390/ruminants6040110>
+
 Doležálková-Kaštánková, M., Papežík, P., Benovics, M., Lehofer, N.,
 Dedukh, D., Mikulíček, P., & Choleva, L. (2026). Hybridization along the
 coast: Coastal environmental gradients shape admixture between two
@@ -232,10 +241,10 @@ health research. *Environmental Science & Technology*, *59*(37),
 19872–19884. <https://doi.org/10.1021/acs.est.5c03658>
 
 Fischer, F. J., Morgan, R. B., Jackson, T., Chave, J., Coomes, D.,
-Cushman, K., Dalagnol, R., Dalponte, M., Duncanson, L., Saatchi, S.,
+Cushman, K. C., Dalagnol, R., Dalponte, M., Duncanson, L., Saatchi, S.,
 Seidl, R., Stereńczak, K., Laurin, G. V., Adu-Bredu, S.,
-Aguirre-Gutiérrez, J., Antonielli, B., Armston, J. D., Assis, M. L. R.
-de, Barbier, N., … Jucker, T. (2026). A global atlas of 3D woody
+Aguirre-Gutiérrez, J., Antonielli, B., Armston, J. D., de Assis, M. L.
+R., Barbier, N., … Jucker, T. (2026). A global atlas of 3D woody
 ecosystem structure. *Nature Ecology & Evolution*, *10*(12), 2282–2297.
 <https://doi.org/10.1038/s41559-026-03218-8>
 
@@ -243,7 +252,7 @@ Friesová, K., Pustková, Š., Hubatka, P., Janišová, N., Nejeschlebová,
 K., Rohel, J., Sobotka, V., Šmerdová, E., Večeřa, M., Kadaš, D., Kopčan,
 B., Krejčová, M., Kučerová, A., Axmanová, I., Dřevojan, P., Janišová,
 M., Nikolei, R., Szokala, D., Stanišić-Vujačić, M., … Chytrý, M. (2026).
-Forest herb-layer species richness in the western Balkan diversity
+Forest herb-layer species richness in the Western Balkan diversity
 hotspot. *Journal of Vegetation Science*, *37*(4), e70167.
 <https://doi.org/10.1111/jvs.70167>
 
@@ -325,7 +334,7 @@ US (2000–2022). *PLOS ONE*, *20*(10), e0333746.
 <https://doi.org/10.1371/journal.pone.0333746>
 
 Kassim, Y. B., Pinto, F., MacCarthy, D. S., Bindraban, P., Chirinda, N.,
-Stomph, T., & Struik, P. C. (2025). Can drone images predict
+Stomph, T.-J., & Struik, P. C. (2025). Can drone images predict
 within-field variability in soil fertility? A case study in the Northern
 Region of Ghana. *Frontiers in Soil Science*, *5*, 1548645.
 <https://doi.org/10.3389/fsoil.2025.1548645>
@@ -471,15 +480,6 @@ in Malaysia: A 31-year terrestrial reanalysis (1995–2025). *Bulletin of
 Atmospheric Science and Technology*, *7*(1), 35.
 <https://doi.org/10.1007/s42865-026-00152-2>
 
-Nascimento Souza, J. G. do, Filho, Marques do Nascimento, J., Silva
-Moraes, E. da, Caldas da Silva, T., Gonçalves de Andrade, J. K., Santos
-Lima, R. dos, Moura Zanine, A. de, Rodrigues Barros Brito, D., Costa
-Nascimento, T. V., Vieira Brito, S., & Leme da Cunha, I. A. (2026).
-Prevalence and current and future potential distribution of *Eimeria*
-spp. in goats in South America: A systematic review, meta-analysis and
-ecological niche modeling. *Ruminants*, *6*(4), 110.
-<https://doi.org/10.3390/ruminants6040110>
-
 Nityagovsky, N. N., Ananev, A. A., Suprun, A. R., Ogneva, Z. V.,
 Dneprovskaya, A. A., Tyunin, A. P., Dubrovina, A. S., Kiselev, K. V.,
 Sanina, N. M., & Aleynova, O. A. (2024). Distribution of *Plasmopara
@@ -488,7 +488,7 @@ viticola* causing downy mildew in Russian Far East grapevines.
 <https://doi.org/10.3390/horticulturae10040326>
 
 O’Grady, E., Tam, J. C., Edwards, A. M., Casault, B., Clay, S., Cook, A.
-M., Daigle, R. M., Keith, D., Harbin, J., Heyer, C. den, Hubley, B., &
+M., Daigle, R. M., Keith, D., Harbin, J., den Heyer, C., Hubley, B., &
 McMahon, M. (2026). *Maritimes Ecosystem Approach (marea) R package to
 support an ecosystem approach to fisheries management* (No. 3755;
 Canadian Technical Report of Fisheries and Aquatic Sciences). Fisheries
@@ -610,7 +610,7 @@ within the south-central Bahamas and evaluating the impacts of sea level
 rise* \[Master's thesis, Antioch University New England\].
 <https://aura.antioch.edu/etds/1222/>
 
-Silvestro, D., Goria, S., Rau, E.-P., Lima, R. A. F. de, Groom, B.,
+Silvestro, D., Goria, S., Rau, E.-P., de Lima, R. A. F., Groom, B.,
 Jacobsson, P., Sterner, T., & Antonelli, A. (2026). Using artificial
 intelligence to optimize ecological restoration for climate and
 biodiversity. *Global Change Biology*, *32*(11), e71165.
