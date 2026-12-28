@@ -144,7 +144,7 @@ install.packages(
 )
 ```
 
-## Examples
+## Usage
 
 ### `SpatRaster` objects
 
@@ -318,11 +318,6 @@ vect(system.file("ex/lux.shp", package = "terra")) |>
 density in people per square
 kilometer.](https://dieghernan.github.io/tidyterra/dev/README-spatvec-1.png)
 
-## Feedback
-
-Please leave your feedback or open an issue on
-<https://github.com/dieghernan/tidyterra/issues>.
-
 ## Need help?
 
 Open the chat button on the [documentation
@@ -347,6 +342,39 @@ the tag
 [**ggspatial**](https://github.com/paleolimbot/ggspatial) implementation
 by [Dewey Dunnington](https://github.com/paleolimbot) and [**ggspatial**
 contributors](https://github.com/paleolimbot/ggspatial/graphs/contributors).
+
+## Contributing
+
+Please leave your feedback or open an issue on
+<https://github.com/dieghernan/tidyterra/issues>. See the [contributing
+guide](https://dieghernan.github.io/tidyterra/CONTRIBUTING.html) before
+proposing changes.
+
+## Citation
+
+Hernangómez D (2023). “Using the tidyverse with terra objects: the
+tidyterra package.” *Journal of Open Source Software*, **8**(91), 5751.
+ISSN 2475-9066.
+[doi:10.21105/joss.05751](https://doi.org/10.21105/joss.05751).
+<https://doi.org/10.21105/joss.05751>.
+
+A **BibTeX** entry for **LaTeX** users is:
+
+``` R
+@Article{R-tidyterra,
+  title = {Using the {tidyverse} with {terra} objects: the {tidyterra} package},
+  doi = {10.21105/joss.05751},
+  author = {Diego Hernangómez},
+  year = {2023},
+  url = {https://doi.org/10.21105/joss.05751},
+  publisher = {The Open Journal},
+  volume = {8},
+  number = {91},
+  pages = {5751},
+  journal = {Journal of Open Source Software},
+  issn = {2475-9066},
+}
+```
 
 # Package index
 
