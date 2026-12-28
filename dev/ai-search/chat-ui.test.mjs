@@ -84,7 +84,7 @@ test('AI Search workflow deploys the published docs and repository prompt', asyn
     new URL('../../.github/workflows/ai-search.yaml', import.meta.url),
     'utf8'
   );
-  const workflowRun = workflow.split('  workflow_run:\n')[1]?.split('\n\npermissions:')[0];
+  const workflowRun = workflow.split(/^  workflow_run:.*\n/m)[1]?.split('\n\npermissions:')[0];
   assert.ok(workflowRun);
   assert.doesNotMatch(workflowRun, /branches:/);
   assert.match(workflow, /vars\.AI_SEARCH_AUTO_SYNC == 'true'/);
