@@ -65,5 +65,5 @@ Config/testthat/edition: 3
 Config/testthat/parallel: true
 Encoding: UTF-8
 LazyData: true
-X-schema.org-keywords: cran, ggplot-extension, r, r-package, raster, rstats,
-    spatial, terra, tidyverse
+X-schema.org-keywords: cran, ggplot-extension, r, r-package, raster,
+    rstats, spatial, terra, tidyverse
