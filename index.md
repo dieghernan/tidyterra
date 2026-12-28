@@ -6,19 +6,17 @@
 
 <!-- badges: start -->
 
-[![CRAN
-status](https://www.r-pkg.org/badges/version/tidyterra)](https://CRAN.R-project.org/package=tidyterra)
-[![CRAN
-results](https://badges.cranchecks.info/worst/tidyterra.svg)](https://cran.r-project.org/web/checks/check_results_tidyterra.html)
+[![CRAN-status](https://www.r-pkg.org/badges/version/tidyterra)](https://CRAN.R-project.org/package=tidyterra)
+[![CRAN-results](https://badges.cranchecks.info/worst/tidyterra.svg)](https://cran.r-project.org/web/checks/check_results_tidyterra.html)
 [![Downloads](https://cranlogs.r-pkg.org/badges/tidyterra)](https://CRAN.R-project.org/package=tidyterra)
-[![DOI](https://joss.theoj.org/papers/10.21105/joss.05751/status.svg)](https://doi.org/10.21105/joss.05751)
+[![r-universe](https://dieghernan.r-universe.dev/badges/tidyterra)](https://dieghernan.r-universe.dev/tidyterra)
 [![R-CMD-check](https://github.com/dieghernan/tidyterra/actions/workflows/check-full.yaml/badge.svg)](https://github.com/dieghernan/tidyterra/actions/workflows/check-full.yaml)
 [![codecov](https://codecov.io/gh/dieghernan/tidyterra/branch/main/graph/badge.svg?token=blvDmRjcfb)](https://app.codecov.io/gh/dieghernan/tidyterra)
-[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/tidyterra/badge)](https://www.codefactor.io/repository/github/dieghernan/tidyterra)
-[![r-universe](https://dieghernan.r-universe.dev/badges/tidyterra)](https://dieghernan.r-universe.dev/tidyterra)
+[![DOI](https://joss.theoj.org/papers/10.21105/joss.05751/status.svg)](https://doi.org/10.21105/joss.05751)
 [![Project Status: Active – The project has reached a stable, usable
 state and is being actively
 developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+[![CodeFactor](https://www.codefactor.io/repository/github/dieghernan/tidyterra/badge)](https://www.codefactor.io/repository/github/dieghernan/tidyterra)
 [![Stack Exchange
 questions](https://img.shields.io/stackexchange/stackoverflow/t/tidyterra?logo=stackoverflow&label=stackoverflow%20q%26a)](https://stackoverflow.com/questions/tagged/tidyterra)
 [![Works with
@@ -194,7 +192,7 @@ install.packages(
 
 </div>
 
-## Examples
+## Usage
 
 ### `SpatRaster` objects
 
@@ -351,11 +349,6 @@ vect(system.file("ex/lux.shp", package = "terra")) |>
 
 <img src="https://dieghernan.github.io/tidyterra/dev/README-spatvec-1.png" alt="Choropleth map of Luxembourg by canton. Fill color encodes population density in people per square kilometer." width="100%" />
 
-## Feedback
-
-Please leave your feedback or open an issue on
-<https://github.com/dieghernan/tidyterra/issues>.
-
 ## Need help?
 
 Open the chat button on the [documentation
@@ -380,3 +373,37 @@ the tag
 [**ggspatial**](https://github.com/paleolimbot/ggspatial) implementation
 by [Dewey Dunnington](https://github.com/paleolimbot) and [**ggspatial**
 contributors](https://github.com/paleolimbot/ggspatial/graphs/contributors).
+
+## Contributing
+
+Please leave your feedback or open an issue on
+<https://github.com/dieghernan/tidyterra/issues>. See the [contributing
+guide](https://dieghernan.github.io/tidyterra/CONTRIBUTING.html) before
+proposing changes.
+
+## Citation
+
+<p>
+
+Hernangómez D (2023). “Using the tidyverse with terra objects: the
+tidyterra package.” <em>Journal of Open Source Software</em>,
+<b>8</b>(91), 5751. ISSN 2475-9066.
+<a href="https://doi.org/10.21105/joss.05751">doi:10.21105/joss.05751</a>.
+<a href="https://doi.org/10.21105/joss.05751">https://doi.org/10.21105/joss.05751</a>.
+</p>
+
+A **BibTeX** entry for **LaTeX** users is:
+
+    @Article{R-tidyterra,
+      title = {Using the {tidyverse} with {terra} objects: the {tidyterra} package},
+      doi = {10.21105/joss.05751},
+      author = {Diego Hernangómez},
+      year = {2023},
+      url = {https://doi.org/10.21105/joss.05751},
+      publisher = {The Open Journal},
+      volume = {8},
+      number = {91},
+      pages = {5751},
+      journal = {Journal of Open Source Software},
+      issn = {2475-9066},
+    }
