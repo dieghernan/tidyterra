@@ -3,7 +3,7 @@ name: Index docs in Cloudflare AI Search
 
 on:
   workflow_dispatch:
-  workflow_run:
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [pkgdown-gh-pages]
     types: [completed]
 
