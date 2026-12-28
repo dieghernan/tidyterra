@@ -10,25 +10,6 @@
 #' @rdname fortify.Spat
 #' @name fortify.Spat
 #'
-#' @seealso [`tidy.Spat`], [sf::st_as_sf()].
-#'
-#' @family ggplot2.utils
-#' @family ggplot2.methods
-#' @family coerce
-#'
-#' @importFrom ggplot2 fortify
-#' @inheritParams tidy.Spat
-#' @param model A `SpatRaster` created with [terra::rast()], a `SpatVector`
-#'   created with [terra::vect()], a `SpatGraticule` (see [terra::graticule()])
-#'   or a `SpatExtent` (see [terra::ext()]).
-#' @param data Not used by this method.
-#' @returns
-#'
-#' [fortify.SpatVector()], [fortify.SpatGraticule()] and [fortify.SpatExtent()]
-#' return an [`sf`][sf::st_sf] object.
-#'
-#' [fortify.SpatRaster()] returns a [tibble][tibble::tbl_df]. See **Methods**.
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [ggplot2::fortify()] methods for `Spat*`
@@ -70,6 +51,26 @@
 #' [ggplot2::geom_sf()].
 #' For `SpatVector` objects, Z and M coordinates are dropped for plotting.
 #' Use [as_sf()] to preserve these coordinates when converting to `sf`.
+#'
+#' @inheritParams tidy.Spat
+#' @param model A `SpatRaster` created with [terra::rast()], a `SpatVector`
+#'   created with [terra::vect()], a `SpatGraticule` (see [terra::graticule()])
+#'   or a `SpatExtent` (see [terra::ext()]).
+#' @param data Not used by this method.
+#' @returns
+#'
+#' [fortify.SpatVector()], [fortify.SpatGraticule()] and [fortify.SpatExtent()]
+#' return an [`sf`][sf::st_sf] object.
+#'
+#' [fortify.SpatRaster()] returns a [tibble][tibble::tbl_df]. See **Methods**.
+#'
+#' @seealso [`tidy.Spat`], [sf::st_as_sf()].
+#'
+#' @family ggplot2.utils
+#' @family ggplot2.methods
+#' @family coerce
+#'
+#' @importFrom ggplot2 fortify
 #'
 #' @encoding UTF-8
 #' @export

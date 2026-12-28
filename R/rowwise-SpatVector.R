@@ -19,12 +19,11 @@
 #' @rdname rowwise.SpatVector
 #' @name rowwise.SpatVector
 #'
-#' @seealso [dplyr::rowwise()].
+#' @section Methods:
 #'
-#' @family dplyr.groups
+#' Implementation of the **generic** [dplyr::rowwise()] method for
+#' [`SpatVector`][terra::vect] objects.
 #'
-#' @importFrom dplyr rowwise
-#' @inheritSection group_by.SpatVector Grouping metadata
 #' @param data A `SpatVector` object. See **Methods**.
 #' @param ... <[`tidy-select`][dplyr::dplyr_tidy_select]> Variables to be
 #'   preserved when calling [summarise.SpatVector()]. This is typically a set
@@ -37,10 +36,12 @@
 #'
 #' @returns A [`SpatVector`][terra::vect] object with updated grouping metadata.
 #'
-#' @section Methods:
+#' @seealso [dplyr::rowwise()].
 #'
-#' Implementation of the **generic** [dplyr::rowwise()] method for
-#' [`SpatVector`][terra::vect] objects.
+#' @family dplyr.groups
+#'
+#' @importFrom dplyr rowwise
+#' @inheritSection group_by.SpatVector Grouping metadata
 #'
 #' @encoding UTF-8
 #' @export

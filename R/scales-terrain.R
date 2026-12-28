@@ -19,12 +19,6 @@
 #'
 #' @name scale_terrain
 #'
-#' @seealso
-#' [terra::plot()], [ggplot2::scale_fill_viridis_c()] and \CRANpkg{ggplot2}
-#' documentation on additional `...` arguments.
-#'
-#' @family gradients
-#'
 #' @inheritParams scale_cross_blended
 #'
 #' @inheritDotParams ggplot2::discrete_scale breaks:drop
@@ -33,6 +27,11 @@
 #' @returns
 #' A \CRANpkg{ggplot2} scale for the `fill` or `colour` aesthetic.
 #'
+#' @seealso
+#' [terra::plot()], [ggplot2::scale_fill_viridis_c()] and \CRANpkg{ggplot2}
+#' documentation on additional `...` arguments.
+#'
+#' @family gradients
 #' @encoding UTF-8
 #' @export
 #' @examples

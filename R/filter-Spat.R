@@ -23,27 +23,6 @@
 #' @rdname filter.Spat
 #' @name filter.Spat
 #'
-#' @seealso [dplyr::filter()].
-#'
-#' @family dplyr.rows
-#'
-#' @importFrom dplyr filter
-#' @inherit select.Spat return
-#'
-#' @inheritParams select.Spat
-#' @inheritParams dplyr::filter
-#'
-#' @param ... <[`data-masking`][rlang::args_data_masking]> Expressions that
-#'   return a logical value and are defined in terms of the layers/attributes
-#'   in `.data`. If multiple expressions are included, they are combined with
-#'   the `&` operator. `filter()` keeps cells or geometries for which the
-#'   combined condition is `TRUE`. For vectors, `filter_out()` drops those
-#'   geometries and keeps the ones for which the condition is `FALSE` or `NA`.
-#' @param .keep_extent Logical. If `TRUE`, keep the extent of the resulting
-#' [`SpatRaster`][terra::rast]. If `FALSE`, [terra::trim()] is called so the
-#'   extent may
-#'   differ from the extent of the input. See also [drop_na.SpatRaster()].
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [dplyr::filter()] methods for `Spat*`
@@ -70,6 +49,27 @@
 #'
 #' The result is a [`SpatVector`][terra::vect]. `filter()` retains matching
 #' geometries, and `filter_out()` removes matching geometries.
+#'
+#' @inheritParams select.Spat
+#' @inheritParams dplyr::filter
+#'
+#' @param ... <[`data-masking`][rlang::args_data_masking]> Expressions that
+#'   return a logical value and are defined in terms of the layers/attributes
+#'   in `.data`. If multiple expressions are included, they are combined with
+#'   the `&` operator. `filter()` keeps cells or geometries for which the
+#'   combined condition is `TRUE`. For vectors, `filter_out()` drops those
+#'   geometries and keeps the ones for which the condition is `FALSE` or `NA`.
+#' @param .keep_extent Logical. If `TRUE`, keep the extent of the resulting
+#' [`SpatRaster`][terra::rast]. If `FALSE`, [terra::trim()] is called so the
+#'   extent may
+#'   differ from the extent of the input. See also [drop_na.SpatRaster()].
+#'
+#' @seealso [dplyr::filter()].
+#'
+#' @family dplyr.rows
+#'
+#' @importFrom dplyr filter
+#' @inherit select.Spat return
 #'
 #' @encoding UTF-8
 #' @export

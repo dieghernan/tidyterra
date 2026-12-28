@@ -219,14 +219,6 @@ NULL
 #' include a definition of color limits that can be used with
 #' [ggplot2::scale_fill_gradientn()].
 #'
-#' @details
-#' Summary of palettes provided, description and recommended use:
-#'
-#' ```{r child = "man/chunks/grassdec.Rmd"}
-#' ```
-#'
-#' @docType data
-#'
 #' @format
 #' A [tibble][tibble::tbl_df] of `r nrow(grass_db)` rows and `r ncol(grass_db)`
 #'   columns with
@@ -242,15 +234,24 @@ NULL
 #' }
 #'
 #' @name grass_db
+#'
+#' @details
+#' Summary of palettes provided, description and recommended use:
+#'
+#' ```{r child = "man/chunks/grassdec.Rmd"}
+#' ```
+#'
+#' @docType data
+#'
+#' @section \CRANpkg{terra} equivalent:
+#'
+#' [terra::map.pal()].
+#'
 #' @seealso [scale_fill_grass_c()].
 #'
 #' @family datasets
 #'
 #' @inherit scale_grass source references
-#'
-#' @section \CRANpkg{terra} equivalent:
-#'
-#' [terra::map.pal()].
 #'
 #' @examples
 #' \donttest{

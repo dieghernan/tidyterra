@@ -15,49 +15,6 @@
 #'
 #' The underlying implementation is based on [ggplot2::geom_raster()].
 #'
-#' @source
-#' Based on the `layer_spatial()` implementation in \CRANpkg{ggspatial}.
-#' Thanks to [Dewey Dunnington](https://github.com/paleolimbot) and [ggspatial
-#' contributors](https://github.com/paleolimbot/ggspatial/graphs/contributors).
-#'
-#' @seealso
-#' [ggplot2::geom_raster()], [ggplot2::coord_sf()], [ggplot2::facet_wrap()].
-#'
-#' @family ggplot2.utils
-#' @inheritParams ggplot2::geom_raster
-#'
-#' @param data A `SpatRaster` object.
-#'
-#' @param mapping Set of aesthetic mappings created by [ggplot2::aes()]. See
-#'   **Aesthetics**, especially the use of the `fill` and `alpha` aesthetics
-#'   with [`SpatRaster`][terra::rast] layers.
-#'
-#' @param na.rm If `TRUE`, the default, suppress warnings when missing values
-#'   are removed. Missing raster cell values mapped to `fill` use the fill
-#'   scale's `na.value`.
-#'
-#' @param inherit.aes Logical. If `TRUE`, combine the layer's aesthetic
-#'   mappings with those supplied to [ggplot2::ggplot()]. If `FALSE`, use
-#'   the layer's mappings alone.
-#'
-#' @param maxcell Positive integer or `Inf`. Target number of raster cells for
-#'   regular sampling. Sampling starts when the raster has more than 1.1 times
-#'   `maxcell` cells, and the sampled grid can still exceed the target.
-#'   `Inf` skips this sampling step. Reprojection for plotting can still
-#'   change the grid. The input raster is not modified.
-#'
-#' @param use_coltab Logical. Only applicable to `SpatRaster` objects that have
-#'   an associated color table from [terra::coltab()]. If `TRUE`, use that
-#'   color table on the plot. See also [scale_fill_coltab()].
-#'
-#' @param mask_projection Logical, defaults to `FALSE`. If `TRUE`, mask out
-#'   areas outside the input extent. For example, to avoid data wrapping
-#'   around the dateline in equal-area projections. This argument is passed
-#'   to [terra::project()] when reprojecting the [`SpatRaster`][terra::rast].
-#'
-#' @returns A \CRANpkg{ggplot2} layer or a list of components to add to a plot.
-#'   A raster with a CRS adds an auxiliary spatial layer. A raster with a
-#'   color table can also add a fill scale.
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::plot()].
@@ -116,6 +73,50 @@
 #'   `alpha` is the name of a layer.
 #' - `after_stat(lyr)`: Name of the layer.
 #'
+#' @inheritParams ggplot2::geom_raster
+#'
+#' @param data A `SpatRaster` object.
+#'
+#' @param mapping Set of aesthetic mappings created by [ggplot2::aes()]. See
+#'   **Aesthetics**, especially the use of the `fill` and `alpha` aesthetics
+#'   with [`SpatRaster`][terra::rast] layers.
+#'
+#' @param na.rm If `TRUE`, the default, suppress warnings when missing values
+#'   are removed. Missing raster cell values mapped to `fill` use the fill
+#'   scale's `na.value`.
+#'
+#' @param inherit.aes Logical. If `TRUE`, combine the layer's aesthetic
+#'   mappings with those supplied to [ggplot2::ggplot()]. If `FALSE`, use
+#'   the layer's mappings alone.
+#'
+#' @param maxcell Positive integer or `Inf`. Target number of raster cells for
+#'   regular sampling. Sampling starts when the raster has more than 1.1 times
+#'   `maxcell` cells, and the sampled grid can still exceed the target.
+#'   `Inf` skips this sampling step. Reprojection for plotting can still
+#'   change the grid. The input raster is not modified.
+#'
+#' @param use_coltab Logical. Only applicable to `SpatRaster` objects that have
+#'   an associated color table from [terra::coltab()]. If `TRUE`, use that
+#'   color table on the plot. See also [scale_fill_coltab()].
+#'
+#' @param mask_projection Logical, defaults to `FALSE`. If `TRUE`, mask out
+#'   areas outside the input extent. For example, to avoid data wrapping
+#'   around the dateline in equal-area projections. This argument is passed
+#'   to [terra::project()] when reprojecting the [`SpatRaster`][terra::rast].
+#'
+#' @returns A \CRANpkg{ggplot2} layer or a list of components to add to a plot.
+#'   A raster with a CRS adds an auxiliary spatial layer. A raster with a
+#'   color table can also add a fill scale.
+#'
+#' @source
+#' Based on the `layer_spatial()` implementation in \CRANpkg{ggspatial}.
+#' Thanks to [Dewey Dunnington](https://github.com/paleolimbot) and [ggspatial
+#' contributors](https://github.com/paleolimbot/ggspatial/graphs/contributors).
+#'
+#' @seealso
+#' [ggplot2::geom_raster()], [ggplot2::coord_sf()], [ggplot2::facet_wrap()].
+#'
+#' @family ggplot2.utils
 #' @encoding UTF-8
 #' @export
 #' @examples

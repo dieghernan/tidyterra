@@ -8,11 +8,14 @@
 #' @rdname glimpse.Spat
 #' @name glimpse.Spat
 #'
-#' @seealso [tibble::print.tbl_df()]
+#' @section \CRANpkg{terra} equivalent:
 #'
-#' @family dplyr.cols
+#' `print()`.
 #'
-#' @importFrom dplyr glimpse
+#' @section Methods:
+#'
+#' Implementation of the **generic** [dplyr::glimpse()] methods for
+#' `Spat*` objects.
 #'
 #' @inheritParams as_tibble.Spat
 #' @inheritParams pillar::glimpse
@@ -26,14 +29,11 @@
 #' @returns The input object `x`, returned invisibly so `glimpse()` can
 #' be used within a data pipeline.
 #'
-#' @section \CRANpkg{terra} equivalent:
+#' @seealso [tibble::print.tbl_df()]
 #'
-#' `print()`.
+#' @family dplyr.cols
 #'
-#' @section Methods:
-#'
-#' Implementation of the **generic** [dplyr::glimpse()] methods for
-#' `Spat*` objects.
+#' @importFrom dplyr glimpse
 #'
 #' @encoding UTF-8
 #' @export

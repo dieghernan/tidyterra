@@ -6,12 +6,19 @@
 #' @rdname autoplot.Spat
 #' @name autoplot.Spat
 #'
-#' @seealso [ggplot2::autoplot()].
+#' @section Methods:
 #'
-#' @family ggplot2.utils
-#' @family ggplot2.methods
+#' Implementation of the **generic** [ggplot2::autoplot()] methods for `Spat*`
+#' objects.
 #'
-#' @importFrom ggplot2 autoplot
+#' ## [`SpatRaster`][terra::rast]
+#'
+#' Uses [geom_spatraster()] or [geom_spatraster_rgb()].
+#'
+#' ## [`SpatVector`][terra::vect], `SpatGraticule` and `SpatExtent`
+#'
+#' Uses [geom_spatvector()]. Labels can be placed with [geom_spatvector_text()]
+#' or [geom_spatvector_label()].
 #'
 #' @param object A `SpatRaster` created with [terra::rast()], a `SpatVector`
 #'   created with [terra::vect()], a `SpatGraticule` (see [terra::graticule()])
@@ -30,19 +37,13 @@
 #'   [geom_spatraster_rgb()] or [geom_spatvector()].
 #'
 #' @returns A \CRANpkg{ggplot2} plot.
-#' @section Methods:
 #'
-#' Implementation of the **generic** [ggplot2::autoplot()] methods for `Spat*`
-#' objects.
+#' @seealso [ggplot2::autoplot()].
 #'
-#' ## [`SpatRaster`][terra::rast]
+#' @family ggplot2.utils
+#' @family ggplot2.methods
 #'
-#' Uses [geom_spatraster()] or [geom_spatraster_rgb()].
-#'
-#' ## [`SpatVector`][terra::vect], `SpatGraticule` and `SpatExtent`
-#'
-#' Uses [geom_spatvector()]. Labels can be placed with [geom_spatvector_text()]
-#' or [geom_spatvector_label()].
+#' @importFrom ggplot2 autoplot
 #'
 #' @encoding UTF-8
 #' @export

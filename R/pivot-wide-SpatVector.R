@@ -9,11 +9,13 @@
 #' @rdname pivot_wider.SpatVector
 #' @name pivot_wider.SpatVector
 #'
-#' @seealso [tidyr::pivot_wider()].
+#' @section Methods:
 #'
-#' @family tidyr.pivot
+#' Implementation of the **generic** [tidyr::pivot_wider()] method for
+#' [`SpatVector`][terra::vect] objects.
 #'
-#' @importFrom tidyr pivot_wider
+#' The geometry column has sticky behavior. This means that the result always
+#' has the geometry of `data`.
 #'
 #' @inheritParams pivot_longer.SpatVector
 #' @inheritParams tidyr::pivot_wider
@@ -34,13 +36,11 @@
 #'
 #' @returns A [`SpatVector`][terra::vect] object.
 #'
-#' @section Methods:
+#' @seealso [tidyr::pivot_wider()].
 #'
-#' Implementation of the **generic** [tidyr::pivot_wider()] method for
-#' [`SpatVector`][terra::vect] objects.
+#' @family tidyr.pivot
 #'
-#' The geometry column has sticky behavior. This means that the result always
-#' has the geometry of `data`.
+#' @importFrom tidyr pivot_wider
 #'
 #' @encoding UTF-8
 #' @export

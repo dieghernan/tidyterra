@@ -18,9 +18,9 @@
 #'
 #' @name ggspatvector
 #'
-#' @seealso [ggplot2::geom_sf()].
+#' @section \CRANpkg{terra} equivalent:
 #'
-#' @family ggplot2.utils
+#' [terra::plot()].
 #'
 #' @inheritParams ggplot2::geom_sf
 #'
@@ -32,10 +32,10 @@
 #'
 #' @returns A list of \CRANpkg{ggplot2} components to add to a plot, as returned
 #'   by the corresponding [ggplot2::geom_sf()] function.
-#' @section \CRANpkg{terra} equivalent:
 #'
-#' [terra::plot()].
+#' @seealso [ggplot2::geom_sf()].
 #'
+#' @family ggplot2.utils
 #' @encoding UTF-8
 #' @export
 #' @examples

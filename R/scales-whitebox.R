@@ -21,18 +21,6 @@
 #' arguments, so check the \CRANpkg{ggplot2} functions listed above to see the
 #' full range of arguments accepted by these scales.
 #'
-#' @source <https://github.com/jblindsay/whitebox-tools>, under
-#' MIT License. Copyright (c) 2017-2021 John Lindsay.
-#'
-#' @name scale_whitebox
-#'
-#' @seealso
-#' [terra::plot()], [ggplot2::scale_fill_viridis_c()].
-#'
-#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
-#'
-#' @family gradients
-#'
 #' @inheritParams scale_cross_blended
 #' @inheritDotParams ggplot2::discrete_scale breaks:drop
 #' @inheritDotParams ggplot2::continuous_scale breaks:labels
@@ -57,6 +45,17 @@
 #' A \CRANpkg{ggplot2} scale for the `fill` or `colour` aesthetic.
 #' `whitebox.colors()` returns a character vector of colors.
 #'
+#' @source <https://github.com/jblindsay/whitebox-tools>, under
+#' MIT License. Copyright (c) 2017-2021 John Lindsay.
+#'
+#' @name scale_whitebox
+#'
+#' @seealso
+#' [terra::plot()], [ggplot2::scale_fill_viridis_c()].
+#'
+#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
+#'
+#' @family gradients
 #' @encoding UTF-8
 #' @export
 #' @examples

@@ -9,7 +9,13 @@
 #'
 #' @rdname transmute.Spat
 #' @name transmute.Spat
-#' @keywords internal
+#'
+#' @section Methods:
+#'
+#' Implementation of the **generic** [dplyr::transmute()] method for `Spat*`
+#' objects.
+#'
+#' @inheritParams mutate.Spat
 #'
 #' @seealso
 #' [`mutate.Spat`], [dplyr::transmute()] methods.
@@ -17,13 +23,7 @@
 #' @importFrom dplyr transmute
 #' @inherit mutate.Spat return
 #'
-#' @inheritParams mutate.Spat
-#'
-#' @section Methods:
-#'
-#' Implementation of the **generic** [dplyr::transmute()] method for `Spat*`
-#' objects.
-#'
+#' @keywords internal
 #' @encoding UTF-8
 #' @export
 #' @examples

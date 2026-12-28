@@ -6,9 +6,6 @@
 #'   [`SpatRaster`][terra::rast]
 #' matrix.
 #'
-#' @seealso [slice.SpatRaster()].
-#'
-#' @family coerce
 #' @param x A `SpatRaster` object.
 #' @param as.raster If `TRUE`, the result is a `SpatRaster` object with three
 #'   layers indicating the position of each cell (cell number, row and column).
@@ -22,6 +19,9 @@
 #'   same CRS,
 #' extent and resolution as `x`.
 #'
+#' @seealso [slice.SpatRaster()].
+#'
+#' @family coerce
 #' @encoding UTF-8
 #' @export
 #' @examples

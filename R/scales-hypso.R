@@ -36,20 +36,6 @@
 #' arguments, so check the \CRANpkg{ggplot2} functions listed above to see the
 #' full range of arguments accepted by these scales.
 #'
-#' @source
-#'
-#' cpt-city: <https://phillips.shef.ac.uk/pub/cpt-city/>.
-#'
-#' @name scale_hypso
-#'
-#' @seealso
-#' [hypsometric_tints_db], [terra::plot()], [terra::minmax()],
-#' [ggplot2::scale_fill_viridis_c()]
-#'
-#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
-#'
-#' @family gradients
-#'
 #' @inheritParams scale_cross_blended
 #' @inheritDotParams ggplot2::discrete_scale breaks:drop
 #' @inheritDotParams ggplot2::continuous_scale breaks:labels
@@ -74,6 +60,19 @@
 #' A \CRANpkg{ggplot2} scale for the `fill` or `colour` aesthetic.
 #' `hypso.colors()` and `hypso.colors2()` return a character vector of colors.
 #'
+#' @source
+#'
+#' cpt-city: <https://phillips.shef.ac.uk/pub/cpt-city/>.
+#'
+#' @name scale_hypso
+#'
+#' @seealso
+#' [hypsometric_tints_db], [terra::plot()], [terra::minmax()],
+#' [ggplot2::scale_fill_viridis_c()]
+#'
+#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
+#'
+#' @family gradients
 #' @encoding UTF-8
 #' @export
 #' @examples

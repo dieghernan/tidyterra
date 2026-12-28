@@ -6,8 +6,6 @@
 #' [sf::st_as_sf()] and preserves groups created with
 #' [group_by.SpatVector()].
 #'
-#' @family coerce
-#'
 #' @param x A `SpatVector` created with [terra::vect()].
 #'
 #' @param ... Additional arguments passed to [sf::st_as_sf()].
@@ -16,6 +14,7 @@
 #' An [`sf`][sf::st_sf] object with an additional `tbl_df` class for
 #' pretty printing.
 #'
+#' @family coerce
 #' @encoding UTF-8
 #' @export
 #' @examples

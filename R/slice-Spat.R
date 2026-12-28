@@ -27,36 +27,6 @@
 #' @rdname slice.Spat
 #' @name slice.Spat
 #'
-#' @seealso
-#' [dplyr::slice()], [terra::spatSample()], [as_coordinates()],
-#' [filter.SpatRaster()].
-#'
-#' @family dplyr.rows
-#'
-#' @importFrom dplyr slice
-#'
-#' @inherit select.Spat return
-#' @inheritParams mutate.Spat
-#' @inheritParams dplyr::slice
-#'
-#' @param .preserve For a grouped `SpatVector`, `TRUE` retains the input
-#'   grouping structure and `FALSE` (the default) recalculates it from the
-#'   result. Ignored for `SpatRaster` objects.
-#' @param .keep_extent Logical. If `TRUE`, preserve the extent of the input
-#'   raster and set unselected cells to `NA`.
-#' @param ... <[`data-masking`][rlang::args_data_masking]> Integer row values.
-#'   Provide either positive values to keep or negative values to drop.
-#'   The values provided must be either all positive or all negative. Indices
-#'   beyond the number of rows in the input are silently ignored. See
-#'   **Methods**.
-#'
-#' @param cols,rows Integer column and row values of the `SpatRaster`.
-#' @param inverse If `TRUE`, `.data` is inverse-masked to the given selection.
-#'   See [terra::mask()].
-#' @param na.rm Logical. If `TRUE` (the default), exclude cells with a missing
-#'   value in any layer before ranking them with `slice_min()` or
-#'   `slice_max()`.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::subset()] and [terra::spatSample()].
@@ -85,6 +55,37 @@
 #' [grouped][is_grouped_spatvector] `SpatVector`, the operation will be
 #' performed on each group, so that (e.g.) `slice_head(df, n = 5)` will select
 #' the first five rows in each group.
+#'
+#' @inheritParams mutate.Spat
+#' @inheritParams dplyr::slice
+#'
+#' @param .preserve For a grouped `SpatVector`, `TRUE` retains the input
+#'   grouping structure and `FALSE` (the default) recalculates it from the
+#'   result. Ignored for `SpatRaster` objects.
+#' @param .keep_extent Logical. If `TRUE`, preserve the extent of the input
+#'   raster and set unselected cells to `NA`.
+#' @param ... <[`data-masking`][rlang::args_data_masking]> Integer row values.
+#'   Provide either positive values to keep or negative values to drop.
+#'   The values provided must be either all positive or all negative. Indices
+#'   beyond the number of rows in the input are silently ignored. See
+#'   **Methods**.
+#'
+#' @param cols,rows Integer column and row values of the `SpatRaster`.
+#' @param inverse If `TRUE`, `.data` is inverse-masked to the given selection.
+#'   See [terra::mask()].
+#' @param na.rm Logical. If `TRUE` (the default), exclude cells with a missing
+#'   value in any layer before ranking them with `slice_min()` or
+#'   `slice_max()`.
+#'
+#' @seealso
+#' [dplyr::slice()], [terra::spatSample()], [as_coordinates()],
+#' [filter.SpatRaster()].
+#'
+#' @family dplyr.rows
+#'
+#' @importFrom dplyr slice
+#'
+#' @inherit select.Spat return
 #'
 #' @encoding UTF-8
 #' @export

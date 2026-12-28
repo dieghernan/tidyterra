@@ -5,19 +5,20 @@
 #' @rdname required_pkgs.Spat
 #' @name required_pkgs.Spat
 #'
+#' @section Methods:
+#'
+#' Implementation of the **generic** [generics::required_pkgs()] method for
+#' `Spat*` objects.
+#'
+#' @inheritParams tidy.Spat
+#'
+#' @returns A character vector of required package names.
+#'
 #' @seealso [generics::required_pkgs()].
 #'
 #' @family generics.methods
 #'
 #' @importFrom generics required_pkgs
-#'
-#' @inheritParams tidy.Spat
-#'
-#' @returns A character vector of required package names.
-#' @section Methods:
-#'
-#' Implementation of the **generic** [generics::required_pkgs()] method for
-#' `Spat*` objects.
 #'
 #' @encoding UTF-8
 #' @export

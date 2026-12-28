@@ -6,13 +6,10 @@
 #'
 #' @rdname replace_na.Spat
 #' @name replace_na.Spat
-#' @seealso [tidyr::replace_na()].
 #'
-#' @family tidyr.missing
+#' @section \CRANpkg{terra} equivalent:
 #'
-#' @importFrom tidyr replace_na
-#'
-#' @inherit drop_na.Spat return
+#' Use `r[is.na(r)] <- <replacement>`.
 #'
 #' @param data A `SpatRaster` created with [terra::rast()] or a `SpatVector`
 #'   created with [terra::vect()].
@@ -22,9 +19,13 @@
 #'   used as a replacement.
 #' @param ... Additional arguments for methods. Currently unused.
 #'
-#' @section \CRANpkg{terra} equivalent:
+#' @seealso [tidyr::replace_na()].
 #'
-#' Use `r[is.na(r)] <- <replacement>`.
+#' @family tidyr.missing
+#'
+#' @importFrom tidyr replace_na
+#'
+#' @inherit drop_na.Spat return
 #'
 #' @encoding UTF-8
 #' @export

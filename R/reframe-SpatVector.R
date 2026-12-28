@@ -9,17 +9,6 @@
 #' @rdname reframe.SpatVector
 #' @name reframe.SpatVector
 #'
-#' @seealso [dplyr::reframe()].
-#'
-#' @family dplyr.groups
-#'
-#' @importFrom dplyr reframe
-#'
-#' @inheritParams summarise.SpatVector
-#' @inheritParams dplyr::reframe
-#'
-#' @returns A [`SpatVector`][terra::vect] object.
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [dplyr::reframe()] method for
@@ -28,6 +17,17 @@
 #' For grouped inputs and calls using `.by`, geometries are aggregated per
 #' group. If a group produces more than one row, the aggregated group geometry
 #' is repeated for each output row.
+#'
+#' @inheritParams summarise.SpatVector
+#' @inheritParams dplyr::reframe
+#'
+#' @returns A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [dplyr::reframe()].
+#'
+#' @family dplyr.groups
+#'
+#' @importFrom dplyr reframe
 #'
 #' @encoding UTF-8
 #' @export

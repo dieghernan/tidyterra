@@ -15,23 +15,23 @@
 #' @rdname group_trim.SpatVector
 #' @name group_trim.SpatVector
 #'
-#' @keywords internal
-#' @seealso [dplyr::group_trim()].
+#' @section Methods:
 #'
-#' @family dplyr.group_functions
-#'
-#' @importFrom dplyr group_trim
+#' Implementation of the **generic** [dplyr::group_trim()] method for
+#' [`SpatVector`][terra::vect] objects.
 #'
 #' @param .tbl A `SpatVector` object. See **Methods**.
 #' @param .drop See [group_by.SpatVector()].
 #'
 #' @returns A [`SpatVector`][terra::vect] object with updated grouping metadata.
 #'
-#' @section Methods:
+#' @seealso [dplyr::group_trim()].
 #'
-#' Implementation of the **generic** [dplyr::group_trim()] method for
-#' [`SpatVector`][terra::vect] objects.
+#' @family dplyr.group_functions
 #'
+#' @importFrom dplyr group_trim
+#'
+#' @keywords internal
 #' @encoding UTF-8
 #' @export
 #' @examples

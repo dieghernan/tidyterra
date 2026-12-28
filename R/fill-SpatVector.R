@@ -10,17 +10,6 @@
 #' @rdname fill.SpatVector
 #' @name fill.SpatVector
 #'
-#' @seealso [tidyr::fill()].
-#'
-#' @family tidyr.missing
-#'
-#' @importFrom tidyr fill
-#'
-#' @inheritParams tidyr::fill
-#'
-#' @param data A `SpatVector`.
-#' @returns A [`SpatVector`][terra::vect] object.
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [tidyr::fill()] method for
@@ -33,6 +22,17 @@
 #'   [group_by.SpatVector()],
 #' `fill()` is applied _within_ each group and does not fill across group
 #' boundaries.
+#'
+#' @inheritParams tidyr::fill
+#'
+#' @param data A `SpatVector`.
+#' @returns A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [tidyr::fill()].
+#'
+#' @family tidyr.missing
+#'
+#' @importFrom tidyr fill
 #'
 #' @encoding UTF-8
 #' @export

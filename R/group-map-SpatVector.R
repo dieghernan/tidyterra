@@ -20,12 +20,15 @@
 #' @rdname group_map.SpatVector
 #' @name group_map.SpatVector
 #'
-#' @keywords internal
-#' @seealso [dplyr::group_map()], [dplyr::group_modify()].
+#' @section Methods:
 #'
-#' @family dplyr.group_functions
+#' Implementation of the **generic** [dplyr::group_map()] method family for
+#' [`SpatVector`][terra::vect] objects.
 #'
-#' @importFrom dplyr group_map
+#' `group_map()` applies `.f` to each group and returns a list.
+#' `group_modify()` requires `.f` to return [`SpatVector`][terra::vect] objects
+#'   and binds the
+#' results.
 #'
 #' @inheritParams dplyr::group_map
 #'
@@ -37,16 +40,13 @@
 #' `group_modify()` returns a [`SpatVector`][terra::vect] object and requires
 #' `.f` to return [`SpatVector`][terra::vect] objects.
 #'
-#' @section Methods:
+#' @seealso [dplyr::group_map()], [dplyr::group_modify()].
 #'
-#' Implementation of the **generic** [dplyr::group_map()] method family for
-#' [`SpatVector`][terra::vect] objects.
+#' @family dplyr.group_functions
 #'
-#' `group_map()` applies `.f` to each group and returns a list.
-#' `group_modify()` requires `.f` to return [`SpatVector`][terra::vect] objects
-#'   and binds the
-#' results.
+#' @importFrom dplyr group_map
 #'
+#' @keywords internal
 #' @encoding UTF-8
 #' @export
 #' @examples

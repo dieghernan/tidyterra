@@ -11,17 +11,6 @@
 #' @rdname expand.SpatVector
 #' @name expand.SpatVector
 #'
-#' @seealso [tidyr::expand()], [complete.SpatVector()].
-#'
-#' @family tidyr.missing
-#'
-#' @importFrom tidyr expand
-#'
-#' @inheritParams tidyr::expand
-#'
-#' @param data A `SpatVector`.
-#' @returns A [tibble][tibble::tbl_df].
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [tidyr::expand()] method for
@@ -31,6 +20,17 @@
 #' The output is a [tibble][tibble::tbl_df] with attribute combinations.
 #'   Geometry is not
 #' preserved because new combinations do not have a well-defined geometry.
+#'
+#' @inheritParams tidyr::expand
+#'
+#' @param data A `SpatVector`.
+#' @returns A [tibble][tibble::tbl_df].
+#'
+#' @seealso [tidyr::expand()], [complete.SpatVector()].
+#'
+#' @family tidyr.missing
+#'
+#' @importFrom tidyr expand
 #'
 #' @encoding UTF-8
 #' @export

@@ -14,20 +14,6 @@
 #' @rdname summarise.SpatVector
 #' @name summarise.SpatVector
 #'
-#' @seealso [dplyr::summarise()], [terra::aggregate()].
-#'
-#' @family dplyr.groups
-#'
-#' @importFrom dplyr summarise
-#'
-#' @inheritParams arrange.SpatVector .data
-#' @inheritParams dplyr::summarise
-#' @param .dissolve Logical. If `TRUE`, dissolve borders between aggregated
-#'   geometries.
-#'
-#' @returns
-#' A [`SpatVector`][terra::vect] object.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::aggregate()].
@@ -43,6 +29,20 @@
 #' Summary expressions operate on the attributes of the input geometries.
 #' Changing `.dissolve` changes how their geometries are combined, while
 #' attribute summaries such as counts, means and sums use the same input rows.
+#'
+#' @inheritParams arrange.SpatVector .data
+#' @inheritParams dplyr::summarise
+#' @param .dissolve Logical. If `TRUE`, dissolve borders between aggregated
+#'   geometries.
+#'
+#' @returns
+#' A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [dplyr::summarise()], [terra::aggregate()].
+#'
+#' @family dplyr.groups
+#'
+#' @importFrom dplyr summarise
 #'
 #' @encoding UTF-8
 #' @export

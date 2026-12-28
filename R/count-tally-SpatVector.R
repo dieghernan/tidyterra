@@ -14,22 +14,6 @@
 #' @rdname count.SpatVector
 #' @name count.SpatVector
 #'
-#' @seealso [dplyr::count()], [dplyr::tally()].
-#'
-#' @family dplyr.groups
-#'
-#' @importFrom dplyr count
-#'
-#' @inheritParams as_sf x
-#' @inheritParams dplyr::count
-#' @inheritParams summarise.SpatVector
-#'
-#' @param .drop `r lifecycle::badge("deprecated")` Argument no longer
-#'   supported, empty groups are always removed (see [dplyr::count()],
-#'   `.drop = TRUE` argument).
-#'
-#' @returns A [`SpatVector`][terra::vect] object with updated grouping metadata.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::aggregate()].
@@ -42,6 +26,22 @@
 #' [tally()] aggregates geometries by group without dissolving boundaries.
 #' [count()] dissolves boundaries by default. Set `.dissolve = FALSE` to
 #' preserve them. See also [summarise.SpatVector()].
+#'
+#' @inheritParams as_sf x
+#' @inheritParams dplyr::count
+#' @inheritParams summarise.SpatVector
+#'
+#' @param .drop `r lifecycle::badge("deprecated")` Argument no longer
+#'   supported, empty groups are always removed (see [dplyr::count()],
+#'   `.drop = TRUE` argument).
+#'
+#' @returns A [`SpatVector`][terra::vect] object with updated grouping metadata.
+#'
+#' @seealso [dplyr::count()], [dplyr::tally()].
+#'
+#' @family dplyr.groups
+#'
+#' @importFrom dplyr count
 #'
 #' @encoding UTF-8
 #' @export

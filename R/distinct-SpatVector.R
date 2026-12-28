@@ -8,22 +8,6 @@
 #' @rdname distinct.SpatVector
 #' @name distinct.SpatVector
 #'
-#' @seealso [dplyr::distinct()], [terra::unique()].
-#'
-#' @family dplyr.rows
-#'
-#' @importFrom dplyr distinct
-#'
-#' @inheritParams arrange.SpatVector .data
-#' @inheritParams dplyr::distinct
-#' @param ... <[`data-masking`][rlang::args_data_masking]> Optional variables or
-#'   expressions used to determine uniqueness, such as `parity = id %% 2`.
-#'   If multiple rows share the same values, only the first is kept. If omitted,
-#'   all variables are used. Pass the reserved name `geometry` to compare
-#'   geometries. See **Methods**.
-#'
-#' @returns A [`SpatVector`][terra::vect] object.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::unique()].
@@ -35,6 +19,22 @@
 #'
 #' You can remove duplicate geometries by passing the reserved name
 #' `geometry` to `...`. See **Examples**.
+#'
+#' @inheritParams arrange.SpatVector .data
+#' @inheritParams dplyr::distinct
+#' @param ... <[`data-masking`][rlang::args_data_masking]> Optional variables or
+#'   expressions used to determine uniqueness, such as `parity = id %% 2`.
+#'   If multiple rows share the same values, only the first is kept. If omitted,
+#'   all variables are used. Pass the reserved name `geometry` to compare
+#'   geometries. See **Methods**.
+#'
+#' @returns A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [dplyr::distinct()], [terra::unique()].
+#'
+#' @family dplyr.rows
+#'
+#' @importFrom dplyr distinct
 #'
 #' @encoding UTF-8
 #' @export

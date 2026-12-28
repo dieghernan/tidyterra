@@ -14,17 +14,6 @@
 #' @rdname group_by.SpatVector
 #' @name group_by.SpatVector
 #'
-#' @seealso [dplyr::group_by()], [dplyr::ungroup()].
-#'
-#' @family dplyr.groups
-#' @family dplyr.group_functions
-#'
-#' @importFrom dplyr group_by
-#' @inheritParams dplyr::group_by
-#'
-#' @param .data,x A `SpatVector` object. See **Methods**.
-#' @returns A [`SpatVector`][terra::vect] object with updated grouping metadata.
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [dplyr::group_by()] method family for
@@ -42,6 +31,18 @@
 #'   [`SpatVector`][terra::vect]
 #' without preserving grouping metadata. Call [group_by.SpatVector()] or
 #' [rowwise.SpatVector()] again, as appropriate.
+#'
+#' @inheritParams dplyr::group_by
+#'
+#' @param .data,x A `SpatVector` object. See **Methods**.
+#' @returns A [`SpatVector`][terra::vect] object with updated grouping metadata.
+#'
+#' @seealso [dplyr::group_by()], [dplyr::ungroup()].
+#'
+#' @family dplyr.groups
+#' @family dplyr.group_functions
+#'
+#' @importFrom dplyr group_by
 #'
 #' @encoding UTF-8
 #' @export

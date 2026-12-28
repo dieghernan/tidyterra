@@ -7,17 +7,6 @@
 #' must match exactly. Differences in extent and resolution must round to zero
 #' at the precision specified by `digits`. See **Resolving differences**.
 #'
-#' @seealso [terra::identical()].
-#' @concept helpers
-#' @param x,y `SpatRaster` objects.
-#' @param digits Integer to set the precision for comparing the extent and
-#'   the resolution.
-#'
-#' @returns
-#' An invisible logical value indicating whether the [`SpatRaster`][terra::rast]
-#' objects are compatible, plus an informative message flagging any issues
-#' found.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::compareGeom()].
@@ -28,6 +17,18 @@
 #' - For a **different extent**, try [terra::resample()].
 #' - For a **different resolution**, try [terra::resample()],
 #'   [terra::aggregate()] or [terra::disagg()].
+#'
+#' @param x,y `SpatRaster` objects.
+#' @param digits Integer to set the precision for comparing the extent and
+#'   the resolution.
+#'
+#' @returns
+#' An invisible logical value indicating whether the [`SpatRaster`][terra::rast]
+#' objects are compatible, plus an informative message flagging any issues
+#' found.
+#'
+#' @seealso [terra::identical()].
+#' @concept helpers
 #'
 #' @encoding UTF-8
 #' @export

@@ -13,12 +13,9 @@
 #' [as_tibble.SpatRaster()], the `crs` is inferred from
 #' [`attr(x, "crs")`][attr()].
 #'
-#' @seealso
-#' [is_regular_grid()] for checking whether coordinates form a regular grid.
-#' [pull_crs()] retrieves CRS information, as do [sf::st_crs()] and
-#' [terra::crs()].
+#' @section \CRANpkg{terra} equivalent:
 #'
-#' @family coerce
+#' [terra::rast()] (see S4 method for signature `data.frame`).
 #'
 #' @param x A [tibble][tibble::tbl_df] or data frame.
 #' @param xycols A vector of integers of length 2 determining the position of
@@ -37,10 +34,12 @@
 #' @returns
 #' A [`SpatRaster`][terra::rast] object.
 #'
-#' @section \CRANpkg{terra} equivalent:
+#' @seealso
+#' [is_regular_grid()] for checking whether coordinates form a regular grid.
+#' [pull_crs()] retrieves CRS information, as do [sf::st_crs()] and
+#' [terra::crs()].
 #'
-#' [terra::rast()] (see S4 method for signature `data.frame`).
-#'
+#' @family coerce
 #' @encoding UTF-8
 #' @export
 #' @examples

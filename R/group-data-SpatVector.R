@@ -26,11 +26,6 @@
 #' @rdname group_data.SpatVector
 #' @name group_data.SpatVector
 #'
-#' @keywords internal
-#' @family dplyr.group_functions
-#'
-#' @importFrom dplyr group_data
-#'
 #' @inheritParams dplyr::group_data
 #'
 #' @param .data,.tbl,x A `SpatVector`.
@@ -41,6 +36,11 @@
 #' lists or vectors. These functions do not return [`SpatVector`][terra::vect]
 #'   objects.
 #'
+#' @family dplyr.group_functions
+#'
+#' @importFrom dplyr group_data
+#'
+#' @keywords internal
 #' @encoding UTF-8
 #' @export
 #' @examples

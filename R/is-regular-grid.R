@@ -7,10 +7,6 @@
 #'
 #' This function is called internally by [as_spatraster()].
 #'
-#' @seealso [as_spatraster()].
-#'
-#' @concept helpers
-#'
 #' @inheritParams as_spatraster
 #'
 #' @param xy A matrix, data frame or tibble with at least two columns
@@ -18,6 +14,10 @@
 #' @returns
 #' `NULL`, returned invisibly if the coordinates form a regular grid.
 #' Otherwise, the function raises an error.
+#'
+#' @seealso [as_spatraster()].
+#'
+#' @concept helpers
 #'
 #' @encoding UTF-8
 #' @export

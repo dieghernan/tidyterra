@@ -7,18 +7,6 @@
 #'
 #' @rdname nest.SpatVector
 #'
-#' @seealso [tidyr::nest()], [terra::svc()].
-#'
-#' @family tidyr.nest
-#'
-#' @importFrom tidyr nest
-#'
-#' @inheritParams tidyr::nest
-#'
-#' @param .data A `SpatVector`.
-#' @returns A [tibble][tibble::tbl_df] with one or more list-columns of
-#' [`SpatVector`][terra::vect] objects.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::svc()].
@@ -33,6 +21,18 @@
 #' nested [`SpatVector`][terra::vect]. These nested list-columns contain
 #'   `SpatVector` objects
 #' and cannot be passed directly to [tidyr::unnest()].
+#'
+#' @inheritParams tidyr::nest
+#'
+#' @param .data A `SpatVector`.
+#' @returns A [tibble][tibble::tbl_df] with one or more list-columns of
+#' [`SpatVector`][terra::vect] objects.
+#'
+#' @seealso [tidyr::nest()], [terra::svc()].
+#'
+#' @family tidyr.nest
+#'
+#' @importFrom tidyr nest
 #'
 #' @encoding UTF-8
 #' @export

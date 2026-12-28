@@ -9,17 +9,6 @@
 #' @rdname complete.SpatVector
 #' @name complete.SpatVector
 #'
-#' @seealso [tidyr::complete()].
-#'
-#' @family tidyr.missing
-#'
-#' @importFrom tidyr complete
-#'
-#' @inheritParams tidyr::complete
-#'
-#' @param data A `SpatVector`.
-#' @returns A [`SpatVector`][terra::vect] object.
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [tidyr::complete()] method for
@@ -27,6 +16,17 @@
 #'
 #' `complete()` preserves the geometry column while expanding missing
 #' combinations. New combinations receive empty geometries.
+#'
+#' @inheritParams tidyr::complete
+#'
+#' @param data A `SpatVector`.
+#' @returns A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [tidyr::complete()].
+#'
+#' @family tidyr.missing
+#'
+#' @importFrom tidyr complete
 #'
 #' @encoding UTF-8
 #' @export

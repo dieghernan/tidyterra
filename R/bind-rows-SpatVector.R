@@ -12,20 +12,7 @@
 #' @name bind_rows.SpatVector
 #'
 #' @aliases bind.Spat
-#' @seealso [dplyr::bind_rows()].
 #'
-#' @family dplyr.pairs
-#'
-#' @inheritParams dplyr::bind_rows
-#'
-#' @param ... Objects to combine. The first argument must be a `SpatVector`.
-#' Each subsequent argument can be a `SpatVector`, [`sf`][sf::st_sf] or `sfc`
-#'   object or a
-#'   data frame. Columns are matched by name and any missing columns are filled
-#'   with `NA`.
-#' @returns A [`SpatVector`][terra::vect] object of the same type as the first
-#'   element of
-#'   `...`.
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' `rbind()` method.
@@ -49,6 +36,20 @@
 #' metadata. It does not transform coordinates and must only be used when that
 #' CRS is known to describe the existing coordinates.
 #'
+#' @inheritParams dplyr::bind_rows
+#'
+#' @param ... Objects to combine. The first argument must be a `SpatVector`.
+#' Each subsequent argument can be a `SpatVector`, [`sf`][sf::st_sf] or `sfc`
+#'   object or a
+#'   data frame. Columns are matched by name and any missing columns are filled
+#'   with `NA`.
+#' @returns A [`SpatVector`][terra::vect] object of the same type as the first
+#'   element of
+#'   `...`.
+#'
+#' @seealso [dplyr::bind_rows()].
+#'
+#' @family dplyr.pairs
 #' @encoding UTF-8
 #' @export
 #' @examples

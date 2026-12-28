@@ -37,11 +37,10 @@
 #' Reprojecting with [terra::project()] or [sf::st_transform()] transforms
 #' coordinates from a known source CRS to a target CRS.
 #'
-#' @seealso
-#' [terra::crs()] and [sf::st_crs()] to learn how these packages handle
-#' CRS definitions.
+#' @section Internals:
 #'
-#' @concept helpers
+#' A thin wrapper around [sf::st_crs()] and [terra::crs()].
+#'
 #' @param .data Input potentially including or representing a CRS. It could be
 #'   an [`sf`][sf::st_sf] or `sfc` object, a [`SpatRaster`][terra::rast] or
 #'   [`SpatVector`][terra::vect] object, a `crs` object from [sf::st_crs()],
@@ -55,9 +54,11 @@
 #' no CRS is available. Invalid CRS definitions can raise an error from
 #' [sf::st_crs()].
 #'
-#' @section Internals:
+#' @seealso
+#' [terra::crs()] and [sf::st_crs()] to learn how these packages handle
+#' CRS definitions.
 #'
-#' A thin wrapper around [sf::st_crs()] and [terra::crs()].
+#' @concept helpers
 #'
 #' @encoding UTF-8
 #' @export

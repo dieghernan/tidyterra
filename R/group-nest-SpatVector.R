@@ -10,22 +10,6 @@
 #' @rdname group_nest.SpatVector
 #' @name group_nest.SpatVector
 #'
-#' @keywords internal
-#' @seealso
-#' [dplyr::group_nest()], [dplyr::nest_by()], [nest.SpatVector()],
-#' [terra::svc()].
-#'
-#' @family dplyr.group_functions
-#'
-#' @importFrom dplyr group_nest
-#'
-#' @inheritParams dplyr::group_nest
-#'
-#' @param .tbl,.data A `SpatVector`.
-#' @returns A [tibble][tibble::tbl_df] with a list-column of
-#'   [`SpatVector`][terra::vect]
-#'   objects.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::svc()].
@@ -39,6 +23,22 @@
 #'   preserving the
 #' geometries for each group.
 #'
+#' @inheritParams dplyr::group_nest
+#'
+#' @param .tbl,.data A `SpatVector`.
+#' @returns A [tibble][tibble::tbl_df] with a list-column of
+#'   [`SpatVector`][terra::vect]
+#'   objects.
+#'
+#' @seealso
+#' [dplyr::group_nest()], [dplyr::nest_by()], [nest.SpatVector()],
+#' [terra::svc()].
+#'
+#' @family dplyr.group_functions
+#'
+#' @importFrom dplyr group_nest
+#'
+#' @keywords internal
 #' @encoding UTF-8
 #' @export
 #' @examples

@@ -12,14 +12,14 @@
 #' See also [group_data.SpatVector()] for the helper functions that retrieve
 #' various metadata from a grouped `SpatVector`.
 #'
-#' @keywords internal
-#' @concept helpers
-#'
 #' @inheritParams as_sf x
 #'
 #' @returns `TRUE` if `x` is a grouped [`SpatVector`][terra::vect], otherwise
 #'   `FALSE`.
 #'
+#' @concept helpers
+#'
+#' @keywords internal
 #' @encoding UTF-8
 #' @export
 #' @examples

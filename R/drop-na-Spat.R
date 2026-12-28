@@ -9,19 +9,6 @@
 #' @rdname drop_na.Spat
 #' @name drop_na.Spat
 #'
-#' @seealso [tidyr::drop_na()].
-#' @family tidyr.missing
-#'
-#' @importFrom tidyr drop_na
-#'
-#' @param data A `SpatVector` created with [terra::vect()] or a `SpatRaster`
-#'   created with [terra::rast()].
-#' @param ... <[`tidy-select`][tidyr::tidyr_tidy_select]> Attributes or layers
-#'   to inspect for missing values.
-#'   By default, inspect all attributes or layers.
-#'
-#' @returns A `Spat*` object of the same class as `data`. See **Methods**.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::trim()].
@@ -51,6 +38,19 @@
 #'
 #' Visit <https://github.com/dieghernan/tidyterra/issues>. The implementation
 #' of this method for [`SpatRaster`][terra::rast] may change in the future.
+#'
+#' @param data A `SpatVector` created with [terra::vect()] or a `SpatRaster`
+#'   created with [terra::rast()].
+#' @param ... <[`tidy-select`][tidyr::tidyr_tidy_select]> Attributes or layers
+#'   to inspect for missing values.
+#'   By default, inspect all attributes or layers.
+#'
+#' @returns A `Spat*` object of the same class as `data`. See **Methods**.
+#'
+#' @seealso [tidyr::drop_na()].
+#' @family tidyr.missing
+#'
+#' @importFrom tidyr drop_na
 #'
 #' @encoding UTF-8
 #' @export

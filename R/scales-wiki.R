@@ -34,15 +34,6 @@
 #'
 #' @name scale_wiki
 #'
-#' @seealso
-#' [terra::plot()], [ggplot2::scale_fill_viridis_c()].
-#'
-#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
-#'
-#' @family gradients
-#'
-#' @importFrom ggplot2 alpha
-#'
 #' @inheritParams scale_cross_blended
 #' @inheritParams ggplot2::scale_fill_viridis_b
 #' @inheritParams ggplot2::continuous_scale
@@ -53,6 +44,15 @@
 #' @returns
 #' A \CRANpkg{ggplot2} scale for the `fill` or `colour` aesthetic.
 #' `wiki.colors()` returns a character vector of colors.
+#'
+#' @seealso
+#' [terra::plot()], [ggplot2::scale_fill_viridis_c()].
+#'
+#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
+#'
+#' @family gradients
+#'
+#' @importFrom ggplot2 alpha
 #'
 #' @encoding UTF-8
 #' @export

@@ -5,17 +5,6 @@
 #'
 #' @rdname geom_spatraster
 #'
-#' @seealso
-#'
-#' Recommended `geoms`:
-#' - [ggplot2::geom_point()].
-#' - [ggplot2::geom_label()].
-#' - [ggplot2::geom_text()].
-#'
-#' @param geom Geom used to display the data. Recommended values for
-#' [`SpatRaster`][terra::rast] are `"raster"` (the default), `"point"`, `"text"`
-#'   and
-#'   `"label"`.
 #' @section Aesthetics:
 #'
 #' ## `stat_spatraster()`
@@ -36,6 +25,19 @@
 #' The `x` and `y` aesthetics are mapped by default, so you do not need to add
 #' them in `aes()`. In every case, aesthetics should be mapped with computed
 #' variables. See **Computed variables** and **Examples**.
+#'
+#' @param geom Geom used to display the data. Recommended values for
+#' [`SpatRaster`][terra::rast] are `"raster"` (the default), `"point"`, `"text"`
+#'   and
+#'   `"label"`.
+#'
+#' @seealso
+#'
+#' Recommended `geoms`:
+#' - [ggplot2::geom_point()].
+#' - [ggplot2::geom_label()].
+#' - [ggplot2::geom_text()].
+#'
 #' @export
 #' @examples
 #' \donttest{

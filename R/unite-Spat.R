@@ -8,17 +8,6 @@
 #' @rdname unite.Spat
 #' @name unite.Spat
 #'
-#' @seealso [tidyr::unite()].
-#'
-#' @family tidyr.character
-#'
-#' @importFrom tidyr unite
-#'
-#' @inheritParams tidyr::unite
-#'
-#' @param data A [`SpatRaster`][terra::rast] or [`SpatVector`][terra::vect].
-#' @returns A [`SpatRaster`][terra::rast] or [`SpatVector`][terra::vect] object.
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [tidyr::unite()] methods for `Spat*`
@@ -32,6 +21,17 @@
 #' ## [`SpatVector`][terra::vect]
 #'
 #' The geometry column has sticky behavior and is never united with attributes.
+#'
+#' @inheritParams tidyr::unite
+#'
+#' @param data A [`SpatRaster`][terra::rast] or [`SpatVector`][terra::vect].
+#' @returns A [`SpatRaster`][terra::rast] or [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [tidyr::unite()].
+#'
+#' @family tidyr.character
+#'
+#' @importFrom tidyr unite
 #'
 #' @encoding UTF-8
 #' @export

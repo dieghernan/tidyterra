@@ -9,23 +9,6 @@
 #' @rdname relocate.Spat
 #' @name relocate.Spat
 #'
-#' @seealso [dplyr::relocate()].
-#'
-#' @family dplyr.cols
-#'
-#' @importFrom dplyr relocate
-#'
-#' @inherit select.Spat return
-#'
-#' @inheritParams select.Spat
-#' @param ... <[`tidy-select`][dplyr::dplyr_tidy_select]> layers/attributes to
-#'   move.
-#'
-#' @param .before,.after <[`tidy-select`][dplyr::dplyr_tidy_select]>
-#'   Destination of layers/attributes selected by `...`. Supplying neither
-#'   will move layers/attributes to the left-hand side. Specifying both is an
-#'   error.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' `terra::subset(data, c("name_layer", "name_other_layer"))`.
@@ -43,6 +26,23 @@
 #'
 #' The result is a [`SpatVector`][terra::vect] with the attributes in a
 #'   different order.
+#'
+#' @inheritParams select.Spat
+#' @param ... <[`tidy-select`][dplyr::dplyr_tidy_select]> layers/attributes to
+#'   move.
+#'
+#' @param .before,.after <[`tidy-select`][dplyr::dplyr_tidy_select]>
+#'   Destination of layers/attributes selected by `...`. Supplying neither
+#'   will move layers/attributes to the left-hand side. Specifying both is an
+#'   error.
+#'
+#' @seealso [dplyr::relocate()].
+#'
+#' @family dplyr.cols
+#'
+#' @importFrom dplyr relocate
+#'
+#' @inherit select.Spat return
 #'
 #' @encoding UTF-8
 #' @export

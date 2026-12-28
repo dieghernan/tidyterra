@@ -9,19 +9,6 @@
 #' @rdname rows.SpatVector
 #' @name rows.SpatVector
 #'
-#' @seealso [dplyr::rows_insert()].
-#'
-#' @family dplyr.rows
-#' @family dplyr.pairs
-#'
-#' @importFrom dplyr rows_insert
-#'
-#' @inheritParams dplyr::rows_insert
-#'
-#' @param x A `SpatVector`.
-#' @param y A data frame, `sf` object or `SpatVector`.
-#' @returns A [`SpatVector`][terra::vect] object.
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [dplyr::rows_insert()] method family for
@@ -30,6 +17,19 @@
 #' Row operations update attributes while preserving the geometry column. When
 #' inserting data frame rows without geometry, the output contains empty
 #' geometries for the new rows.
+#'
+#' @inheritParams dplyr::rows_insert
+#'
+#' @param x A `SpatVector`.
+#' @param y A data frame, `sf` object or `SpatVector`.
+#' @returns A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [dplyr::rows_insert()].
+#'
+#' @family dplyr.rows
+#' @family dplyr.pairs
+#'
+#' @importFrom dplyr rows_insert
 #'
 #' @encoding UTF-8
 #' @export

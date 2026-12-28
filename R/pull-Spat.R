@@ -15,36 +15,6 @@
 #' @rdname pull.Spat
 #' @name pull.Spat
 #'
-#' @seealso [dplyr::pull()].
-#'
-#' @family dplyr.cols
-#'
-#' @importFrom dplyr pull
-#'
-#' @inheritParams select.Spat
-#' @inheritParams dplyr::pull
-#'
-#' @param var A variable specified as:
-#'   - a literal layer/attribute name.
-#'   - a positive integer, giving the position counting from the left.
-#'   - a negative integer, giving the position counting from the right.
-#'
-#'   The default returns the last layer/attribute (on the assumption that's the
-#'   column you've created most recently).
-#'
-#'   This argument is taken by expression and supports
-#'   [quasiquotation][rlang::topic-inject] (you can unquote column names and
-#'   column locations).
-#'
-#' @param ... Arguments passed to [as_tibble.SpatRaster()] or
-#'   [as_tibble.Spat()] methods.
-#'
-#' @returns A vector with one element per cell or geometry in `.data`. For
-#' [`SpatRaster`][terra::rast] objects, the default (`na.rm = FALSE`) keeps
-#'   missing values.
-#' Passing `na.rm = TRUE` to `...` omits cells with a missing value in any
-#' layer and can shorten the result. See [terra::as.data.frame()].
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::values()].
@@ -70,6 +40,36 @@
 #'   Similarly, when using
 #' `geom = "XY"`, the coordinates can be extracted with `var = x` or
 #' `var = y`. See the options in [terra::as.data.frame()].
+#'
+#' @inheritParams select.Spat
+#' @inheritParams dplyr::pull
+#'
+#' @param var A variable specified as:
+#'   - a literal layer/attribute name.
+#'   - a positive integer, giving the position counting from the left.
+#'   - a negative integer, giving the position counting from the right.
+#'
+#'   The default returns the last layer/attribute (on the assumption that's the
+#'   column you've created most recently).
+#'
+#'   This argument is taken by expression and supports
+#'   [quasiquotation][rlang::topic-inject] (you can unquote column names and
+#'   column locations).
+#'
+#' @param ... Arguments passed to [as_tibble.SpatRaster()] or
+#'   [as_tibble.Spat()] methods.
+#'
+#' @returns A vector with one element per cell or geometry in `.data`. For
+#' [`SpatRaster`][terra::rast] objects, the default (`na.rm = FALSE`) keeps
+#'   missing values.
+#' Passing `na.rm = TRUE` to `...` omits cells with a missing value in any
+#' layer and can shorten the result. See [terra::as.data.frame()].
+#'
+#' @seealso [dplyr::pull()].
+#'
+#' @family dplyr.cols
+#'
+#' @importFrom dplyr pull
 #'
 #' @encoding UTF-8
 #' @export

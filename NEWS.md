@@ -1,18 +1,18 @@
 # tidyterra (development version)
 
-- The minimum supported **R** version is now 4.2.0 to match the requirements of current **ggplot2** releases.
+- The minimum required **R** version is now 4.2.0 to match the requirements of current **ggplot2** releases.
 - `distinct()` now supports computed keys for `SpatVector` objects and keeps the geometry of the first matching row.
 - `geom_spatraster()` and `stat_spatraster(geom = "raster")` now resolve duplicate `fill` settings before passing them to **ggplot2**, so a fixed `fill` overrides a mapped `fill` without a warning.
 - `geom_spatraster_contour_filled()` now takes its default `linetype` from the theme's `bordertype`, matching `ggplot2::geom_polygon()`.
 - `pull_crs()` now accepts integer EPSG codes such as `4326L`.
-- `slice_min()` and `slice_max()` now mask all layers of raster cells excluded by `na.rm = TRUE`.
+- `slice_min()` and `slice_max()` now mask all layers of raster cells excluded by `na.rm = TRUE` and return an all-`NA` raster with the original extent when no cells are selected.
 
 # tidyterra 1.3.1
 
 - The documentation website now includes an experimental AI assistant powered by Cloudflare AI Search, with answers based on the published documentation.
 - The minimum supported **rlang** version is now 1.2.0, ensuring that the imported input validation functions are available (#224).
 - `geom_spatraster()` and `stat_spatraster()` now repair duplicated layer names, keeping each layer in a separate facet (#220).
-- `geom_spatraster()` and related raster plotting helpers now avoid reprojecting raster values twice and detect layer classes without expanding raster values into a data frame, improving performance for large rasters and tile servers (\@mdsumner, #222, #223).
+- `geom_spatraster()` and related raster plotting helpers now avoid reprojecting raster values twice and detect layer classes without expanding raster values into a data frame, improving performance for large rasters and tile servers (@mdsumner, #222, #223).
 - `geom_spatvector()` and related vector plotting helpers now ignore Z coordinates when plotting, including missing Z values (#225).
 
 # tidyterra 1.3.0
@@ -85,12 +85,12 @@ The following methods were generated with AI assistance.
 
 # tidyterra 0.7.2
 
-- Test errors on CRAN have been fixed.
+- Test errors on **CRAN** have been fixed.
 
 # tidyterra 0.7.1
 
 - Plots no longer crash after **terra** 1.8-42 when using `ggplot2::facet_wrap()` in combination with `coord_sf()` or with an implicit CRS change due to other `sf` or `Spat*` objects.
-- `geom_spatraster_*()` functions gain a new `mask_projection` argument. When set to `TRUE`, it prevents `SpatRaster` objects from wrapping around on some projections (\@dramanica, #115, #169).
+- `geom_spatraster_*()` functions gain a new `mask_projection` argument. When set to `TRUE`, it prevents `SpatRaster` objects from wrapping around on some projections (@dramanica, #115, #169).
 
 # tidyterra 0.7.0
 
@@ -98,7 +98,7 @@ The following methods were generated with AI assistance.
 - **metR** has been removed from Suggests.
 - Factors are now handled better when layers have different levels, using `terra::combineLevels()` from **terra** >= 1.8-10. See <https://stackoverflow.com/questions/79340152>.
 - `geom_spatraster()` and other functions that pivot `SpatRaster` objects are now less strict about layer classes. Layers with different numeric classes (`double`, `integer` and `numeric`) can be pivoted, and therefore plotted, together, as in `tidyr::pivot_longer()`. See <https://stackoverflow.com/questions/79292989>.
-- `scale_*_cross_blended_tint_c()`, `scale_*_cross_blended_tint_b()`, `scale_*_hypso_tint_c()`, `scale_*_hypso_tint_b()`, `scale_*_grass_c()` and `scale_*_grass_b()` now truncate the legend when the `limits` argument is provided (\@Fan-iX, #165).
+- `scale_*_cross_blended_tint_c()`, `scale_*_cross_blended_tint_b()`, `scale_*_hypso_tint_c()`, `scale_*_hypso_tint_b()`, `scale_*_grass_c()` and `scale_*_grass_b()` now truncate the legend when the `limits` argument is provided (@Fan-iX, #165).
 
 # tidyterra 0.6.2
 
@@ -127,7 +127,7 @@ The following methods were generated with AI assistance.
 
 # tidyterra 0.5.2
 
-- Tests have been adapted to **ggplot2** 3.5.0 (\@teunbrand, #129).
+- Tests have been adapted to **ggplot2** 3.5.0 (@teunbrand, #129).
 - Package size has been reduced, mainly by shrinking the external raster `asia.tif`.
 
 # tidyterra 0.5.1
@@ -183,7 +183,7 @@ Other changes in this version:
 
 # tidyterra 0.3.0
 
-- The package is back on CRAN.
+- The package is back on **CRAN**.
 - **dplyr**, **tidyr** and **tibble** are no longer attached by default. The required functions are reexported instead.
 - The size of external files has been reduced.
 - `geom_spatraster()` can now omit the default `fill` of the layer with `geom_spatraster(fill = NA)` or `geom_spatraster(aes(fill = NULL))`.
@@ -212,7 +212,7 @@ Other changes in this version:
 # tidyterra 0.1.0
 
 - A DOI has been added.
-- The package has been released on CRAN.
+- The package has been released on **CRAN**.
 
 # tidyterra 0.0.1
 

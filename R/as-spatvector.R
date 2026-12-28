@@ -25,11 +25,9 @@
 #'
 #' @name as_spatvector
 #'
-#' @seealso
-#' [pull_crs()] for retrieving CRS and the corresponding utilities
-#' [sf::st_crs()] and [terra::crs()].
+#' @section \CRANpkg{terra} equivalent:
 #'
-#' @family coerce
+#' [terra::vect()].
 #'
 #' @inheritParams as_spatraster crs
 #'
@@ -45,10 +43,11 @@
 #' @returns
 #' A [`SpatVector`][terra::vect] object.
 #'
-#' @section \CRANpkg{terra} equivalent:
+#' @seealso
+#' [pull_crs()] for retrieving CRS and the corresponding utilities
+#' [sf::st_crs()] and [terra::crs()].
 #'
-#' [terra::vect()].
-#'
+#' @family coerce
 #' @encoding UTF-8
 #' @export
 #' @examples

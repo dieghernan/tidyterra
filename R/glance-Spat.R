@@ -7,11 +7,11 @@
 #' @rdname glance.Spat
 #' @name glance.Spat
 #'
-#' @seealso [`glimpse.Spat`], [generics::glance()].
+#' @section Methods:
 #'
-#' @family generics.methods
+#' Implementation of the **generic** [generics::glance()] methods for
+#' `Spat*` objects.
 #'
-#' @importFrom generics glance
 #' @inheritParams as_tibble.Spat
 #'
 #' @param ... Ignored by this method.
@@ -19,10 +19,11 @@
 #' @returns
 #' A [tibble][tibble::tbl_df] with one row. See **Methods**.
 #'
-#' @section Methods:
+#' @seealso [`glimpse.Spat`], [generics::glance()].
 #'
-#' Implementation of the **generic** [generics::glance()] methods for
-#' `Spat*` objects.
+#' @family generics.methods
+#'
+#' @importFrom generics glance
 #'
 #' @encoding UTF-8
 #' @export

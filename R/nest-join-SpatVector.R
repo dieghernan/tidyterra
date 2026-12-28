@@ -10,19 +10,6 @@
 #' @rdname nest_join.SpatVector
 #' @name nest_join.SpatVector
 #'
-#' @seealso [dplyr::nest_join()].
-#'
-#' @family dplyr.pairs
-#'
-#' @importFrom dplyr nest_join
-#'
-#' @inheritParams dplyr::nest_join
-#'
-#' @param x A `SpatVector`.
-#' @param y A data frame. Spatial `y` inputs are not supported, use spatial
-#'   joins from \CRANpkg{terra} for that workflow.
-#' @returns A [tibble][tibble::tbl_df].
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [dplyr::nest_join()] method for
@@ -31,6 +18,19 @@
 #' The output is a [tibble][tibble::tbl_df] with the attributes and WKT geometry
 #'   of `x`, plus a
 #' list-column with matching rows from `y`.
+#'
+#' @inheritParams dplyr::nest_join
+#'
+#' @param x A `SpatVector`.
+#' @param y A data frame. Spatial `y` inputs are not supported, use spatial
+#'   joins from \CRANpkg{terra} for that workflow.
+#' @returns A [tibble][tibble::tbl_df].
+#'
+#' @seealso [dplyr::nest_join()].
+#'
+#' @family dplyr.pairs
+#'
+#' @importFrom dplyr nest_join
 #'
 #' @encoding UTF-8
 #' @export

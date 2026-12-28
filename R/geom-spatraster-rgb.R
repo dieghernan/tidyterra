@@ -14,21 +14,15 @@
 #'
 #' The underlying implementation is based on [ggplot2::geom_raster()].
 #'
-#' @source
-#' Based on the `layer_spatial()` implementation in the \CRANpkg{ggspatial}
-#' package. Thanks to [Dewey Dunnington](https://github.com/paleolimbot) and to
-#' [ggspatial
-#' contributors](https://github.com/paleolimbot/ggspatial/graphs/contributors).
+#' @section \CRANpkg{terra} equivalent:
 #'
-#' @seealso
-#' [ggplot2::geom_raster()], [ggplot2::coord_sf()], [grDevices::rgb()].
+#' [terra::plotRGB()].
 #'
-#' You can also get RGB tiles from the \CRANpkg{maptiles} package. See
-#' [maptiles::get_tiles()].
+#' @section Aesthetics:
 #'
-#' @family ggplot2.utils
+#' RGB values come from the three selected raster layers. No aesthetic mapping
+#' is required to draw them.
 #'
-#' @inheritSection geom_spatraster Coordinates
 #' @inheritParams geom_spatraster
 #' @inheritParams scale_terrain
 #' @inheritParams terra::plotRGB
@@ -44,14 +38,22 @@
 #'   See [grDevices::rgb()].
 #' @returns A \CRANpkg{ggplot2} layer or, for a raster with a CRS, a list that
 #'   also contains an auxiliary spatial layer.
-#' @section \CRANpkg{terra} equivalent:
 #'
-#' [terra::plotRGB()].
+#' @source
+#' Based on the `layer_spatial()` implementation in the \CRANpkg{ggspatial}
+#' package. Thanks to [Dewey Dunnington](https://github.com/paleolimbot) and to
+#' [ggspatial
+#' contributors](https://github.com/paleolimbot/ggspatial/graphs/contributors).
 #'
-#' @section Aesthetics:
+#' @seealso
+#' [ggplot2::geom_raster()], [ggplot2::coord_sf()], [grDevices::rgb()].
 #'
-#' RGB values come from the three selected raster layers. No aesthetic mapping
-#' is required to draw them.
+#' You can also get RGB tiles from the \CRANpkg{maptiles} package. See
+#' [maptiles::get_tiles()].
+#'
+#' @family ggplot2.utils
+#'
+#' @inheritSection geom_spatraster Coordinates
 #'
 #' @encoding UTF-8
 #' @export

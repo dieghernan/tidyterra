@@ -32,25 +32,6 @@
 #' arguments, so check the \CRANpkg{ggplot2} functions listed above to see the
 #' full range of arguments accepted by these scales.
 #'
-#' @source
-#'
-#' - Patterson, T., & Jenny, B. (2011). The Development and Rationale of
-#'   Cross-blended Hypsometric Tints. *Cartographic Perspectives,* (69), 31-46.
-#'   \doi{10.14714/CP69.20}.
-#'
-#' - Patterson, T. (2004). *Using Cross-blended Hypsometric Tints for
-#'   Generalized Environmental Mapping.* Online, Accessed June 10, 2022.
-#'
-#' @name scale_cross_blended
-#'
-#' @seealso
-#' [cross_blended_hypsometric_tints_db], [terra::plot()], [terra::minmax()],
-#' [ggplot2::scale_fill_viridis_c()].
-#'
-#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
-#'
-#' @family gradients
-#'
 #' @inheritParams ggplot2::scale_fill_viridis_b
 #' @inheritParams ggplot2::continuous_scale
 #'
@@ -87,6 +68,24 @@
 #' `cross_blended.colors()` and `cross_blended.colors2()` return a character
 #' vector of colors.
 #'
+#' @source
+#'
+#' - Patterson, T., & Jenny, B. (2011). The Development and Rationale of
+#'   Cross-blended Hypsometric Tints. *Cartographic Perspectives,* (69), 31-46.
+#'   \doi{10.14714/CP69.20}.
+#'
+#' - Patterson, T. (2004). *Using Cross-blended Hypsometric Tints for
+#'   Generalized Environmental Mapping.* Online, Accessed June 10, 2022.
+#'
+#' @name scale_cross_blended
+#'
+#' @seealso
+#' [cross_blended_hypsometric_tints_db], [terra::plot()], [terra::minmax()],
+#' [ggplot2::scale_fill_viridis_c()].
+#'
+#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
+#'
+#' @family gradients
 #' @encoding UTF-8
 #' @export
 #' @examples

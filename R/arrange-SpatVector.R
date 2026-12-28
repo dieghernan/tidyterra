@@ -7,19 +7,6 @@
 #' @rdname arrange.SpatVector
 #' @name arrange.SpatVector
 #'
-#' @seealso [dplyr::arrange()].
-#'
-#' @family dplyr.rows
-#'
-#' @importFrom dplyr arrange
-#'
-#' @inheritParams dplyr::arrange
-#' @param .data A `SpatVector` created with [terra::vect()].
-#' @param .by_group If `TRUE`, sort first by grouping variable. This applies to
-#'   grouped [`SpatVector`][terra::vect] objects only.
-#'
-#' @returns A [`SpatVector`][terra::vect] object.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::sort()].
@@ -28,6 +15,19 @@
 #'
 #' Implementation of the **generic** [dplyr::arrange()] method for
 #' [`SpatVector`][terra::vect] objects.
+#'
+#' @inheritParams dplyr::arrange
+#' @param .data A `SpatVector` created with [terra::vect()].
+#' @param .by_group If `TRUE`, sort first by grouping variable. This applies to
+#'   grouped [`SpatVector`][terra::vect] objects only.
+#'
+#' @returns A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [dplyr::arrange()].
+#'
+#' @family dplyr.rows
+#'
+#' @importFrom dplyr arrange
 #'
 #' @encoding UTF-8
 #' @export

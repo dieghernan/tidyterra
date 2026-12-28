@@ -8,21 +8,6 @@
 #' @rdname rename.Spat
 #' @name rename.Spat
 #'
-#' @seealso [dplyr::rename()].
-#'
-#' @family dplyr.cols
-#'
-#' @importFrom dplyr rename
-#'
-#' @inherit select.Spat return
-#'
-#' @inheritParams select.Spat
-#' @inheritParams dplyr::rename
-#' @param ... For `rename.Spat*()`: <[`tidy-select`][dplyr::dplyr_tidy_select]>
-#'   Use `new_name = old_name` to rename selected variables.
-#'
-#'   For `rename_with.Spat*()`: additional arguments passed onto `.fn`.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' `names(Spat*) <- c("a", "b", "c")`.
@@ -41,6 +26,21 @@
 #' The result is a [`SpatVector`][terra::vect] with the attributes renamed as
 #'   specified in the
 #' function call.
+#'
+#' @inheritParams select.Spat
+#' @inheritParams dplyr::rename
+#' @param ... For `rename.Spat*()`: <[`tidy-select`][dplyr::dplyr_tidy_select]>
+#'   Use `new_name = old_name` to rename selected variables.
+#'
+#'   For `rename_with.Spat*()`: additional arguments passed onto `.fn`.
+#'
+#' @seealso [dplyr::rename()].
+#'
+#' @family dplyr.cols
+#'
+#' @importFrom dplyr rename
+#'
+#' @inherit select.Spat return
 #'
 #' @encoding UTF-8
 #' @export

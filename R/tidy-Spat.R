@@ -11,29 +11,6 @@
 #' @rdname tidy.Spat
 #' @name tidy.Spat
 #'
-#' @seealso [sf::st_as_sf()], [generics::tidy()].
-#'
-#' @family generics.methods
-#' @family coerce
-#'
-#' @importFrom generics tidy
-#' @inheritParams geom_spatraster
-#' @inheritParams as_tibble.Spat
-#'
-#' @param x A `SpatRaster` created with [terra::rast()], a `SpatVector`
-#'   created with [terra::vect()], a `SpatGraticule` (see [terra::graticule()])
-#'   or a `SpatExtent` (see [terra::ext()]).
-#' @param ... Ignored by these methods.
-#' @param pivot Logical. If `TRUE`, return a tibble in long format with one
-#'   row per cell and layer. If `FALSE` (the default), return a tibble with
-#'   coordinates and one column per layer. See **Methods**.
-#' @returns
-#'
-#' [`tidy.SpatVector()`], [`tidy.SpatGraticule()`] and [`tidy.SpatExtent()`]
-#' return an [`sf`][sf::st_sf] object.
-#'
-#' [`tidy.SpatRaster()`] returns a [tibble][tibble::tbl_df]. See **Methods**.
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [generics::tidy()] methods for `Spat*`
@@ -68,6 +45,30 @@
 #'
 #' Returns an [`sf`][sf::st_sf] object that can be used with
 #' [ggplot2::geom_sf()].
+#'
+#' @inheritParams geom_spatraster
+#' @inheritParams as_tibble.Spat
+#'
+#' @param x A `SpatRaster` created with [terra::rast()], a `SpatVector`
+#'   created with [terra::vect()], a `SpatGraticule` (see [terra::graticule()])
+#'   or a `SpatExtent` (see [terra::ext()]).
+#' @param ... Ignored by these methods.
+#' @param pivot Logical. If `TRUE`, return a tibble in long format with one
+#'   row per cell and layer. If `FALSE` (the default), return a tibble with
+#'   coordinates and one column per layer. See **Methods**.
+#' @returns
+#'
+#' [`tidy.SpatVector()`], [`tidy.SpatGraticule()`] and [`tidy.SpatExtent()`]
+#' return an [`sf`][sf::st_sf] object.
+#'
+#' [`tidy.SpatRaster()`] returns a [tibble][tibble::tbl_df]. See **Methods**.
+#'
+#' @seealso [sf::st_as_sf()], [generics::tidy()].
+#'
+#' @family generics.methods
+#' @family coerce
+#'
+#' @importFrom generics tidy
 #'
 #' @encoding UTF-8
 #' @export

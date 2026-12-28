@@ -20,23 +20,6 @@
 #' @rdname group_split.SpatVector
 #'
 #' @name group_split.SpatVector
-#' @keywords internal
-#' @seealso [dplyr::group_split()], [terra::svc()].
-#'
-#' @family dplyr.group_functions
-#'
-#' @importFrom dplyr group_split
-#' @inheritParams dplyr::group_split
-#'
-#' @param .tbl A `SpatVector` object. See **Methods**.
-#' @param ... If `.tbl` is an ungrouped `SpatVector`, a grouping specification,
-#'   forwarded to [group_by.SpatVector()].
-#'
-#' @returns A list of [`SpatVector`][terra::vect] objects, one per group.
-#'   Each contains the rows of `.tbl` for that group. The grouping variables
-#'   are included with `.keep = TRUE` (the default) and dropped with
-#'   `.keep = FALSE`.
-#'
 #' @section Lifecycle:
 #'
 #' `group_split()` is not stable because you can achieve very similar results
@@ -54,6 +37,24 @@
 #' Implementation of the **generic** [dplyr::group_split()] method for
 #' [`SpatVector`][terra::vect] objects.
 #'
+#' @inheritParams dplyr::group_split
+#'
+#' @param .tbl A `SpatVector` object. See **Methods**.
+#' @param ... If `.tbl` is an ungrouped `SpatVector`, a grouping specification,
+#'   forwarded to [group_by.SpatVector()].
+#'
+#' @returns A list of [`SpatVector`][terra::vect] objects, one per group.
+#'   Each contains the rows of `.tbl` for that group. The grouping variables
+#'   are included with `.keep = TRUE` (the default) and dropped with
+#'   `.keep = FALSE`.
+#'
+#' @seealso [dplyr::group_split()], [terra::svc()].
+#'
+#' @family dplyr.group_functions
+#'
+#' @importFrom dplyr group_split
+#'
+#' @keywords internal
 #' @encoding UTF-8
 #' @export
 #' @examples

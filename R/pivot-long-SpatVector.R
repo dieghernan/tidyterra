@@ -11,18 +11,6 @@
 #' @rdname pivot_longer.SpatVector
 #' @name pivot_longer.SpatVector
 #'
-#' @seealso [tidyr::pivot_longer()].
-#'
-#' @family tidyr.pivot
-#'
-#' @importFrom tidyr pivot_longer
-#'
-#' @inheritParams tidyr::pivot_longer
-#'
-#' @param data A `SpatVector` to pivot.
-#'
-#' @returns A [`SpatVector`][terra::vect] object.
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [tidyr::pivot_longer()] method for
@@ -30,6 +18,18 @@
 #'
 #' The geometry column has sticky behavior. This means that the result always
 #' has the geometry of `data`.
+#'
+#' @inheritParams tidyr::pivot_longer
+#'
+#' @param data A `SpatVector` to pivot.
+#'
+#' @returns A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [tidyr::pivot_longer()].
+#'
+#' @family tidyr.pivot
+#'
+#' @importFrom tidyr pivot_longer
 #'
 #' @encoding UTF-8
 #' @export

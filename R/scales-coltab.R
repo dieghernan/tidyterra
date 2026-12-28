@@ -20,11 +20,6 @@
 #' @rdname scale_coltab
 #'
 #' @name scale_coltab
-#' @seealso
-#' [terra::coltab()], [ggplot2::discrete_scale()],
-#' [ggplot2::scale_fill_manual()].
-#'
-#' @family gradients
 #'
 #' @inheritParams scale_cross_blended
 #'
@@ -42,6 +37,11 @@
 #' `get_coltab_pal()` returns a named character vector of colors, or `NULL` if
 #' `x` is not a [`SpatRaster`][terra::rast] object with a color table.
 #'
+#' @seealso
+#' [terra::coltab()], [ggplot2::discrete_scale()],
+#' [ggplot2::scale_fill_manual()].
+#'
+#' @family gradients
 #' @encoding UTF-8
 #' @export
 #' @examples

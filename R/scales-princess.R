@@ -21,16 +21,6 @@
 #' arguments, so check the \CRANpkg{ggplot2} functions listed above to see the
 #' full range of arguments accepted by these scales.
 #'
-#' @source <https://github.com/LeahSmyth/Princess-Colour-Schemes>.
-#'
-#' @name scale_princess
-#'
-#' @seealso [terra::plot()], [ggplot2::scale_fill_viridis_c()].
-#'
-#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
-#'
-#' @family gradients
-#'
 #' @inheritParams scale_cross_blended
 #' @inheritDotParams ggplot2::discrete_scale breaks:drop
 #' @inheritDotParams ggplot2::continuous_scale breaks:labels
@@ -55,6 +45,15 @@
 #' A \CRANpkg{ggplot2} scale for the `fill` or `colour` aesthetic.
 #' `princess.colors()` returns a character vector of colors.
 #'
+#' @source <https://github.com/LeahSmyth/Princess-Colour-Schemes>.
+#'
+#' @name scale_princess
+#'
+#' @seealso [terra::plot()], [ggplot2::scale_fill_viridis_c()].
+#'
+#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
+#'
+#' @family gradients
 #' @encoding UTF-8
 #' @export
 #' @examples

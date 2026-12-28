@@ -10,20 +10,6 @@
 #' @rdname cross_join.SpatVector
 #' @name cross_join.SpatVector
 #'
-#' @seealso [dplyr::cross_join()].
-#'
-#' @family dplyr.pairs
-#'
-#' @importFrom dplyr cross_join
-#'
-#' @inheritParams as_sf
-#' @inheritParams dplyr::cross_join
-#'
-#' @param y A data frame or other object coercible to a data frame. If a
-#' [`SpatVector`][terra::vect] or [`sf`][sf::st_sf] object is provided, this
-#'   method returns an error.
-#' @returns A [`SpatVector`][terra::vect] object.
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [dplyr::cross_join()] method for
@@ -34,6 +20,20 @@
 #'
 #' If `y` has a column named `geometry`, it is treated as a regular attribute
 #' and receives the suffix from `suffix`.
+#'
+#' @inheritParams as_sf
+#' @inheritParams dplyr::cross_join
+#'
+#' @param y A data frame or other object coercible to a data frame. If a
+#' [`SpatVector`][terra::vect] or [`sf`][sf::st_sf] object is provided, this
+#'   method returns an error.
+#' @returns A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [dplyr::cross_join()].
+#'
+#' @family dplyr.pairs
+#'
+#' @importFrom dplyr cross_join
 #'
 #' @encoding UTF-8
 #' @export

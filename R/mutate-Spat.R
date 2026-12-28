@@ -8,27 +8,6 @@
 #' @rdname mutate.Spat
 #' @name mutate.Spat
 #'
-#' @seealso
-#' [dplyr::mutate()] methods.
-#'
-#' \CRANpkg{terra} provides several ways to modify `Spat*` objects:
-#'
-#' - [terra::ifel()].
-#' - [terra::classify()].
-#' - [terra::clamp()].
-#' - [terra::app()], [terra::lapp()], [terra::tapp()].
-#'
-#' @family dplyr.cols
-#'
-#' @importFrom dplyr mutate
-#'
-#' @inherit select.Spat return
-#'
-#' @inheritParams dplyr::mutate
-#'
-#' @param .data A `SpatRaster` created with [terra::rast()] or a `SpatVector`
-#'   created with [terra::vect()].
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' Some \CRANpkg{terra} methods for modifying cell values:
@@ -52,6 +31,27 @@
 #' The result is a [`SpatVector`][terra::vect] with the attributes modified and
 #'   possibly
 #' renamed as specified in the function call.
+#'
+#' @inheritParams dplyr::mutate
+#'
+#' @param .data A `SpatRaster` created with [terra::rast()] or a `SpatVector`
+#'   created with [terra::vect()].
+#'
+#' @seealso
+#' [dplyr::mutate()] methods.
+#'
+#' \CRANpkg{terra} provides several ways to modify `Spat*` objects:
+#'
+#' - [terra::ifel()].
+#' - [terra::classify()].
+#' - [terra::clamp()].
+#' - [terra::app()], [terra::lapp()], [terra::tapp()].
+#'
+#' @family dplyr.cols
+#'
+#' @importFrom dplyr mutate
+#'
+#' @inherit select.Spat return
 #'
 #' @encoding UTF-8
 #' @export

@@ -10,24 +10,6 @@
 #' @rdname mutate-joins.SpatVector
 #' @name mutate-joins.SpatVector
 #'
-#' @seealso
-#' [dplyr::inner_join()], [dplyr::left_join()], [dplyr::right_join()],
-#' [dplyr::full_join()], [terra::merge()].
-#'
-#' @family dplyr.pairs
-#'
-#' @importFrom dplyr inner_join
-#'
-#' @inheritParams dplyr::full_join
-#' @inheritParams as_sf
-#'
-#' @param y A data frame or other object coercible to a data frame. If a
-#' [`SpatVector`][terra::vect] or [`sf`][sf::st_sf] object is provided, this
-#'   method returns an error. See
-#'   [terra::intersect()] for spatial joins.
-#'
-#' @returns A [`SpatVector`][terra::vect] object.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::merge()].
@@ -45,6 +27,24 @@
 #' geometries). Although these join operations are not common in spatial
 #' workflows, the function may crash because handling of `EMPTY`
 #' geometries differs between \CRANpkg{terra} and \CRANpkg{sf}.
+#'
+#' @inheritParams dplyr::full_join
+#' @inheritParams as_sf
+#'
+#' @param y A data frame or other object coercible to a data frame. If a
+#' [`SpatVector`][terra::vect] or [`sf`][sf::st_sf] object is provided, this
+#'   method returns an error. See
+#'   [terra::intersect()] for spatial joins.
+#'
+#' @returns A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso
+#' [dplyr::inner_join()], [dplyr::left_join()], [dplyr::right_join()],
+#' [dplyr::full_join()], [terra::merge()].
+#'
+#' @family dplyr.pairs
+#'
+#' @importFrom dplyr inner_join
 #'
 #' @encoding UTF-8
 #' @export
@@ -254,16 +254,6 @@ dplyr::full_join
 #' @rdname filter-joins.SpatVector
 #' @name filter-joins.SpatVector
 #'
-#' @seealso [dplyr::semi_join()], [dplyr::anti_join()], [terra::merge()].
-#'
-#' @family dplyr.pairs
-#'
-#' @importFrom dplyr semi_join
-#'
-#' @inheritParams mutate-joins.SpatVector
-#'
-#' @returns A [`SpatVector`][terra::vect] object.
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::merge()].
@@ -275,6 +265,16 @@ dplyr::full_join
 #'
 #' The geometry column has sticky behavior. This means that the result always
 #' has the geometry of `x` for the records that match the join conditions.
+#'
+#' @inheritParams mutate-joins.SpatVector
+#'
+#' @returns A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [dplyr::semi_join()], [dplyr::anti_join()], [terra::merge()].
+#'
+#' @family dplyr.pairs
+#'
+#' @importFrom dplyr semi_join
 #'
 #' @encoding UTF-8
 #' @export

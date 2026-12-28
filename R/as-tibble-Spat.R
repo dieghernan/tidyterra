@@ -9,25 +9,6 @@
 #' @rdname as_tibble.Spat
 #' @name as_tibble.Spat
 #'
-#' @seealso [tibble::as_tibble()], [terra::as.data.frame()].
-#'
-#' @family coerce
-#' @family tibble.methods
-#'
-#' @importFrom terra as.data.frame
-#' @importFrom tibble as_tibble
-#' @importFrom tibble tibble
-#'
-#' @inheritParams terra::as.data.frame
-#' @inheritParams tibble::as_tibble
-#'
-#' @param x A `SpatRaster` created with [terra::rast()] or a `SpatVector`
-#'   created with [terra::vect()].
-#' @param ... Arguments passed to [terra::as.data.frame()].
-#'
-#' @returns
-#' A [tibble][tibble::tbl_df].
-#'
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::as.data.frame()].
@@ -68,6 +49,25 @@
 #' [terra::as.data.frame()]. If `geom` is not `NULL`, the same renaming logic
 #' described for [`SpatRaster`][terra::rast] also applies to `SpatVector`
 #'   columns.
+#'
+#' @inheritParams terra::as.data.frame
+#' @inheritParams tibble::as_tibble
+#'
+#' @param x A `SpatRaster` created with [terra::rast()] or a `SpatVector`
+#'   created with [terra::vect()].
+#' @param ... Arguments passed to [terra::as.data.frame()].
+#'
+#' @returns
+#' A [tibble][tibble::tbl_df].
+#'
+#' @seealso [tibble::as_tibble()], [terra::as.data.frame()].
+#'
+#' @family coerce
+#' @family tibble.methods
+#'
+#' @importFrom terra as.data.frame
+#' @importFrom tibble as_tibble
+#' @importFrom tibble tibble
 #'
 #' @encoding UTF-8
 #' @export

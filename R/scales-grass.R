@@ -33,21 +33,9 @@
 #' combine this with `oob`, for example `oob = scales::oob_squish`, to avoid
 #' blank pixels in the plot.
 #'
-#' @source
+#' @section \CRANpkg{terra} equivalent:
 #'
-#' Derived from <https://github.com/OSGeo/grass/tree/main/lib/gis/colors>. See
-#' also [r.color - GRASS GIS
-#' Manual](https://grass.osgeo.org/grass-stable/manuals/r.colors.html).
-#'
-#' @name scale_grass
-#'
-#' @seealso
-#' [grass_db], [terra::plot()], [terra::minmax()],
-#' [ggplot2::scale_fill_viridis_c()].
-#'
-#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
-#'
-#' @family gradients
+#' [terra::map.pal()].
 #'
 #' @inheritParams scale_cross_blended
 #'
@@ -64,15 +52,26 @@
 #' A \CRANpkg{ggplot2} scale for the `fill` or `colour` aesthetic.
 #' `grass.colors()` returns a character vector of colors.
 #'
-#' @section \CRANpkg{terra} equivalent:
+#' @source
 #'
-#' [terra::map.pal()].
+#' Derived from <https://github.com/OSGeo/grass/tree/main/lib/gis/colors>. See
+#' also [r.color - GRASS GIS
+#' Manual](https://grass.osgeo.org/grass-stable/manuals/r.colors.html).
+#'
+#' @name scale_grass
+#'
+#' @seealso
+#' [grass_db], [terra::plot()], [terra::minmax()],
+#' [ggplot2::scale_fill_viridis_c()].
+#'
+#' See also \CRANpkg{ggplot2} documentation on additional `...` arguments.
 #'
 #' @references
 #' GRASS Development Team (2024). *Geographic Resources Analysis Support System
 #' (GRASS) Software, Version 8.3.2*. Open Source Geospatial Foundation, USA.
 #' <https://grass.osgeo.org>.
 #'
+#' @family gradients
 #' @encoding UTF-8
 #' @export
 #' @examples

@@ -15,9 +15,16 @@
 #' @rdname bind_cols.SpatVector
 #' @name bind_cols.SpatVector
 #'
-#' @seealso [dplyr::bind_cols()].
+#' @section \CRANpkg{terra} equivalent:
 #'
-#' @family dplyr.pairs
+#' `cbind()` method.
+#'
+#' @section Methods:
+#'
+#' Implementation of the [dplyr::bind_cols()] function for
+#'   [`SpatVector`][terra::vect]
+#' objects. For the second and subsequent arguments in `...`, the geometry is
+#' not `cbind`ed and only the data frame-like columns are kept.
 #'
 #' @inheritParams dplyr::bind_cols
 #'
@@ -31,17 +38,9 @@
 #'   geometry and
 #' CRS come from the first [`SpatVector`][terra::vect] in `...`.
 #'
-#' @section \CRANpkg{terra} equivalent:
+#' @seealso [dplyr::bind_cols()].
 #'
-#' `cbind()` method.
-#'
-#' @section Methods:
-#'
-#' Implementation of the [dplyr::bind_cols()] function for
-#'   [`SpatVector`][terra::vect]
-#' objects. For the second and subsequent arguments in `...`, the geometry is
-#' not `cbind`ed and only the data frame-like columns are kept.
-#'
+#' @family dplyr.pairs
 #' @encoding UTF-8
 #' @export
 #' @examples

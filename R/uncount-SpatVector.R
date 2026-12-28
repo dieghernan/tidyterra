@@ -6,17 +6,6 @@
 #'
 #' @rdname uncount.SpatVector
 #'
-#' @seealso [tidyr::uncount()].
-#'
-#' @family tidyr.rows
-#'
-#' @importFrom tidyr uncount
-#'
-#' @inheritParams tidyr::uncount
-#'
-#' @param data A `SpatVector`.
-#' @returns A [`SpatVector`][terra::vect] object.
-#'
 #' @section Methods:
 #'
 #' Implementation of the **generic** [tidyr::uncount()] method for
@@ -24,6 +13,17 @@
 #' objects.
 #'
 #' Each duplicated row keeps the input geometry.
+#'
+#' @inheritParams tidyr::uncount
+#'
+#' @param data A `SpatVector`.
+#' @returns A [`SpatVector`][terra::vect] object.
+#'
+#' @seealso [tidyr::uncount()].
+#'
+#' @family tidyr.rows
+#'
+#' @importFrom tidyr uncount
 #'
 #' @encoding UTF-8
 #' @export

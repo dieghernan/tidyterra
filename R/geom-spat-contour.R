@@ -15,27 +15,7 @@
 #'
 #' @rdname geom_spat_contour
 #' @name geom_spat_contour
-#' @seealso [ggplot2::geom_contour()].
 #'
-#' The \CRANpkg{metR} package also provides a set of alternative functions:
-#' - `metR::geom_contour2()`.
-#' - `metR::geom_text_contour()` and `metR::geom_label_contour()`.
-#' - `metR::geom_contour_tanaka()`.
-#'
-#' @family ggplot2.utils
-#'
-#' @inheritSection geom_spatraster Coordinates
-#' @inheritSection geom_spatraster Facets
-#' @inheritParams geom_spatraster
-#' @inheritParams ggplot2::geom_contour
-#' @inheritParams ggplot2::geom_text
-#' @param mapping Set of aesthetic mappings created by [ggplot2::aes()]. See
-#'   **Aesthetics** for supported contour aesthetics.
-#'
-#' @param na.rm If `TRUE`, the default, suppress warnings when missing values
-#'   are removed.
-#' @returns A \CRANpkg{ggplot2} layer or, for a raster with a CRS, a list that
-#'   also contains an auxiliary spatial layer.
 #' @section \CRANpkg{terra} equivalent:
 #'
 #' [terra::contour()].
@@ -90,6 +70,29 @@
 #'   longer available.
 #'
 #' @order 1
+#'
+#' @inheritParams geom_spatraster
+#' @inheritParams ggplot2::geom_contour
+#' @inheritParams ggplot2::geom_text
+#' @param mapping Set of aesthetic mappings created by [ggplot2::aes()]. See
+#'   **Aesthetics** for supported contour aesthetics.
+#'
+#' @param na.rm If `TRUE`, the default, suppress warnings when missing values
+#'   are removed.
+#' @returns A \CRANpkg{ggplot2} layer or, for a raster with a CRS, a list that
+#'   also contains an auxiliary spatial layer.
+#'
+#' @seealso [ggplot2::geom_contour()].
+#'
+#' The \CRANpkg{metR} package also provides a set of alternative functions:
+#' - `metR::geom_contour2()`.
+#' - `metR::geom_text_contour()` and `metR::geom_label_contour()`.
+#' - `metR::geom_contour_tanaka()`.
+#'
+#' @family ggplot2.utils
+#'
+#' @inheritSection geom_spatraster Coordinates
+#' @inheritSection geom_spatraster Facets
 #'
 #' @encoding UTF-8
 #' @export
