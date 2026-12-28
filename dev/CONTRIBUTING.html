@@ -217,28 +217,28 @@
 <p>This guide explains how to propose a change to <strong>tidyterra</strong>. Review the <a href="https://rstd.io/tidy-contrib" class="external-link">development contributing guide</a> and <a href="https://code-review.tidyverse.org/" class="external-link">code review principles</a> before submitting a substantial contribution.</p>
 <div class="section level2">
 <h2 id="fixing-typos">Fixing typos<a class="anchor" aria-label="anchor" href="#fixing-typos"></a></h2>
-<p>You can fix typos in the source file directly in the GitHub web interface. For reference topics, edit the <a href="https://roxygen2.r-lib.org/articles/roxygen2.html" class="external-link"><strong>roxygen2</strong> comments</a> in the <code>.R</code> file named at the top of the generated <code>.Rd</code> file. Edit <code>README.qmd</code> for the README, <code>index.qmd</code> for the site home page and <code>vignettes/tidyterra.qmd.orig</code> for the introductory vignette.</p>
+<p>You can fix typos in the source file directly in the <strong>GitHub</strong> web interface. For reference topics, edit the <a href="https://roxygen2.r-lib.org/articles/roxygen2.html" class="external-link"><strong>roxygen2</strong> comments</a> in the <code>.R</code> file named at the top of the generated <code>.Rd</code> file. Edit <code>README.qmd</code> for the README, <code>index.qmd</code> for the site home page and <code>vignettes/tidyterra.qmd.orig</code> for the introductory vignette.</p>
 </div>
 <div class="section level2">
 <h2 id="bigger-changes">Bigger changes<a class="anchor" aria-label="anchor" href="#bigger-changes"></a></h2>
-<p>If you want to make a bigger change, first file an issue and make sure someone from the team agrees that it is needed. If you have found a bug, file an issue that illustrates it with a minimal <a href="https://www.tidyverse.org/help/#reprex" class="external-link"><strong>reprex</strong></a>. This will also help you write a unit test, if needed. See our guide on <a href="https://code-review.tidyverse.org/issues/" class="external-link">how to create a great issue</a> for more advice.</p>
+<p>If you want to make a bigger change, first file an issue and make sure someone from the team agrees that it is needed. If you have found a bug, file an issue that illustrates it with a minimal <a href="https://www.tidyverse.org/help/#reprex" class="external-link"><strong>reprex</strong></a>. This will also help you write a unit test, if needed. See the <strong>tidyverse</strong> guide on <a href="https://code-review.tidyverse.org/issues/" class="external-link">how to create a great issue</a> for more advice.</p>
 <div class="section level3">
 <h3 id="pull-request-process">Pull request process<a class="anchor" aria-label="anchor" href="#pull-request-process"></a></h3>
 <ul><li>Fork the package and clone it onto your computer. If you have not done this before, use <code>usethis::create_from_github("dieghernan/tidyterra", fork = TRUE)</code>.</li>
-<li>Install all development dependencies with <code>devtools::install_dev_deps()</code>, then make sure the package passes <code>R CMD check</code> by running <code>devtools::check()</code>. If <code>R CMD check</code> does not pass cleanly, ask for help before continuing.</li>
-<li>Create a Git branch for your pull request (PR). Use <code>usethis::pr_init("brief-description-of-change")</code>.</li>
-<li>Make your changes, commit them to Git, then create a PR by running <code>usethis::pr_push()</code> and following the prompts in your browser. The PR title should briefly describe the change. The PR body should contain <code>Fixes #issue-number</code>.</li>
-<li>For user-facing changes, add a bullet to the development section of <code>NEWS.md</code>. Put general entries first and sort the others alphabetically by function name. Follow the style at <a href="https://style.tidyverse.org/news.html" class="external-link uri">https://style.tidyverse.org/news.html</a>.</li>
+<li>Install all development dependencies with <code><a href="https://pak.r-lib.org/reference/local_install_dev_deps.html" class="external-link">pak::local_install_dev_deps()</a></code>, then make sure the package passes <code>R CMD check</code> by running <code>devtools::check()</code>. If <code>R CMD check</code> does not pass cleanly, ask for help before continuing.</li>
+<li>Create a <strong>Git</strong> branch for your pull request (PR). Use <code>usethis::pr_init("brief-description-of-change")</code>.</li>
+<li>Make your changes, commit them to <strong>Git</strong>, then create a PR by running <code>usethis::pr_push()</code> and following the prompts in your browser. The PR title should briefly describe the change. The PR body should contain <code>Fixes #issue-number</code> when the PR closes an issue.</li>
+<li>For user-facing changes, add a bullet to the development section of <code>NEWS.md</code>. Put bullets that do not mention a function first, then order the rest alphabetically by function name. Follow the style at <a href="https://style.tidyverse.org/news.html" class="external-link uri">https://style.tidyverse.org/news.html</a>.</li>
 </ul></div>
 <div class="section level3">
 <h3 id="code-style">Code style<a class="anchor" aria-label="anchor" href="#code-style"></a></h3>
 <ul><li>New code should follow the <a href="https://style.tidyverse.org" class="external-link"><strong>tidyverse</strong> style guide</a>. You can use <a href="https://posit-dev.github.io/air/" class="external-link"><strong>Air</strong></a> to apply this style, but do not restyle code unrelated to your PR.</li>
-<li>We use <a href="https://cran.r-project.org/package=roxygen2" class="external-link"><strong>roxygen2</strong></a> with <a href="https://cran.r-project.org/web/packages/roxygen2/vignettes/rd-formatting.html" class="external-link">Markdown syntax</a> for documentation.</li>
+<li>We use <a href="https://cran.r-project.org/package=roxygen2" class="external-link"><strong>roxygen2</strong></a> with <a href="https://roxygen2.r-lib.org/articles/rd-formatting.html" class="external-link"><strong>Markdown</strong> syntax</a> for documentation.</li>
 <li>We use <a href="https://cran.r-project.org/package=testthat" class="external-link"><strong>testthat</strong></a> for unit tests. Contributions that include test cases are easier to accept.</li>
 </ul></div>
 </div>
 <div class="section level2">
-<h2 id="code-of-conduct">Code of Conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a></h2>
+<h2 id="code-of-conduct">Code of conduct<a class="anchor" aria-label="anchor" href="#code-of-conduct"></a></h2>
 <p>Please note that the <strong>tidyterra</strong> project is released with a <a href="CODE_OF_CONDUCT.html">Contributor Code of Conduct</a>. By contributing to this project you agree to abide by its terms.</p>
 </div>
 </div>

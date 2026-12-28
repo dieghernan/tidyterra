@@ -2,7 +2,7 @@
 
 ## tidyterra (development version)
 
-- The minimum supported **R** version is now 4.2.0 to match the
+- The minimum required **R** version is now 4.2.0 to match the
   requirements of current **ggplot2** releases.
 - [`distinct()`](https://dplyr.tidyverse.org/reference/distinct.html)
   now supports computed keys for `SpatVector` objects and keeps the
@@ -19,7 +19,9 @@
   now accepts integer EPSG codes such as `4326L`.
 - [`slice_min()`](https://dplyr.tidyverse.org/reference/slice.html) and
   [`slice_max()`](https://dplyr.tidyverse.org/reference/slice.html) now
-  mask all layers of raster cells excluded by `na.rm = TRUE`.
+  mask all layers of raster cells excluded by `na.rm = TRUE` and return
+  an all-`NA` raster with the original extent when no cells are
+  selected.
 
 ## tidyterra 1.3.1
 
@@ -228,7 +230,7 @@ CRAN release: 2026-01-23
 
 CRAN release: 2025-04-14
 
-- Test errors on CRAN have been fixed.
+- Test errors on **CRAN** have been fixed.
 
 ## tidyterra 0.7.1
 
@@ -479,7 +481,7 @@ CRAN release: 2022-11-09
 
 CRAN release: 2022-10-12
 
-- The package is back on CRAN.
+- The package is back on **CRAN**.
 - **dplyr**, **tidyr** and **tibble** are no longer attached by default.
   The required functions are reexported instead.
 - The size of external files has been reduced.
@@ -543,7 +545,7 @@ CRAN release: 2022-06-21
 CRAN release: 2022-05-24
 
 - A DOI has been added.
-- The package has been released on CRAN.
+- The package has been released on **CRAN**.
 
 ## tidyterra 0.0.1
 
