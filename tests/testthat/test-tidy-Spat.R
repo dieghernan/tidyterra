@@ -187,7 +187,7 @@ test_that("Tidy SpatRasters pivot factor", {
   levs_ko <- lapply(levs_ko, function(x) {
     as.character(x[, 2])
   })
-  expect_false(identical(levs_ko[[1]], as.character(seq(1, 5))))
+  expect_false(identical(levs_ko[[1]], as.character(seq_len(5))))
   expect_false(identical(levs_ko[[1]], levs_ko[[2]]))
   expect_false(identical(levs_ko[[1]], levs_ko[[3]]))
   expect_true(identical(levs_ko[[1]], levs_ko[[4]]))
@@ -205,7 +205,7 @@ test_that("Tidy SpatRasters pivot factor", {
   })
 
   # Keep order
-  expect_identical(levs_ok[[1]], as.character(seq(1, 5)))
+  expect_identical(levs_ok[[1]], as.character(seq_len(5)))
 
   expect_identical(levs_ok[[1]], levs_ok[[2]])
   expect_identical(levs_ok[[1]], levs_ok[[3]])
@@ -216,7 +216,7 @@ test_that("Tidy SpatRasters pivot factor", {
 
   # In tidy is ok as well
   lev_ok <- tidy(s_r_f, pivot = TRUE)
-  expect_identical(levels(lev_ok$value), as.character(seq(1, 5)))
+  expect_identical(levels(lev_ok$value), as.character(seq_len(5)))
 
   # And we still remove things
   rchar <- select(terra::rast(s_r_f), 1)
