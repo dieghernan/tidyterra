@@ -14,7 +14,7 @@ name: test-coverage
 permissions: read-all
 # This will cancel running jobs once a new run is triggered
 concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref }}
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
@@ -54,12 +54,16 @@ jobs:
         junreport <- paste0(
           "testthat::test_package('",
           pkgname,
-          "', reporter = testthat::JunitReporter$new(file = '",
+          "', reporter = testthat::MultiReporter$new(list(",
+          "testthat::CheckReporter$new(), ",
+          "testthat::JunitReporter$new(file = '",
           junfile,
-          "'))"
+          "'))))"
         )
 
+        # `type = "none"` as `code` already runs the tests
         cov <- covr::package_coverage(
+          type = "none",
           quiet = FALSE,
           clean = FALSE,
           install_path = file.path(
@@ -98,6 +102,8 @@ jobs:
         token: ${{ secrets.CODECOV_TOKEN }}
 
     - name: Upload coverage report to Coveralls
+      # Upload even if Codecov failed, but only if there is a report
+      if: ${{ !cancelled() && hashFiles('cobertura.xml') != '' }}
       uses: coverallsapp/github-action@v2
       with:
         github-token: ${{ secrets.GITHUB_TOKEN }}
@@ -109,7 +115,7 @@ jobs:
       if: always()
       run: |
         ## --------------------------------------------------------------------
-        find '${{ runner.temp }}/package' -name 'testthat.Rout*' -exec cat '{}' \; || true
+        find '${{ runner.temp }}/package' -name '*-commands.Rout*' -exec cat '{}' \; || true
       shell: bash
 
     - name: Upload test results
