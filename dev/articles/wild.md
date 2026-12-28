@@ -170,6 +170,11 @@ Cortese, M. R., Canty, S. W. J., Melo-Merino, S. M., & Nowakowski, A. J.
 subsistence fisheries throughout the Caribbean. *Global Change Biology*,
 *32*(10), e71118. <https://doi.org/10.1111/gcb.71118>
 
+Cox, V. (2024). *Characterising spatiotemporal dynamics of arboviruses:
+Mapping risk and assessing the impact of meteorological and
+environmental conditions on transmission* \[PhD thesis, Imperial College
+London\]. <https://doi.org/10.25560/122566>
+
 Dahl, K., Declet-Barreto, J., Cleetus, R., Spanger, E., Vitale, B.,
 Udvardy, S., Thompson, P., Worth, P., & Caldas, A. (2024). *Looming
 deadlines for coastal resilience: Rising seas, disruptive tides, and
@@ -322,6 +327,14 @@ variables that affect catch efficiency of king scallops (*Pecten
 maximus*) in illuminated pots. *ICES Journal of Marine Science*,
 *83*(10), fsag183. <https://doi.org/10.1093/icesjms/fsag183>
 
+Jeon, C., Byambasuren, K., Mandakh, T., Myung, H., Kim, B., & Park, H.
+(2024). Comparative analysis of forests carbon storage in protected
+areas by using land cover classification and aboveground biomass
+estimation: A case study of the Khan Khentii Strictly Protected Area in
+Mongolia and Seoraksan National Park in Korea. *Journal of National Park
+Research*, *15*(2), 154–162.
+<https://doi.org/10.54406/jnpr.2024.15.2.154>
+
 Jones, M. D., Almeida, R. J., Boratto, R., Talley, B. L., Buchanan, S.
 W., Sevin, J., Karraker, N. E., & Hunter, E. A. (2026). Long lives,
 short futures: Freshwater turtle and tortoise imports to the United
@@ -338,6 +351,11 @@ Stomph, T.-J., & Struik, P. C. (2025). Can drone images predict
 within-field variability in soil fertility? A case study in the Northern
 Region of Ghana. *Frontiers in Soil Science*, *5*, 1548645.
 <https://doi.org/10.3389/fsoil.2025.1548645>
+
+Kennedy, J. (2025). *The effects of climate on global changes in
+cropland extent: Historical patterns and their implications for the
+future* \[PhD thesis, University of Maryland, College Park\].
+<https://doi.org/10.13016/imgk-us2z>
 
 Keshaw Vallabh, A. T. (2025). *Palm Reading: Predicting the current and
 future distributions of non-native palm species in New Zealand*
