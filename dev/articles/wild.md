@@ -352,7 +352,7 @@ within-field variability in soil fertility? A case study in the Northern
 Region of Ghana. *Frontiers in Soil Science*, *5*, 1548645.
 <https://doi.org/10.3389/fsoil.2025.1548645>
 
-Kennedy, J. (2025). *The effects of climate on global changes in
+Kennedy, J. A. (2025). *The effects of climate on global changes in
 cropland extent: Historical patterns and their implications for the
 future* \[PhD thesis, University of Maryland, College Park\].
 <https://doi.org/10.13016/imgk-us2z>
