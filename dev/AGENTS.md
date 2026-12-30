@@ -7,27 +7,50 @@
 - Use separate sentences or rephrase the text.
 - This also applies to prose assembled dynamically by code, including
   text separators used by [`paste()`](https://rdrr.io/r/base/paste.html)
-  or [`paste0()`](https://rdrr.io/r/base/paste.html).
+  or [`paste0()`](https://rdrr.io/r/base/paste.html). Use `", "` to
+  separate items.
 - Preserve semicolons only where required by code syntax or verbatim
   material.
+- Never use the Oxford comma in lists.
 
 ## R execution locale
 
-- Before starting any R process, configure a locale supported by the
-  operating system. Prefer UTF-8.
-- Configure the process environment before R starts, not only with
-  [`Sys.setlocale()`](https://rdrr.io/r/base/locales.html) after
-  initialization. Ensure child R processes inherit a valid locale too.
-- Before running the requested work, verify the effective locale with
-  [`Sys.getlocale()`](https://rdrr.io/r/base/locales.html) and
-  [`l10n_info()`](https://rdrr.io/r/base/l10n_info.html). Check existing
-  interactive sessions too.
-- Do not assume that `C.UTF-8` exists, especially on Windows.
-- Do not ignore or suppress locale initialization warnings. Resolve them
-  before continuing.
-- If UTF-8 is unavailable, use a valid locale and explicitly report the
-  fallback.
-- If no valid locale can be established, stop and report the problem.
+- Check the locale once per session, before the requested work:
+
+  ``` sh
+  Rscript -e "Sys.getlocale(); l10n_info()[['UTF-8']]"
+  ```
+
+- If the result is `TRUE` and R starts without locale warnings, change
+  nothing.
+
+- Otherwise, set `LC_ALL` in the shell before starting R.
+  [`Sys.setlocale()`](https://rdrr.io/r/base/locales.html) is not
+  enough, because child R processes do not inherit it.
+
+- On Windows, R rejects `C.UTF-8`, a value that some agent shells set.
+  Override it in PowerShell:
+
+  ``` powershell
+  $env:LC_ALL = "en_US.UTF-8"
+  ```
+
+- On Linux and macOS, use a UTF-8 locale listed by `locale -a`:
+
+  ``` sh
+  export LC_ALL=C.UTF-8 # or en_US.UTF-8
+  ```
+
+- If each command runs in a new shell, set `LC_ALL` in the same call as
+  every `Rscript` command.
+
+- Restart any R session that was already open with the wrong locale.
+
+- After setting `LC_ALL`, run the check again. Never ignore or suppress
+  locale warnings.
+
+- If UTF-8 is unavailable, use another valid locale and report the
+  fallback. If no valid locale works, stop and report the problem.
 
 ## This package
 
@@ -47,7 +70,7 @@ user-level copy:
 
 Treat `.github/agents/` and `.agents/skills/` as the portable
 definitions for this package. The skill source of truth is
-`dieghernan/agent-skills`; use
+`dieghernan/agent-skills`. Use
 `npx skills update --source dieghernan/agent-skills -p -y` to update
 installed copies, then review the changes and `skills-lock.json`. Avoid
 editing installed skills directly or adding hard-coded user profile
@@ -56,21 +79,11 @@ paths.
 If a requested repo-local agent or skill is missing, say so briefly and
 fall back to the best available global or built-in workflow.
 
-For code linting in this package, first load the package with:
-
-``` r
-
-devtools::load_all()
-```
-
-Then run these commands in the console:
-
-``` r
-
-devtools::lint()
-```
+To lint this package, load it and run the linters in the same R process,
+then run jarl:
 
 ``` sh
+Rscript -e "devtools::load_all(); devtools::lint()"
 jarl check .
 ```
 
@@ -142,17 +155,17 @@ desirability:
 - Avoid `expect_true()` and `expect_false()` in favor of a specific
   expectation with a better failure message. A few expectations in newer
   releases that you might not know about are `expect_all_true()`,
-  `expect_all_equal()`, and `expect_r6_class()`.
+  `expect_all_equal()` and `expect_r6_class()`.
 - When testing errors and warnings:
   - Only use `expect_error()` or `expect_warning()` if the error or
     warning has a known class.
   - Generally, prefer `expect_snapshot(error = TRUE)` for errors and
     `expect_snapshot()` for warnings because these allow the user to
     review the full text of the output.
-- Avoid the `.package` argument to `local_mocked_bindings()`; this
-  modifies the namespace of another package, which is not good practice.
-  Instead create a mockable version of the function in the current
-  package. See `?local_mocked_bindings` for more details.
+- Avoid the `.package` argument to `local_mocked_bindings()`. That
+  argument modifies the namespace of another package, which is not good
+  practice. Instead create a mockable version of the function in the
+  current package. See `?local_mocked_bindings` for more details.
 
 ### Documentation
 
@@ -165,11 +178,12 @@ desirability:
 - Add missing internal documentation only when documentation
   completeness is in scope, not during a proofreading-only task.
   Preserve existing internal help topics and shared `@rdname` topics
-  unless changing them is explicitly requested; do not suppress them
+  unless changing them is explicitly requested. Do not suppress them
   automatically.
 - Wrap roxygen2 comments to 80 characters.
 - Whenever you add a new (non-internal) documentation topic, also add
-  the topic to `_pkgdown.yml`.
+  the topic to the pkgdown configuration file, `pkgdown/_pkgdown.yml` or
+  `_pkgdown.yml`.
 - Always re-document the package after changing a roxygen2 comment.
 - Use
   [`pkgdown::check_pkgdown()`](https://pkgdown.r-lib.org/reference/check_pkgdown.html)
@@ -213,21 +227,22 @@ desirability:
 ## Writing
 
 - Use sentence case for headings.
-- Use US English.
+- Use US English, unless the `Language` field in `DESCRIPTION` sets
+  another language.
 - Refer to the R language or environment as `\R` in roxygen2 and `**R**`
   in Markdown, R Markdown and Quarto prose.
 
 ### Proofreading
 
 If the user asks you to proofread a file, act as an expert proofreader
-and editor with a deep understanding of clear, engaging, and
+and editor with a deep understanding of clear, engaging and
 well-structured writing.
 
 Work paragraph by paragraph, always starting by making a TODO list that
 includes individual items for each top-level section.
 
-Fix spelling, grammar, and other minor problems without asking the user.
-Label any unclear, confusing, or ambiguous sentences with a FIXME
+Fix spelling, grammar and other minor problems without asking the user.
+Label any unclear, confusing or ambiguous sentences with a FIXME
 comment.
 
 Only report what you have changed.
