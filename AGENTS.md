@@ -1,3 +1,27 @@
+## Prose punctuation
+
+- Never use semicolons in prose, including headings, descriptions, comments,
+  documentation, commit messages and user-facing messages.
+- Use separate sentences or rephrase the text.
+- This also applies to prose assembled dynamically by code, including text
+  separators used by `paste()` or `paste0()`.
+- Preserve semicolons only where required by code syntax or verbatim material.
+
+## R execution locale
+
+- Before starting any R process, configure a locale supported by the operating
+  system. Prefer UTF-8.
+- Configure the process environment before R starts, not only with
+  `Sys.setlocale()` after initialization. Ensure child R processes inherit a
+  valid locale too.
+- Before running the requested work, verify the effective locale with
+  `Sys.getlocale()` and `l10n_info()`. Check existing interactive sessions too.
+- Do not assume that `C.UTF-8` exists, especially on Windows.
+- Do not ignore or suppress locale initialization warnings. Resolve them before
+  continuing.
+- If UTF-8 is unavailable, use a valid locale and explicitly report the fallback.
+- If no valid locale can be established, stop and report the problem.
+
 ## This package
 
 This repository includes review agents under `.github/agents/` and skills
