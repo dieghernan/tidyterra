@@ -114,6 +114,22 @@ There are three possible ways to run code, listed in rough order of desirability
 
 - Otherwise, use `Rscript -e "code"`.
 
+On Windows, `Rscript` may not be on the `PATH`. If it is not found, locate R in
+the registry and add it for the current process only:
+
+```powershell
+$r_keys = "HKLM:\SOFTWARE\R-core\R", "HKCU:\SOFTWARE\R-core\R"
+$r_home = (Get-ChildItem $r_keys -ErrorAction SilentlyContinue |
+  Get-ItemProperty | Where-Object InstallPath |
+  Sort-Object { [version]($_.PSChildName -replace "[^\d.].*") } |
+  Select-Object -Last 1).InstallPath
+if ($r_home) { $env:PATH = "$r_home\bin;$env:PATH" }
+```
+
+If each command runs in a new shell, repeat this in the same call as `Rscript`.
+Do not change the user's `PATH` permanently or hard-code a versioned R path.
+If R is not in the registry either, stop and ask the user for its location.
+
 ### Code style
 
 - Follow the tidyverse style guide
