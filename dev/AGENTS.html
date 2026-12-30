@@ -214,6 +214,23 @@
 
 
 <div class="section level2">
+<h2 id="prose-punctuation">Prose punctuation<a class="anchor" aria-label="anchor" href="#prose-punctuation"></a></h2>
+<ul><li>Never use semicolons in prose, including headings, descriptions, comments, documentation, commit messages and user-facing messages.</li>
+<li>Use separate sentences or rephrase the text.</li>
+<li>This also applies to prose assembled dynamically by code, including text separators used by <code><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste()</a></code> or <code><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0()</a></code>.</li>
+<li>Preserve semicolons only where required by code syntax or verbatim material.</li>
+</ul></div>
+<div class="section level2">
+<h2 id="r-execution-locale">R execution locale<a class="anchor" aria-label="anchor" href="#r-execution-locale"></a></h2>
+<ul><li>Before starting any R process, configure a locale supported by the operating system. Prefer UTF-8.</li>
+<li>Configure the process environment before R starts, not only with <code><a href="https://rdrr.io/r/base/locales.html" class="external-link">Sys.setlocale()</a></code> after initialization. Ensure child R processes inherit a valid locale too.</li>
+<li>Before running the requested work, verify the effective locale with <code><a href="https://rdrr.io/r/base/locales.html" class="external-link">Sys.getlocale()</a></code> and <code><a href="https://rdrr.io/r/base/l10n_info.html" class="external-link">l10n_info()</a></code>. Check existing interactive sessions too.</li>
+<li>Do not assume that <code>C.UTF-8</code> exists, especially on Windows.</li>
+<li>Do not ignore or suppress locale initialization warnings. Resolve them before continuing.</li>
+<li>If UTF-8 is unavailable, use a valid locale and explicitly report the fallback.</li>
+<li>If no valid locale can be established, stop and report the problem.</li>
+</ul></div>
+<div class="section level2">
 <h2 id="this-package">This package<a class="anchor" aria-label="anchor" href="#this-package"></a></h2>
 <p>This repository includes review agents under <code>.github/agents/</code> and skills under <code>.agents/skills/</code>, installed from <code>dieghernan/agent-skills</code>. When an AI task names one of these agents or skills, load the repo-local definition first, before using any global user-level copy:</p>
 <ul><li>

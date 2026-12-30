@@ -310,14 +310,14 @@ main pre {
     border-radius: 0;
   }
 
-  :not(li, blockquote) > div > pre {
+  div > pre:not(:where(li *, blockquote *)) {
     margin-left: calc(var(--bs-gutter-x) * -0.5);
     margin-right: calc(var(--bs-gutter-x) * -0.5);
     padding-left: 1rem;
     padding-right: 1rem;
   }
 
-  :not(li, blockquote) > div > .btn-copy-ex {
+  div > .btn-copy-ex:not(:where(li *, blockquote *)) {
     right: calc(var(--bs-gutter-x) * -0.5 + 5px);
   }
 
@@ -796,7 +796,7 @@ div.callout-body-container.callout-body pre {
 	margin-right: calc(var(--bs-gutter-x) * 0.5) !important;
 }
 div.callout-body-container.callout-body .btn-copy-ex {
-	right: 18px !important;
+	right: calc(var(--bs-gutter-x) * 0.5 + 6px) !important;
 }
 
 /* --- 6. Tables and Reactable --- */
